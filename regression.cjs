@@ -113,3 +113,31 @@ test('las tarjetas del Pasaporte se pintan al abrir y evitan filtros que fallan 
   const open = html.slice(html.indexOf('function openPassportModal(){'), html.indexOf('function renderPassportGrid(){'));
   assert.match(open, /openModal\("passport-modal"\);\s*renderPassportGrid\(\);[\s\S]*?requestAnimationFrame\(\(\)=>\{\s*renderPassportGrid\(\);/s);
 });
+
+test('los gestos de Extras quedan desactivados mientras hay un modal abierto', () => {
+  const navigation = html.slice(html.indexOf('let touchStart=null;'), html.indexOf("const badge=document.getElementById('extras-dot')"));
+  assert.match(navigation, /const hasOpenModal=\(\)=>!!document\.querySelector\('\.modal-overlay:not\(\.hidden\)'\)/);
+  assert.match(navigation, /hasOpenModal\(\).*e\.target\.closest\('\.modal-overlay,\.modal'\)/);
+  assert.match(navigation, /if\(!t\|\|hasOpenModal\(\)\)return/);
+});
+
+test('al abrir un panel se cierran los anteriores y Owner queda por encima de todos', () => {
+  assert.match(html, /#owner-modal\{z-index:10000!important\}/);
+  const open = html.slice(html.indexOf('function closeOtherPanels('), html.indexOf('function closeModal('));
+  assert.match(open, /closeSideMenuForSwitch\(\)/);
+  assert.match(open, /panel\.id!==nextId\)panel\.classList\.add\("hidden"\)/);
+  assert.match(open, /function openModal\(id\)[\s\S]*?closeOtherPanels\(id\)/);
+  assert.match(html, /function openSideMenu\(\)\{closeOtherPanels\(null\)/);
+});
+
+test('el lanzamiento consolidado conserva 3.4.23 sin entradas públicas por cada parche', () => {
+  assert.match(html, /const VERSION="3\.4\.23"/);
+  assert.match(html, /"v": "3\.4\.23"/);
+  assert.doesNotMatch(html, /"v": "3\.4\.2[456]"/);
+  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.4\.23-final"/);
+});
+
+test('la navegación Inicio también restaura el acceso flotante del Owner al cerrar su panel', () => {
+  assert.match(html, /const ownerWasOpen=!document\.getElementById\('owner-modal'\)\?\.classList\.contains\('hidden'\)/);
+  assert.match(html, /if\(ownerWasOpen\)\{const floater=document\.getElementById\('owner-float'\);if\(floater\)floater\.style\.display=isOwner\?'block':'none';\}/);
+});

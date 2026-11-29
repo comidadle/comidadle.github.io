@@ -57,6 +57,8 @@ header{width:100%;border-bottom:1px solid var(--border);position:sticky;top:0;ba
 /* MODALS */
 .modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;animation:fadeIn .2s ease}
 #auth-prompt-modal{z-index:250}
+/* El panel Owner siempre queda por encima de cualquier otro menú o modal. */
+#owner-modal{z-index:10000!important}
 .modal{background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;width:100%;max-width:430px;padding:1.75rem 1.5rem;position:relative;max-height:90vh;overflow-y:auto;animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both}
 .modal-close{position:absolute;top:1rem;right:1rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);font-size:16px;line-height:1;transition:color .15s}
 .modal-close:hover{color:var(--text)}
@@ -1981,41 +1983,16 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.26";
+const VERSION="3.4.23";
 const CHANGELOG=[
-  {
-    "v": "3.4.26",
-    "date": "29 nov 2026",
-    "changes": [
-      "🍲 Se elimina el duplicado «Indio Viejo Nicaragüense»: queda una única entrada, «Indio Viejo»."
-    ]
-  },
-  {
-    "v": "3.4.25",
-    "date": "29 nov 2026",
-    "changes": [
-      "🍳 Se amplía el recetario con 15 platos nuevos de América Latina.",
-      "📖 La cobertura por país ahora aparece resumida y se puede desplegar cuando quieras.",
-      "🎨 El botón para volver al país mantiene el mismo estilo que el resto de la navegación."
-    ]
-  },
-  {
-    "v": "3.4.24",
-    "date": "29 nov 2026",
-    "changes": [
-      "🍳 Se incorporan 15 recetas editoriales nuevas, con ingredientes y preparación para cuatro raciones.",
-      "💰 Se revisan los costes orientativos para ofrecer rangos más concretos y coherentes con cada receta.",
-      "📖 El botón «Volver al país» queda en la cabecera de la receta, junto a la X.",
-    ]
-  },
   {
     "v": "3.4.23",
     "date": "29 nov 2026",
     "changes": [
-      "🗺️ Pasaporte culinario renovado: más países, platos internacionales y acceso a las recetas disponibles.",
-      "📖 Acceso a las recetas editoriales existentes desde el Pasaporte, sin depender de servicios externos.",
-      "📱 Navegación y desplazamiento mejorados para que los menús y el Pasaporte funcionen de forma más fluida en móvil y escritorio.",
-      "♿ Mejoras de accesibilidad, incluido el modo para personas con daltonismo."
+      "🗺️ Pasaporte culinario ampliado con más países, platos internacionales y acceso a recetas editoriales.",
+      "🍳 Recetario ampliado a 40 recetas escritas a mano, con ingredientes, preparación y costes orientativos para cuatro raciones.",
+      "📱 Navegación renovada: menús más ordenados, mejor desplazamiento y una experiencia más cómoda en móvil y escritorio.",
+      "♿ Mejoras de accesibilidad y del modo para personas con daltonismo."
     ]
   },
   {
@@ -3334,7 +3311,14 @@ function backToExtrasFromModal(id){
   document.querySelector('.mobile-dock')?.style.setProperty('--dock-index','1');
 }
 let _modalOpenedFromExtras=false;
-function openModal(id){const el=document.getElementById(id);if(el){const fromExtras=_modalOpenedFromExtras;_modalOpenedFromExtras=false;ensureModalTopbar(id,fromExtras);const modal=el.querySelector('.modal');if(modal)modal.scrollTop=0;el.classList.remove("hidden");document.body.style.overflow="hidden";}}
+function closeSideMenuForSwitch(){document.getElementById("side-menu")?.classList.remove("open");document.getElementById("side-overlay")?.classList.remove("open");}
+function closeOtherPanels(nextId){
+  closeSideMenuForSwitch();
+  const ownerWasOpen=!document.getElementById("owner-modal")?.classList.contains("hidden");
+  document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(panel=>{if(panel.id!==nextId)panel.classList.add("hidden");});
+  if(ownerWasOpen&&nextId!=="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display=isOwner?"block":"none";}
+}
+function openModal(id){const el=document.getElementById(id);if(el){const fromExtras=_modalOpenedFromExtras;_modalOpenedFromExtras=false;closeOtherPanels(id);ensureModalTopbar(id,fromExtras);const modal=el.querySelector('.modal');if(modal)modal.scrollTop=0;el.classList.remove("hidden");if(id==="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display="none";}document.body.style.overflow="hidden";}}
 function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");if(id==="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display=isOwner?"block":"none";}const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen)setDockSection('home');}}
 function showToast(msg,ms=2400){
   const t=document.createElement("div");
@@ -3348,7 +3332,7 @@ function showToast(msg,ms=2400){
   },ms);
 }
 function setDockSection(section){const dock=document.querySelector('.mobile-dock');if(!dock)return;dock.querySelectorAll('[data-dock-action]').forEach(b=>{const active=b.dataset.dockAction===section;b.classList.toggle('is-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});dock.style.setProperty('--dock-index',String(Math.max(0,[...dock.querySelectorAll('[data-dock-action]')].findIndex(b=>b.dataset.dockAction===section))));}
-function openSideMenu(){document.getElementById("side-menu").classList.add("open");document.getElementById("side-overlay").classList.add("open");document.body.style.overflow="hidden";setDockSection('extras');applyGuestLocks();}
+function openSideMenu(){closeOtherPanels(null);document.getElementById("side-menu").classList.add("open");document.getElementById("side-overlay").classList.add("open");document.body.style.overflow="hidden";setDockSection('extras');applyGuestLocks();}
 function closeSideMenu(){document.getElementById("side-menu").classList.remove("open");document.getElementById("side-overlay").classList.remove("open");document.body.style.overflow=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length?'hidden':'';if(!document.querySelector('.modal-overlay:not(.hidden)'))setDockSection('home');}
 function updateBadge(){const r=document.getElementById("header-hard-row"),m=document.getElementById("hard-multiplier");if(!r)return;const c=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;r.style.display=c>0?"flex":"none";if(m)m.textContent="x"+c;}
 function openStats(){openModal("stats-modal");renderStats();}
@@ -7143,9 +7127,11 @@ setTimeout(updateNotifBadge,2000);
     dock.style.setProperty('--dock-index',String(Math.max(0,items.findIndex(x=>x.dataset.dockAction===action))));
   };
   const closeAllExtras=()=>{
+    const ownerWasOpen=!document.getElementById('owner-modal')?.classList.contains('hidden');
     document.getElementById('side-menu')?.classList.remove('open');
     document.getElementById('side-overlay')?.classList.remove('open');
     document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m=>{if(m.id!=='auth-prompt-modal')m.classList.add('hidden');});
+    if(ownerWasOpen){const floater=document.getElementById('owner-float');if(floater)floater.style.display=isOwner?'block':'none';}
     document.body.style.overflow='';
   };
   const syncBadge=()=>{const a=document.getElementById('extras-dot'),b=document.getElementById('dock-extras-dot');if(a&&b)b.style.display=getComputedStyle(a).display==='none'?'none':'block';};
@@ -7154,8 +7140,8 @@ setTimeout(updateNotifBadge,2000);
     if(action==='home'){
       closeAllExtras();window.scrollTo({top:0,behavior:'smooth'});
     }else if(action==='extras'){
-      document.getElementById('profile-modal')?.classList.add('hidden');
-      document.getElementById('side-menu')?.classList.add('open');document.getElementById('side-overlay')?.classList.add('open');document.body.style.overflow='hidden';
+      if(typeof openSideMenu==='function')openSideMenu();
+      else{document.getElementById('side-menu')?.classList.add('open');document.getElementById('side-overlay')?.classList.add('open');document.body.style.overflow='hidden';}
     }else if(action==='profile'){
       document.getElementById('side-menu')?.classList.remove('open');document.getElementById('side-overlay')?.classList.remove('open');
       if(typeof openProfile==='function')openProfile();
@@ -7165,8 +7151,9 @@ setTimeout(updateNotifBadge,2000);
   const sideMenu=document.getElementById('side-menu');
   const sideOverlay=document.getElementById('side-overlay');
   const isMenuOpen=()=>!!sideMenu?.classList.contains('open');
+  const hasOpenModal=()=>!!document.querySelector('.modal-overlay:not(.hidden)');
   const openExtrasByGesture=()=>{
-    if(isMenuOpen())return;
+    if(isMenuOpen()||hasOpenModal())return;
     setActive('extras');
     sideMenu?.classList.add('open');sideOverlay?.classList.add('open');
     document.body.style.overflow='hidden';
@@ -7178,14 +7165,14 @@ setTimeout(updateNotifBadge,2000);
     setActive('home');
   };
   const start=e=>{
-    if(e.touches?.length!==1)return;
+    if(e.touches?.length!==1||hasOpenModal()||e.target.closest('.modal-overlay,.modal')){touchStart=null;return;}
     const t=e.touches[0];
     touchStart={x:t.clientX,y:t.clientY,fromMenu:!!e.target.closest('#side-menu'),menuOpen:isMenuOpen()};
   };
   const end=e=>{
     if(!touchStart)return;
     const t=e.changedTouches?.[0],startPoint=touchStart;touchStart=null;
-    if(!t)return;
+    if(!t||hasOpenModal())return;
     const dx=t.clientX-startPoint.x,dy=t.clientY-startPoint.y;
     if(Math.abs(dx)<75||Math.abs(dy)>55||Math.abs(dx)<Math.abs(dy)*1.35)return;
     if(e.target.closest('input,textarea,select,button,a,.modal,.mobile-dock'))return;
