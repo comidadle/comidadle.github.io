@@ -23,7 +23,21 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 .hidden{display:none!important}
 :root{--bg:#100900;--surface:#1C1208;--surface2:#251A0D;--border:rgba(255,150,50,.14);--border-strong:rgba(255,150,50,.28);--text:#FFF3E0;--text-muted:#9A7050;--accent:#FF6B35;--gold:#FFB627;--green:#22C55E;--green-bg:rgba(34,197,94,.12);--red:#F05050;--r:12px;--r-sm:8px}
-body.colorblind{--green:#2D7DD2;--green-bg:rgba(45,125,210,.14);--red:#F59E0B}
+body.colorblind{--green:#2D7DD2;--green-bg:rgba(45,125,210,.18);--red:#F59E0B;--success:#2D7DD2;--error:#F59E0B}
+body.colorblind .dot.correct{outline:2px solid #fff;outline-offset:2px}
+body.colorblind .dot.wrong{background:repeating-linear-gradient(135deg,#F59E0B 0 3px,#3b2b13 3px 6px)!important;border-color:#F59E0B!important}
+body.colorblind .country-btn.correct-answer{background:rgba(45,125,210,.2)!important;border:2px solid #2D7DD2!important}
+body.colorblind .country-btn.correct-answer::after{content:" ✓";font-weight:900}
+body.colorblind .dish-tab.completed::after{content:" ✓";font-weight:900}
+body.colorblind .result-title{ text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px }
+body.colorblind .stat-card.green .stat-card-num,body.colorblind .shop-item-card.owned{color:#2D7DD2;border-color:#2D7DD2}
+body.colorblind .hint{border-left:3px solid var(--gold)}
+body.colorblind [style*="#22C55E"],body.colorblind [style*="#16A34A"],body.colorblind [style*="34,197,94"]{color:var(--green)!important;border-color:var(--green)!important}
+body.colorblind [style*="#F05050"],body.colorblind [style*="#EF4444"],body.colorblind [style*="240,80,80"]{color:var(--red)!important;border-color:var(--red)!important}
+body.colorblind .bar-fill[style*="#22C55E"],body.colorblind .bar-fill[style*="#16A34A"]{background:var(--green)!important}
+body.colorblind .bar-fill[style*="#F05050"],body.colorblind .bar-fill[style*="#EF4444"]{background:var(--red)!important}
+body.colorblind .country-btn.correct-answer::after{content:" ✓ ACERTADO";font-size:10px}
+body.colorblind .result-box{border-width:2px;border-style:solid;border-color:var(--gold)}
 .passport-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:.6rem .3rem;cursor:pointer;text-align:center;color:var(--text);font-family:inherit;transition:transform .15s ease}
 .passport-card:active{transform:scale(.95)}
 .passport-card.unlocked{border-color:var(--gold);background:rgba(255,182,39,.08)}
@@ -239,7 +253,7 @@ footer{width:100%;border-top:1px solid var(--border);padding:1rem 1.25rem;positi
 @media(min-width:900px){.header-inner,.footer-inner{max-width:1200px}.header-inner{padding:1rem 2rem}.game{max-width:min(1280px,calc(100vw - 64px));padding:2.25rem clamp(2rem,4vw,4rem) 4rem;gap:1.25rem}.dish-card{padding:2.5rem 3rem}.dish-emoji{font-size:72px}.dish-name{font-size:30px}.dish-desc,.hint{font-size:15px}.hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.country-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.country-btn{min-height:58px;padding:.85rem 1rem;font-size:15px}.side-menu{width:360px;max-width:38vw}.side-menu-item{padding:.9rem}#passport-modal .modal,#passport-country-modal .modal{max-width:1050px!important}#passport-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))!important;gap:12px!important}.passport-card{min-height:124px;padding:1rem .6rem}}
 
 #passport-modal .modal{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-#passport-grid{display:grid!important;grid-auto-flow:row!important;grid-auto-rows:min-content!important;align-content:start!important;align-items:start!important;justify-content:stretch!important;gap:8px!important;height:auto!important;min-height:0!important}#passport-grid .passport-card{height:auto!important;min-height:96px;align-self:start;justify-content:space-between;gap:5px;padding:.65rem .35rem}.passport-card-progress{width:100%;height:4px;border-radius:99px;background:var(--bg);overflow:hidden}.passport-card-progress>span{display:block;height:100%;background:var(--gold);border-radius:99px}.passport-back-btn{display:block;width:100%;min-height:42px;margin:0 0 .85rem;padding:.55rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface2);color:var(--text);font:600 13px 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}
+#passport-grid{display:grid!important;grid-auto-flow:row!important;grid-auto-rows:min-content!important;align-content:start!important;align-items:start!important;justify-content:stretch!important;gap:8px!important;height:auto!important;min-height:0!important}#passport-grid .passport-card{height:auto!important;min-height:76px;align-self:start;justify-content:space-between;gap:4px;padding:.45rem .3rem}.passport-card-progress{width:100%;height:4px;border-radius:99px;background:var(--bg);overflow:hidden}.passport-card-progress>span{display:block;height:100%;background:var(--gold);border-radius:99px}.passport-back-btn{display:block;width:100%;min-height:42px;margin:0 0 .85rem;padding:.55rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface2);color:var(--text);font:600 13px 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}
 @media(min-width:900px){.side-menu{width:430px;max-width:34vw}.side-menu-header{padding:1.5rem}.side-menu-section{padding:1rem 1.5rem}.side-menu-item{padding:1rem;font-size:15px}#profile-modal .modal,#player-modal .modal{width:min(760px,calc(100vw - 3rem));max-width:760px!important;padding:2rem}.passport-back-btn{font-size:14px}}
 
 #passport-modal .modal{width:min(1050px,calc(100vw - 2rem));height:90vh;height:90dvh;max-height:90vh!important;max-height:90dvh!important;overflow:hidden;box-sizing:border-box}
@@ -247,6 +261,10 @@ footer{width:100%;border-top:1px solid var(--border);padding:1rem 1.25rem;positi
 #passport-progress{flex:0 0 auto;max-height:34%;overflow-y:auto}
 #passport-grid{flex:1 1 auto;min-height:0!important;overflow-y:auto;overscroll-behavior:contain;padding-bottom:.25rem}
 .passport-dish-card.recipe-pending{cursor:default!important;opacity:.78}
+.passport-dish-card{min-height:0!important;padding:14px 12px!important;border-radius:18px!important;display:flex!important;align-items:center;justify-content:center;gap:4px!important}
+.passport-dish-card .dish-emoji{display:block;font-size:25px!important;margin:0 0 2px!important}
+.passport-dish-card .dish-name{font-size:14px!important;line-height:1.2;margin:0!important}
+.passport-dish-card>div:last-child{font-size:11px!important}
 @media(min-width:900px){.game{max-width:min(1280px,calc(100vw - 64px))}}
 
 #passport-country-modal .passport-back-btn{margin-top:2.6rem!important}
@@ -357,19 +375,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .result-box{padding:22px 16px}
   footer{padding:16px 16px 24px}
   .footer-inner{justify-content:center;text-align:center}
-  .mobile-dock{position:fixed;z-index:90;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 34px));min-height:64px;padding:7px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(35,29,25,.82);box-shadow:0 14px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%)}
+  .mobile-dock{--dock-index:0;position:fixed;z-index:90;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 34px));min-height:64px;padding:7px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(35,29,25,.82);box-shadow:0 14px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%);isolation:isolate;overflow:hidden}
+  .mobile-dock::before{content:"";position:absolute;z-index:-1;top:7px;bottom:7px;left:10px;width:calc((100% - 30px)/3);border-radius:15px;background:rgba(255,112,72,.17);transform:translateX(calc(var(--dock-index)*100% + var(--dock-index)*5px));transition:transform .38s cubic-bezier(.22,1,.36,1),background .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
   .mobile-dock-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;border:0;border-radius:15px;background:transparent;color:#a99a8b;font:600 10px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
   .mobile-dock-item .dock-icon{font-size:21px;line-height:1.1}
-  .mobile-dock-item.is-active{background:rgba(255,112,72,.14);color:#ff9979}
+  .mobile-dock-item.is-active{background:transparent;color:#ff9979}
   .mobile-dock-item:active{transform:scale(.96)}
   .mobile-dock-item:focus-visible{outline:2px solid rgba(255,112,72,.85);outline-offset:2px}
   .mobile-dock-item .dock-icon{font-family:system-ui,sans-serif;font-weight:500}
   .mobile-dock{padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}
   #dock-extras-dot{display:none;position:absolute;top:7px;right:calc(50% - 19px);width:7px;height:7px;border-radius:50%;background:var(--red)}
-  .modal-overlay{align-items:flex-end;padding:10px}
-  .modal-overlay .modal{width:100%;max-width:560px;margin:0 auto}
+  .modal-overlay{align-items:center;justify-content:center;padding:16px}
+  .modal-overlay .modal{width:min(100%,560px);max-width:560px;margin:auto}
   input,select,textarea{font-size:16px!important}
-  .modal{max-height:min(88dvh,780px);border-radius:24px 24px 18px 18px;padding:24px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+  .modal{max-height:min(86dvh,780px);border-radius:24px;padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px))}
   .side-menu{width:min(360px,88vw);padding-top:env(safe-area-inset-top,0px)}
 }
 @media(max-width:380px){
@@ -730,7 +749,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
     <div style="border-top:1px solid var(--border);padding-top:.875rem;display:flex;flex-direction:column;gap:8px">
       <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:.65rem .875rem;color:var(--text-muted);font-size:13px;font-weight:600;opacity:0.5;cursor:not-allowed"><span style="font-size:20px">🎵</span> TikTok <span style="margin-left:4px;font-size:11px">🔒 Próximamente</span></div>
-      <a href="https://www.instagram.com/aanxs404" target="_blank" style="display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:.65rem .875rem;text-decoration:none;color:var(--text);font-size:13px;font-weight:600"><span style="font-size:20px">📸</span> @aanxs404 en Instagram</a>
+      <a href="https://www.instagram.com/aanxs0" target="_blank" style="display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:.65rem .875rem;text-decoration:none;color:var(--text);font-size:13px;font-weight:600"><span style="font-size:20px">📸</span> @aanxs0 en Instagram</a>
     </div>
   </div>
 </div>
@@ -849,7 +868,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="footer-inner">
     <div class="footer-credit">Hecho con 🌶️ por <strong>Anas</strong></div>
     <div class="footer-links">
-      <a href="https://instagram.com/aanxs404" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>@aanxs404</a>
+      <a href="https://instagram.com/aanxs0" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>@aanxs0</a>
     </div>
   </div>
 </footer>
@@ -1748,10 +1767,9 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.6";
+const VERSION="3.4.7";
 const CHANGELOG=[
-  {v:"3.4.5",date:"29 nov 2026",changes:["📖 Recetas editoriales estáticas: México y España no dependen de APIs ni servicios externos.","💰 Precios orientativos locales incluidos en cada receta, sin conversión ni llamadas de red.","🧹 Eliminada la Edge Function de generación automática de recetas."]},
-  {v:"3.4.4",date:"29 nov 2026",changes:["📱 Navegación móvil conectada a las secciones reales de Extras y Perfil; Inicio vuelve al reto diario.","♿ Mejoras de accesibilidad táctil, foco visible y áreas seguras en móviles.","🧭 Ajustes responsive y de navegación para una experiencia más consistente en pantallas pequeñas."]},
+  {v:"3.4.7",date:"29 nov 2026",changes:["✨ Diseño renovado con navegación móvil más fluida.","🧭 Corregidos los cambios entre Inicio, Extras y Perfil.","🗺️ Pasaporte más compacto y recetas editoriales sin depender de APIs.","♿ Mejoras del modo daltónico y de accesibilidad."]},
   {v:"3.4.2",date:"18 nov 2026",changes:["📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.","🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.","📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."]},
   {v:"3.4.0",date:"18 nov 2026",changes:["🌍 Platos internacionales disponibles los sábados y domingos.","🍳 Primeras recetas editoriales escritas manualmente para México y España, con coste aproximado en la moneda del plato y conversión a la moneda del jugador; el pasaporte muestra cobertura por país.","🗺️ Pasaporte culinario con progreso permanente, detalles por país y acceso a las recetas disponibles.","👑 Insignia pública «Owner de Comidadle» asociada al usuario Anas (👑).","📊 Opción para ocultar tu perfil del ranking y seguir viéndote desde tu cuenta.","🤝 Gestión de solicitudes de amistad y duelos reparada; se reiniciaron las relaciones e invitaciones existentes.","🖥️ Ajustes de interfaz para pantallas grandes y eliminación del botón de recarga de recetas estáticas."]},
   {v:"3.4.1",date:"18 nov 2026",changes:["🗺️ Pasaporte: el contenido ocupa bien el panel, empieza desde arriba y mantiene el desplazamiento dentro de la cuadrícula.","📖 Los platos sin receta editorial aparecen como pendientes y ya no ofrecen un botón que abre una página vacía.","📜 El historial ordena las versiones correctamente y muestra la versión más reciente como actual."]},
@@ -2780,7 +2798,7 @@ function showToast(msg,ms=2400){
   },ms);
 }
 function openSideMenu(){document.getElementById("side-menu").classList.add("open");document.getElementById("side-overlay").classList.add("open");document.body.style.overflow="hidden";applyGuestLocks();}
-function closeSideMenu(){document.getElementById("side-menu").classList.remove("open");document.getElementById("side-overlay").classList.remove("open");document.body.style.overflow="";}
+function closeSideMenu(){document.getElementById("side-menu").classList.remove("open");document.getElementById("side-overlay").classList.remove("open");document.body.style.overflow="";document.querySelector(".mobile-dock")?.style.setProperty("--dock-index","0");document.querySelectorAll(".mobile-dock-item").forEach((b,i)=>{b.classList.toggle("is-active",i===0);if(i===0)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
 function updateBadge(){const r=document.getElementById("header-hard-row"),m=document.getElementById("hard-multiplier");if(!r)return;const c=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;r.style.display=c>0?"flex":"none";if(m)m.textContent="x"+c;}
 function openStats(){openModal("stats-modal");renderStats();}
 function renderChangelog(){
@@ -4426,7 +4444,7 @@ onC("share-img-btn",()=>shareResultImage());
 onC("stats-close",()=>closeModal("stats-modal"));
 onC("ranking-close",()=>closeModal("ranking-modal"));onC("ranking-refresh-btn",async()=>{document.getElementById("ranking-list").innerHTML='<div class="ranking-empty">Cargando...</div>';try{renderRankingList(await fetchRanking());}catch(e){}});
 onC("weekly-close",()=>closeModal("weekly-modal"));onC("weekly-refresh-btn",async()=>{document.getElementById("weekly-list").innerHTML='<div class="ranking-empty">Cargando...</div>';try{renderWeeklyList(await fetchWeekly());}catch(e){}});
-onC("profile-close",()=>closeModal("profile-modal"));onC("profile-open-btn",()=>{openProfile();});
+onC("profile-close",()=>{closeModal("profile-modal");document.querySelector(".mobile-dock")?.style.setProperty("--dock-index","0");document.querySelectorAll(".mobile-dock-item").forEach((b,i)=>{b.classList.toggle("is-active",i===0);if(i===0)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});});onC("profile-open-btn",()=>{openProfile();});
 onC("owner-minimize",()=>{closeModal("owner-modal");if(isOwner){document.getElementById("owner-float").style.display="block";}});
 onC("owner-logout",()=>{isOwner=false;isAdmin=false;_ownerSecret=null;closeModal("owner-modal");document.getElementById("owner-float").style.display="none";});
 onC("owner-float-btn",()=>openOwnerPanel());
@@ -6523,6 +6541,7 @@ setTimeout(updateNotifBadge,2000);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
+    dock.style.setProperty('--dock-index', String(Math.max(0, items.findIndex(item => item.dataset.dockAction === action))));
   };
   const syncExtrasBadge = () => {
     const source = document.getElementById('extras-dot');
@@ -6535,16 +6554,33 @@ setTimeout(updateNotifBadge,2000);
       setActive('home');
       document.getElementById('side-menu')?.classList.remove('open');
       document.getElementById('side-overlay')?.classList.remove('open');
+      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(modal => { if (modal.id === 'profile-modal') modal.classList.add('hidden'); });
       document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (action === 'extras') {
       setActive('extras');
-      document.getElementById('menu-open-btn')?.click();
+      document.getElementById('profile-modal')?.classList.add('hidden');
+      document.getElementById('side-menu')?.classList.add('open');
+      document.getElementById('side-overlay')?.classList.add('open');
+      document.body.style.overflow = 'hidden';
     } else if (action === 'profile') {
       setActive('profile');
-      document.getElementById('profile-open-btn')?.click();
+      document.getElementById('side-menu')?.classList.remove('open');
+      document.getElementById('side-overlay')?.classList.remove('open');
+      document.body.style.overflow = '';
+      if (typeof openProfile === 'function') openProfile();
     }
   }));
+  let swipeStartX = 0;
+  dock.addEventListener('touchstart', (event) => { swipeStartX = event.changedTouches[0]?.clientX || 0; }, { passive: true });
+  dock.addEventListener('touchend', (event) => {
+    const endX = event.changedTouches[0]?.clientX || 0;
+    const delta = endX - swipeStartX;
+    if (Math.abs(delta) < 38) return;
+    const current = Math.max(0, items.findIndex(item => item.classList.contains('is-active')));
+    const next = Math.max(0, Math.min(items.length - 1, current + (delta < 0 ? 1 : -1)));
+    if (next !== current) items[next].click();
+  }, { passive: true });
   const badge = document.getElementById('extras-dot');
   if (badge && 'MutationObserver' in window) new MutationObserver(syncExtrasBadge).observe(badge, { attributes: true, attributeFilter: ['style', 'class'] });
   syncExtrasBadge();
