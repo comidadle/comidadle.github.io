@@ -1,16 +1,18 @@
-# Recetas y precios aproximados
+# Recetas editoriales de Comidadle
 
-La función `dish-recipe` genera una receta con Gemini 3.8 Flash usando el nivel gratuito de Google AI Studio. La clave se guarda únicamente como secreto de la Edge Function `GEMINI_API_KEY`; nunca se incluye en el cliente ni en GitHub. El nivel gratuito tiene límites de uso y sus condiciones pueden cambiar. Las solicitudes solo incluyen nombre y país del plato, idioma y código de moneda; no se envían datos de la cuenta.
+Las recetas son contenido editorial propio, escrito y revisado manualmente e incluido directamente en `index.html`, dentro del objeto `EDITORIAL_RECIPES`. No se generan con IA y no dependen de APIs, Edge Functions, claves secretas ni servicios externos.
 
-Para mostrar precios, la función pide una estimación amplia del coste de ingredientes para cuatro raciones en la moneda del país del plato. Si la moneda del perfil es distinta, convierte ese rango con el tipo de referencia diario disponible de Frankfurter. Es una estimación orientativa, no un precio de tienda ni una cotización en tiempo real. Si no hay tipo de cambio para una moneda, se muestra el precio de origen.
+Cada receta contiene ingredientes para cuatro raciones, pasos de preparación, una nota cultural y un rango orientativo de coste en la moneda local del país del plato. Los importes son estimaciones editoriales estáticas: pueden variar por región, tienda y temporada y no representan precios en tiempo real.
 
-## Activación
+## Cobertura actual
 
-1. Crear una clave gratuita en Google AI Studio.
-2. En Supabase, abrir Edge Functions → Secrets y guardar `GEMINI_API_KEY`.
-3. Desplegar la función `dish-recipe` desde `supabase/functions/dish-recipe/index.ts` para aplicar la versión nueva.
-4. Iniciar sesión en la web y abrir un plato descubierto para comprobar la receta.
+La colección editorial actual contiene diez recetas: cinco de México y cinco de España. En el Pasaporte se muestran todos los platos desbloqueados; los diez que tienen receta muestran «Receta disponible» y los demás aparecen atenuados con «Sin receta disponible». No se inventa una receta ni se realiza una petición de red como alternativa.
 
-No compartir ni subir la clave a GitHub. La generación real no se ha probado porque requiere que el propietario añada su propia clave gratuita.
+## Cómo añadir una receta
 
-Fuentes: [nivel gratuito de Gemini API](https://ai.google.dev/gemini-api/docs/pricing), [tipo de cambio de referencia de Frankfurter](https://frankfurter.dev/v2/).
+1. Investigar y redactar la receta manualmente, comprobando que corresponda al plato y a su tradición culinaria.
+2. Añadir una entrada a `EDITORIAL_RECIPES` usando exactamente el nombre del plato que aparece en `ALL_DISHES`.
+3. Incluir `i` (ingredientes), `s` (pasos), `n` (nota cultural), `l` y `h` (coste mínimo y máximo para cuatro raciones), y `c` (código ISO de moneda).
+4. Comprobar que la receta se abre desde el Pasaporte y que no se ha añadido ninguna llamada de red.
+
+No se necesitan secretos ni despliegues de Supabase para publicar recetas.

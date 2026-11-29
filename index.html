@@ -488,6 +488,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .passport-card{min-height:104px;padding:.45rem .25rem}
 }
 
+
+/* 3.4.12 — direction-aware Extras drawer + true desktop workspace */
+@media (min-width: 900px) {
+  body { align-items: stretch; min-height: 100vh; }
+  header, footer, main, #main-shortcuts { width: 100%; }
+  .header-inner, .footer-inner { width: min(100% - 64px, 1760px); max-width: 1760px !important; }
+  #main-shortcuts { width: min(100% - 64px, 1760px) !important; max-width: 1760px !important; margin: 0 auto !important; padding: 18px 0 0 !important; }
+  #main-shortcuts > div { justify-content: flex-end !important; }
+  main { width: 100%; padding: 0 32px; }
+  .game {
+    width: 100% !important; max-width: 1760px !important; margin: 0 auto;
+    padding: 28px 0 72px !important; gap: 20px !important;
+    display: grid !important; grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
+    align-items: start; column-gap: clamp(24px, 3vw, 52px); row-gap: 20px;
+  }
+  .dish-tabs, .subtitle, #yesterday-card, #guest-banner, #special-banner, #result, #trivia-card { grid-column: 1 / -1; }
+  .subtitle { text-align: center; padding: 4px 0 8px; }
+  .subtitle h1 { font-size: clamp(34px, 3.2vw, 54px); }
+  .subtitle p { font-size: 15px; }
+  .dish-tabs { justify-content: center; }
+  .dish-card { grid-column: 1; grid-row: span 1; min-height: clamp(300px, 34vw, 470px); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .dish-emoji { font-size: clamp(76px, 7vw, 112px); }
+  .dish-name { font-size: clamp(32px, 3vw, 46px); text-align:center; }
+  .dish-desc { max-width: 720px; font-size: clamp(15px, 1.2vw, 18px); text-align:center; }
+  .dots { grid-column: 1; justify-content: center; }
+  .hints { grid-column: 1; display: grid; grid-template-columns: 1fr; align-content: start; }
+  .hint { font-size: 14px; padding: 16px 18px; }
+  .country-grid { grid-column: 2; grid-row: 6 / span 3; align-self: stretch; display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  .country-btn { min-height: 68px; font-size: 16px; }
+  .side-menu { width: min(520px, 34vw); max-width: 520px; }
+  .modal-overlay { padding: 28px; }
+  .modal-overlay > .modal { max-width: min(900px, calc(100vw - 80px)); }
+  #cfg-modal .modal, #how-modal .modal, #rules-modal .modal { max-width: min(820px, calc(100vw - 80px)); }
+}
+@media (min-width: 1500px) {
+  main { padding-inline: 48px; }
+  .game { column-gap: 64px; row-gap: 24px; }
+  .country-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
@@ -1851,7 +1890,7 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.10";
+const VERSION="3.4.11";
 const CHANGELOG=[
   {v:"3.4.7",date:"29 nov 2026",changes:["✨ Diseño renovado con navegación móvil más fluida.","🧭 Corregidos los cambios entre Inicio, Extras y Perfil.","🗺️ Pasaporte más compacto y recetas editoriales sin depender de APIs.","♿ Mejoras del modo daltónico y de accesibilidad."]},
   {v:"3.4.2",date:"18 nov 2026",changes:["📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.","🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.","📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."]},
@@ -2889,7 +2928,7 @@ function backToExtrasFromModal(id){
   document.querySelector('.mobile-dock')?.style.setProperty('--dock-index','1');
 }
 let _modalOpenedFromExtras=false;
-function openModal(id){const el=document.getElementById(id);if(el){const fromExtras=_modalOpenedFromExtras;_modalOpenedFromExtras=false;ensureModalTopbar(id,fromExtras);el.classList.remove("hidden");document.body.style.overflow="hidden";}}
+function openModal(id){const el=document.getElementById(id);if(el){const fromExtras=_modalOpenedFromExtras;_modalOpenedFromExtras=false;ensureModalTopbar(id,fromExtras);const modal=el.querySelector('.modal');if(modal)modal.scrollTop=0;el.classList.remove("hidden");document.body.style.overflow="hidden";}}
 function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen)setDockSection('home');}}
 function showToast(msg,ms=2400){
   const t=document.createElement("div");
@@ -6665,18 +6704,40 @@ setTimeout(updateNotifBadge,2000);
       if(typeof openProfile==='function')openProfile();
     }
   }));
-  let sx=0,sy=0;
-  const start=e=>{if(e.touches?.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;};
-  const end=e=>{
-    if(!sx)return;const t=e.changedTouches?.[0];if(!t)return;
-    const dx=t.clientX-sx,dy=t.clientY-sy;sx=0;sy=0;
-    if(Math.abs(dx)<85||Math.abs(dy)>55||Math.abs(dx)<Math.abs(dy)*1.5)return;
-    if(e.target.closest('input,textarea,select,a,.modal,.side-menu'))return;
-    if(e.target.closest('button')&&!e.target.closest('.mobile-dock'))return;
-    const current=Math.max(0,getActive()),next=Math.max(0,Math.min(items.length-1,current+(dx<0?1:-1)));
-    if(next!==current)items[next].click();
+  let touchStart=null;
+  const sideMenu=document.getElementById('side-menu');
+  const sideOverlay=document.getElementById('side-overlay');
+  const isMenuOpen=()=>!!sideMenu?.classList.contains('open');
+  const openExtrasByGesture=()=>{
+    if(isMenuOpen())return;
+    setActive('extras');
+    sideMenu?.classList.add('open');sideOverlay?.classList.add('open');
+    document.body.style.overflow='hidden';
   };
-  document.addEventListener('touchstart',start,{passive:true});document.addEventListener('touchend',end,{passive:true});
+  const closeExtrasByGesture=()=>{
+    if(!isMenuOpen())return;
+    sideMenu?.classList.remove('open');sideOverlay?.classList.remove('open');
+    document.body.style.overflow='';
+    setActive('home');
+  };
+  const start=e=>{
+    if(e.touches?.length!==1)return;
+    const t=e.touches[0];
+    touchStart={x:t.clientX,y:t.clientY,fromMenu:!!e.target.closest('#side-menu'),menuOpen:isMenuOpen()};
+  };
+  const end=e=>{
+    if(!touchStart)return;
+    const t=e.changedTouches?.[0],startPoint=touchStart;touchStart=null;
+    if(!t)return;
+    const dx=t.clientX-startPoint.x,dy=t.clientY-startPoint.y;
+    if(Math.abs(dx)<75||Math.abs(dy)>55||Math.abs(dx)<Math.abs(dy)*1.35)return;
+    if(e.target.closest('input,textarea,select,button,a,.modal,.mobile-dock'))return;
+    // Extras enters from the left: swipe right from the left edge. Close it by swiping left inside the drawer.
+    if(startPoint.menuOpen&&startPoint.fromMenu&&dx<0){closeExtrasByGesture();return;}
+    if(!startPoint.menuOpen&&!startPoint.fromMenu&&startPoint.x<42&&dx>0){openExtrasByGesture();}
+  };
+  document.addEventListener('touchstart',start,{passive:true});
+  document.addEventListener('touchend',end,{passive:true});
   const badge=document.getElementById('extras-dot');if(badge&&'MutationObserver'in window)new MutationObserver(syncBadge).observe(badge,{attributes:true,attributeFilter:['style','class']});syncBadge();
 })();
 </script>
@@ -6684,3 +6745,4 @@ setTimeout(updateNotifBadge,2000);
 <!-- Weekly Summary Modal -->
 </body>
 </html>
+

@@ -2,6 +2,8 @@
 
 Juego diario para adivinar el país de origen de distintos platos.
 
+Versión pública: **3.4.12**. Incluye navegación por gestos del menú Extras y una distribución específica para pantallas de escritorio.
+
 ## Estructura del repositorio
 
 - `index.html`: juego completo, datos y recetas editoriales.
