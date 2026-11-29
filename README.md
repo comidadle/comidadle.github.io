@@ -1,36 +1,41 @@
 # Comidadle
 
-Juego de adivinar el país de origen de un plato. La rama `codex/i18n-review` incluye una versión jugable para revisar español, inglés, francés, alemán, portugués de Brasil y portugués de Portugal antes de publicarlos.
+Juego diario para adivinar el país de origen de distintos platos.
 
-## Probar desde móvil y PC
+## Estructura del repositorio
 
-Abrir [la demo privada](https://comidadle-idiomas-demo.burlyonyx1.chatgpt.site/preview/index.html). Si pide acceso, entrar con la cuenta de ChatGPT propietaria. Este enlace funciona sin encender el servidor del ordenador.
+- `index.html`: juego completo, datos y recetas editoriales.
+- `manifest.json` y `sw.js`: instalación como PWA y funcionamiento sin conexión.
+- `.github/workflows/pages.yml`: publicación de la web en GitHub Pages.
+- `.github/workflows/supabase-migrations.yml`: despliegue manual y separado de migraciones de Supabase.
+- `supabase/migrations/`: cambios de base de datos.
+- `docs/RECETAS.md`: cómo se mantienen las recetas.
+- `tests/`: pruebas automáticas esenciales.
 
-## Ejecutar en el ordenador
+El repositorio contiene solo lo necesario para mantener y publicar la versión oficial. El antiguo prototipo de revisión de traducciones y sus archivos duplicados se han excluido: no se cargaban en la web pública.
 
-```powershell
-npm ci
-python -m http.server 8765 --bind 127.0.0.1
-```
+## Publicar la web
 
-Abrir [la demo](http://127.0.0.1:8765/preview/index.html), elegir el idioma y pulsar **Probar sin cuenta (demostración)**. También se puede cambiar desde Configuración. La demo bloquea las escrituras a Supabase; no modifica la cuenta ni el ranking reales. Las partidas de demostración se guardan en este navegador y origen local.
+En GitHub, configura **Settings → Pages → Build and deployment → Source: GitHub Actions**. El workflow `Deploy Comidadle` publica únicamente `index.html`, `manifest.json` y `sw.js` al actualizar la rama `main`. No necesita Node ni secretos de Supabase.
 
-Los seis catálogos incluyen 1.230 claves de interfaz, 1.154 descripciones y 5.770 pistas por idioma. Se conserva el nombre original y se añade debajo su traducción cuando cambia en el idioma elegido. La [tabla de revisión](http://127.0.0.1:8765/i18n/review.html) permite buscar textos y compararlos con el español.
+## Supabase
 
-**Las traducciones siguen siendo borradores editoriales.** Hay generación automática inicial, controles revisados y adaptación regional portuguesa; no se ha aprobado cada frase. `index.html`, `sw.js` y `manifest.json` públicos conservan su contenido. Esta rama no activa los idiomas en producción.
+Las migraciones se ejecutan desde un workflow independiente para que un error de base de datos no bloquee la publicación de la web. Para usarlo, añade estos secretos al repositorio:
 
-## Verificar
+- `SUPABASE_ACCESS_TOKEN`
+- `SUPABASE_DB_PASSWORD`
 
-Node.js 24 y Chrome instalado:
+Después ejecuta manualmente `Supabase migrations`. El proyecto predeterminado es `dacgheuzlhybesnqjqzn`; puedes cambiar el `project_ref` al iniciar el workflow. No se despliega ninguna Edge Function de recetas.
 
-```powershell
+## Probar localmente
+
+```bash
 npm test
-npm run i18n:check-preview
-npm run i18n:test-browser
-npm run i18n:test-game
-npm run i18n:test-offline
+python -m http.server 8765
 ```
 
-Las pruebas de navegador usan respuestas locales simuladas. Comprueban partidas, conservación del progreso, pantallas, comentarios originales, bloqueo de escrituras y arranque sin conexión. `npm run i18n:check` mantiene el bloqueo de publicación hasta completar la revisión editorial.
+Abre `http://localhost:8765/`.
 
-La arquitectura, generación y pendientes están documentados en [docs/IDIOMAS.md](docs/IDIOMAS.md). La función de recetas multilingües incluida está preparada y probada localmente; todavía no está desplegada en Supabase.
+## Recetas
+
+Las recetas están escritas manualmente dentro de `index.html`, en `EDITORIAL_RECIPES`. No se generan con IA ni consultan APIs. El Pasaporte muestra todos los platos desbloqueados; solo los que tienen receta muestran **«Receta disponible»** y se pueden abrir.

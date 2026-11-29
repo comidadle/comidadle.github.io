@@ -6,7 +6,7 @@ Cada receta contiene ingredientes para cuatro raciones, pasos de preparación, u
 
 ## Cobertura actual
 
-La colección editorial inicial cubre platos seleccionados de México y España. Los demás platos muestran el estado «Receta editorial en preparación»; no se inventa una receta ni se realiza una petición de red como alternativa.
+La colección editorial actual contiene diez recetas: cinco de México y cinco de España. En el Pasaporte se muestran todos los platos desbloqueados; los diez que tienen receta muestran «Receta disponible» y los demás aparecen atenuados con «Sin receta disponible». No se inventa una receta ni se realiza una petición de red como alternativa.
 
 ## Cómo añadir una receta
 
