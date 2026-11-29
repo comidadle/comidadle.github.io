@@ -6,7 +6,7 @@ Cada receta contiene ingredientes para cuatro raciones, pasos de preparación, u
 
 ## Cobertura actual
 
-La colección editorial actual contiene 25 recetas: las diez iniciales de México y España, más 15 nuevas de Argentina, Perú, Colombia, Venezuela, El Salvador, Honduras, Costa Rica, Brasil, Puerto Rico y España. En el Pasaporte se muestran todos los platos desbloqueados; los diez que tienen receta muestran «Receta disponible» y los demás aparecen atenuados con «Sin receta disponible». No se inventa una receta ni se realiza una petición de red como alternativa.
+La colección editorial actual contiene 40 recetas: las 25 de la versión anterior y 15 nuevas de México, Argentina, Perú, Colombia, Venezuela, Cuba y Brasil. En el Pasaporte se muestran todos los platos desbloqueados; los que tienen receta muestran «Receta disponible» y los demás aparecen atenuados con «Sin receta disponible». No se inventa una receta ni se realiza una petición de red como alternativa.
 
 ## Cómo añadir una receta
 

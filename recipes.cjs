@@ -8,9 +8,9 @@ const match=html.match(/const EDITORIAL_RECIPES=(\{[\s\S]*?\n\};)/);
 assert.ok(match,'EDITORIAL_RECIPES está definido en el HTML público');
 const recipes=vm.runInNewContext('('+match[1].slice(0,-1)+')');
 
-test('se conservan las diez recetas iniciales y se incorporan quince nuevas',()=>{
-  assert.equal(Object.keys(recipes).length,25);
-  for(const name of ['Empanadas Salteñas','Lomo Saltado','Ají de Gallina','Bandeja Paisa','Arepa Venezolana','Pupusas Salvadoreñas','Baleada Hondureña','Gallo Pinto Tico','Feijoada Brasileña','Churros con Chocolate','Patatas Bravas','Fabada Asturiana','Causa Limeña','Mofongo Boricua','Salmorejo Cordobés']) assert.ok(recipes[name], 'falta '+name);
+test('se conservan las recetas anteriores y se incorporan quince nuevas',()=>{
+  assert.equal(Object.keys(recipes).length,40);
+  for(const name of ['Empanadas Salteñas','Lomo Saltado','Ají de Gallina','Bandeja Paisa','Arepa Venezolana','Pupusas Salvadoreñas','Baleada Hondureña','Gallo Pinto Tico','Feijoada Brasileña','Churros con Chocolate','Patatas Bravas','Fabada Asturiana','Causa Limeña','Mofongo Boricua','Salmorejo Cordobés','Chilaquiles','Birria de Res','Asado Argentino','Locro Andino','Alfajor Argentino','Ceviche Peruano','Anticuchos','Ajiaco Bogotano','Sancocho Colombiano','Pabellón Criollo','Hallaca Navideña','Cachapa','Ropa Vieja Cubana','Moqueca Baiana','Pão de Queijo']) assert.ok(recipes[name], 'falta '+name);
 });
 test('cada receta editorial tiene ingredientes, pasos, nota y coste',()=>{
   for(const [name,recipe] of Object.entries(recipes)){
