@@ -440,6 +440,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .side-menu-section{padding:10px 12px}
  .side-menu-item{padding:9px 10px}
 }
+/* 3.4.10 — final spacing and alignment pass */
+.subtitle{width:100%;align-self:center;text-align:center!important;padding:8px 8px 2px!important;margin-inline:auto}
+.subtitle h1,.subtitle p{width:100%;text-align:center!important;margin-inline:auto}
+.subtitle h1{max-width:900px;letter-spacing:-.035em}
+.subtitle p{max-width:620px;line-height:1.45}
+.yesterday-card{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:14px;padding:15px 18px!important;min-height:112px}
+.yesterday-emoji{display:flex;align-items:center;justify-content:center;width:52px;height:52px;font-size:34px}
+.yesterday-info{min-width:0;width:100%}
+.yesterday-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.yesterday-label{margin:0;font-size:11px;letter-spacing:.1em}
+.yesterday-count{font-size:11px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.yesterday-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%}
+.yesterday-result{display:flex;align-items:center;justify-content:center;gap:9px;min-height:39px;padding:5px 8px;border:1px solid rgba(255,255,255,.075);border-radius:11px;background:rgba(255,255,255,.035)}
+.yesterday-result-mark{font-size:19px;line-height:1;white-space:nowrap}
+.yesterday-result-flag{font-size:17px;line-height:1;white-space:nowrap}
+.yesterday-name,.yesterday-country{display:none}
+.modal{scroll-padding-top:72px;overscroll-behavior:contain}
+.modal-topbar{box-sizing:border-box;height:66px;min-height:66px;max-height:66px;flex:0 0 66px;align-items:center;gap:9px;margin:-22px -18px 15px!important;padding:0 15px!important;overflow:visible}
+.modal-topbar .modal-title{display:flex;align-items:center;min-height:0;height:100%;margin:0!important;padding:0 2px 0 0!important;line-height:1.2;font-size:clamp(16px,4vw,20px)}
+.modal-topbar .modal-close{align-self:center;flex:0 0 38px;width:38px;height:38px;margin:0!important}
+.modal-overlay{align-items:center!important;justify-content:center!important}
+.modal-overlay>.modal{align-self:center;margin:auto!important}
+@media(max-width:600px){
+ .subtitle{padding:5px 5px 0!important}
+ .subtitle h1{font-size:clamp(25px,7vw,34px)!important;line-height:1.08!important;margin-bottom:6px!important}
+ .subtitle p{font-size:12px!important}
+ .yesterday-card{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:12px 12px!important;min-height:94px}
+ .yesterday-emoji{width:42px;height:42px;font-size:29px}
+ .yesterday-results{gap:6px}
+ .yesterday-result{min-height:36px;gap:6px;padding:4px 5px;border-radius:9px}
+ .yesterday-result-mark{font-size:17px}
+ .yesterday-result-flag{font-size:15px}
+ .modal-topbar{height:60px;min-height:60px;max-height:60px;flex-basis:60px;margin:-22px -18px 12px!important;padding:0 13px!important}
+ .modal-topbar .modal-title{font-size:18px!important}
+}
 @media(max-width:600px){
  .modal-overlay{align-items:center!important;justify-content:center!important;padding:12px!important}
  .modal-overlay>.modal{margin:auto!important;max-height:min(84dvh,760px)!important;max-height:min(84svh,760px)!important;overflow-y:auto!important;overscroll-behavior:contain}
@@ -1816,7 +1851,7 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.9";
+const VERSION="3.4.10";
 const CHANGELOG=[
   {v:"3.4.7",date:"29 nov 2026",changes:["✨ Diseño renovado con navegación móvil más fluida.","🧭 Corregidos los cambios entre Inicio, Extras y Perfil.","🗺️ Pasaporte más compacto y recetas editoriales sin depender de APIs.","♿ Mejoras del modo daltónico y de accesibilidad."]},
   {v:"3.4.2",date:"18 nov 2026",changes:["📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.","🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.","📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."]},
@@ -3362,7 +3397,7 @@ function renderYesterday(){
   // Se muestra siempre el plato de ayer (jugado o no): las casillas no jugadas se marcan
   // con ⬜, pero la tarjeta ya no se oculta por completo cuando el usuario no jugó ayer.
   const res=yS.map(s=>!s||!s.done?"⬜":s.log[s.log.length-1]===true?"✅":"❌");
-  el.innerHTML=`<div class="yesterday-card"><div class="yesterday-emoji">${yD[0].emoji}</div><div class="yesterday-info"><div class="yesterday-label">Ayer</div><div class="yesterday-name">${res.join(" ")} — 3 platos</div><div class="yesterday-country">${yD.map(d=>d.flag).join(" ")}</div></div></div>`;
+  el.innerHTML=`<div class="yesterday-card"><div class="yesterday-emoji" aria-hidden="true">${yD[0].emoji}</div><div class="yesterday-info"><div class="yesterday-heading"><div class="yesterday-label">Ayer</div><div class="yesterday-count">3 platos</div></div><div class="yesterday-results">${yD.map((d,i)=>`<div class="yesterday-result"><span class="yesterday-result-mark">${res[i]}</span><span class="yesterday-result-flag">${d.flag}</span></div>`).join("")}</div></div></div>`;
 }
 
 // ═══ INFINITE ═══
