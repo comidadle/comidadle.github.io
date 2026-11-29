@@ -1584,7 +1584,7 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 {name:"Nacatamal de Pollo Nicaragüense",emoji:"🌿",country:"Nicaragua",flag:"🇳🇮",desc:"Tamal grande de masa de maíz con pollo, arroz, aceitunas y chiltoma, envuelto en hoja de plátano.",hints:["La versión de pollo es una alternativa al nacatamal clásico de cerdo","La masa lleva masa de maíz con mantequilla y caldo para quedar suave","La chiltoma —pimiento dulce— le da el aroma típico nicaragüense","Se envuelve en hoja de plátano y se hierve durante tres horas","Los sábados son el día tradicional para prepararlos y comerlos el domingo"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
 {name:"Gallo Pinto Nicaragüense",emoji:"🫘",country:"Nicaragua",flag:"🇳🇮",desc:"Arroz y frijoles negros salteados juntos con cebolla y cilantro, desayuno nacional nicaragüense.",hints:["Nicaragua y Costa Rica disputan quién tiene el mejor gallo pinto","La versión nicaragüense usa frijoles negros y no lleva salsa Lizano","Se fríe el arroz ya cocinado junto a los frijoles con cebolla","Se sirve con huevo revuelto, queso seco y maduro frito al desayuno","El nombre viene del aspecto moteado blanco y negro del plato"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
 {name:"Vigorón Nicaragüense",emoji:"🐷",country:"Nicaragua",flag:"🇳🇮",desc:"Yuca cocida con chicharrón crujiente y curtido de repollo servido en hoja de plátano.",hints:["Se sirve sobre hoja de plátano en vez de plato —la presentación clásica—","El curtido de repollo agrio contrasta con la grasa del chicharrón","Granada, ciudad colonial del lago, es donde se originó el vigorón","Se vende en puestos callejeros y mercados de toda Nicaragua","El nombre vigorón viene de la publicidad de un medicamento del siglo XIX"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
-{name:"Indio Viejo Nicaragüense",emoji:"🍲",country:"Nicaragua",flag:"🇳🇮",desc:"Guiso espeso de masa de maíz con carne deshilachada de res, tomate, achiote y menta.",hints:["La masa de maíz disuelve en el caldo y espesa el guiso completamente","La menta fresca dentro es el aroma que lo hace completamente único","Es uno de los platos más antiguos y precolombinos de Nicaragua","Se sirve con arroz blanco y tortillas de maíz como acompañamiento","Los restaurantes de Managua lo sirven como plato típico de la cocina nacional"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
+{name:"Indio Viejo",hidden:true,emoji:"🍲",country:"Nicaragua",flag:"🇳🇮",desc:"Guiso espeso de masa de maíz con carne deshilachada de res, tomate, achiote y menta.",hints:["La masa de maíz disuelve en el caldo y espesa el guiso completamente","La menta fresca dentro es el aroma que lo hace completamente único","Es uno de los platos más antiguos y precolombinos de Nicaragua","Se sirve con arroz blanco y tortillas de maíz como acompañamiento","Los restaurantes de Managua lo sirven como plato típico de la cocina nacional"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
 {name:"Plátano Frito con Cuajada",emoji:"🍌",country:"Nicaragua",flag:"🇳🇮",desc:"Plátano maduro frito en rodajas con cuajada —queso fresco— y crema ácida encima.",hints:["La cuajada es el queso fresco más típico de Nicaragua, suave y húmedo","El plátano muy maduro se fríe hasta caramelizarse por fuera","La crema ácida se sirve encima junto con la cuajada desmenuzada","Es la merienda más popular de las tardes nicaragüenses en el campo","La combinación dulce-salado del plátano y la cuajada es el placer local"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
 {name:"Güirilas Nicaragüenses",emoji:"🫓",country:"Nicaragua",flag:"🇳🇮",desc:"Tortillas gruesas y dulces de maíz tierno cocinadas en comal, con crema y queso.",hints:["El maíz tierno dulce hace que la tortilla tenga un sabor dulzón natural","Son más gruesas y dulces que las tortillas salvadoreñas o guatemaltecas","La crema ácida y el queso seco rallado son sus acompañamientos clásicos","Son el desayuno y merienda de temporada cuando hay maíz tierno disponible","Nicaragua las vende en los mercados a lo largo de todo el año entero"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
 {name:"Sopa de Res Nicaragüense",emoji:"🍖",country:"Nicaragua",flag:"🇳🇮",desc:"Caldo de costilla de res con papas, chayotes, yuca y hierbas del campo nicaragüense.",hints:["La costilla con hueso da el caldo más sabroso y gelatinoso","El chayote —güisquil— y la yuca son las verduras más características","Las hierbas del campo —culantro y orégano— le dan el aroma local","Es el almuerzo dominical más tradicional de las familias nicaragüenses","Se sirve con tortillas de maíz recién hechas siempre"],dist:["México","Honduras","El Salvador","Costa Rica","Guatemala","Cuba","Venezuela"]},
@@ -1981,8 +1981,15 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.25";
+const VERSION="3.4.26";
 const CHANGELOG=[
+  {
+    "v": "3.4.26",
+    "date": "29 nov 2026",
+    "changes": [
+      "🍲 Se elimina el duplicado «Indio Viejo Nicaragüense»: queda una única entrada, «Indio Viejo»."
+    ]
+  },
   {
     "v": "3.4.25",
     "date": "29 nov 2026",
@@ -2271,7 +2278,7 @@ Francia:"🇫🇷",Italia:"🇮🇹",Japón:"🇯🇵",India:"🇮🇳",China:"�
 const ALL_COUNTRIES=Object.keys(FLAGS);
 function getFlag(c){return FLAGS[c]||"🏳️";}
 function seededRng(seed){let s=seed>>>0;return()=>{s=Math.imul(s^(s>>>15),s|1)^(s^(s>>>7))*(s|61);return((s^(s>>>14))>>>0)/0x100000000;};}
-function shuffleWithSeed(arr,seed){const a=[...arr],rng=seededRng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffleWithSeed(arr,seed){const a=arr.filter(x=>!x?.hidden),rng=seededRng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // ═══ DATE + DISHES ═══
 const _now=new Date(),_year=_now.getFullYear(),_startY=new Date(_year,0,0);
@@ -2745,7 +2752,7 @@ const EDITORIAL_RECIPES={
 "Moqueca Baiana":{i:["600 g de pescado blanco firme en trozos","200 g de gambas peladas (opcional)","1 cebolla, 1 pimiento y 2 tomates","200 ml de leche de coco","2 cucharadas de aceite de dendê (o aceite suave)","Lima, cilantro, ajo y sal"],s:["Sazona el pescado con lima, ajo y sal durante 10 minutos en frío.","Coloca cebolla, pimiento y tomate en una cazuela con el aceite y cocina unos minutos.","Añade el pescado y la leche de coco; tapa y cocina suavemente 8–12 minutos, sin remover en exceso.","Incorpora las gambas al final si las usas y cocina hasta que estén hechas; termina con cilantro."],n:"La moqueca baiana se distingue por el aceite de dendê y la leche de coco; evita hervirla con fuerza para no romper el pescado.",l:65,h:82,c:"BRL"},
 "Pão de Queijo":{i:["250 g de polvilho azedo (almidón agrio de yuca)","100 ml de leche","60 ml de aceite","1 huevo","120 g de queso meia-cura o parmesano rallado","½ cucharadita de sal"],s:["Calienta leche, aceite y sal hasta que empiecen a humear; vierte sobre el almidón y mezcla.","Deja templar y añade el huevo y el queso; amasa hasta obtener una masa homogénea y algo pegajosa.","Con las manos ligeramente aceitadas, forma bolitas pequeñas y colócalas separadas en una bandeja.","Hornea a 190 °C durante 20–25 minutos, hasta que se inflen y doren ligeramente."],n:"El polvilho azedo aporta la textura elástica característica; no lo sustituyas por harina de trigo.",l:18,h:24,c:"BRL"},
 };
-function editorialRecipeCoverage(country){const dishes=ALL_DISHES.filter(d=>d.country===country);const ready=dishes.filter(d=>Object.prototype.hasOwnProperty.call(EDITORIAL_RECIPES,d.name)).length;return{ready,total:dishes.length,percent:dishes.length?Math.round(ready/dishes.length*100):0};}
+function editorialRecipeCoverage(country){const dishes=ALL_DISHES.filter(d=>!d.hidden&&d.country===country);const ready=dishes.filter(d=>Object.prototype.hasOwnProperty.call(EDITORIAL_RECIPES,d.name)).length;return{ready,total:dishes.length,percent:dishes.length?Math.round(ready/dishes.length*100):0};}
 function openDishRecipe(name,country,emoji,flag){
   _activeRecipe={name,country,emoji,flag};
   closeModal("passport-country-modal");closeModal("passport-modal");
@@ -3619,7 +3626,7 @@ function buildTriviaQuestion(d,dishIdx){
   const tryHint=()=>{
     if(!d.hints||!d.hints.length)return null;
     const correctHint=d.hints[seed%d.hints.length];
-    const pool=ALL_DISHES.filter(x=>x.name!==d.name&&x.hints&&x.hints.length);
+    const pool=ALL_DISHES.filter(x=>!x.hidden&&x.name!==d.name&&x.hints&&x.hints.length);
     if(pool.length<3)return null;
     const decoyDishes=shuffleWithSeed(pool,seed).slice(0,3);
     const decoys=decoyDishes.map((dd,i)=>dd.hints[(seed+i)%dd.hints.length]);
@@ -3633,10 +3640,10 @@ function buildTriviaQuestion(d,dishIdx){
     return{type:"country",prompt:"¿De qué país es originario "+d.name+"?",correctAnswer:d.country,options};
   };
   const tryDish=()=>{
-    const sameCountry=ALL_DISHES.filter(x=>x.country===d.country&&x.name!==d.name);
+    const sameCountry=ALL_DISHES.filter(x=>!x.hidden&&x.country===d.country&&x.name!==d.name);
     if(!sameCountry.length)return null;
     const correct=shuffleWithSeed(sameCountry,seed)[0];
-    const otherCountryDishes=ALL_DISHES.filter(x=>x.country!==d.country);
+    const otherCountryDishes=ALL_DISHES.filter(x=>!x.hidden&&x.country!==d.country);
     if(otherCountryDishes.length<3)return null;
     const decoys=shuffleWithSeed(otherCountryDishes,seed+3).slice(0,3);
     const options=shuffleWithSeed([correct.name,...decoys.map(x=>x.name)],seed+4);
@@ -3851,7 +3858,7 @@ function loadInfinite(d){
     const grid=opts.map(c=>`<button class="country-btn${iDone&&c===d.country?" correct-answer":""}" ${iDone||iWrong.has(c)?"disabled":""} data-c="${c}"><span>${getFlag(c)}</span><span>${c}</span></button>`).join("");
     sec.innerHTML=`<div class="infinite-section"><div class="infinite-header"><div class="infinite-title">♾️ Modo Infinito</div><div class="infinite-score">Aciertos: <span>${iWins}/${iTotal}</span></div></div><div class="dish-card" style="margin-bottom:.875rem"><span class="dish-emoji">${d.emoji}</span><div class="dish-name">${masked}</div>${!cfg.noDesc?`<div class="dish-desc">${d.desc}</div>`:""}</div><div class="dots" style="margin-bottom:.875rem">${dots}</div>${hints?`<div class="hints" style="margin-bottom:.875rem">${hints}</div>`:""}<div class="country-grid">${grid}</div>${iDone?`<button class="infinite-btn" id="inf-next">Siguiente plato ➜</button>`:""}`;
     sec.querySelectorAll(".country-btn:not([disabled])").forEach(btn=>{btn.onclick=()=>{const c=btn.dataset.c;if(c===d.country){playCorrect();iLog.push(true);iWins++;iTotal++;iDone=true;ri();setTimeout(()=>{launchConfetti();playWin();hapticWin();},300);bumpMission("play_infinite_2");}else{playWrong();iLog.push(false);iWrong.add(c);if(iLog.length>=MAX){iTotal++;iDone=true;ri();setTimeout(()=>playLose(),400);bumpMission("play_infinite_2");}else ri();}};});
-    const nb=document.getElementById("inf-next");if(nb)nb.onclick=()=>{const pool=ALL_DISHES.filter(x=>x.name!==d.name);loadInfinite(pool[Math.random()*pool.length|0]);};
+    const nb=document.getElementById("inf-next");if(nb)nb.onclick=()=>{const pool=ALL_DISHES.filter(x=>!x.hidden&&x.name!==d.name);loadInfinite(pool[Math.random()*pool.length|0]);};
   }ri();
 }
 
@@ -4082,7 +4089,7 @@ let infWins=0,infTotal=0,infDish=null;
 
 function openInfiniteModal(){
   openModal("infinite-modal");
-  const pool=ALL_DISHES.filter(d=>!DAILY.some(x=>x.name===d.name));
+  const pool=ALL_DISHES.filter(d=>!d.hidden&&!DAILY.some(x=>x.name===d.name));
   infDish=pool[Math.floor(Math.random()*pool.length)];
   infWins=0;infTotal=0;
   renderInfiniteGame();
@@ -4121,7 +4128,7 @@ function renderInfiniteGame(){
       };
     });
     const nb=document.getElementById("inf-next-btn");
-    if(nb)nb.onclick=()=>{const pool=ALL_DISHES.filter(x=>x.name!==d.name);infDish=pool[Math.floor(Math.random()*pool.length)];renderInfiniteGame();};
+    if(nb)nb.onclick=()=>{const pool=ALL_DISHES.filter(x=>!x.hidden&&x.name!==d.name);infDish=pool[Math.floor(Math.random()*pool.length)];renderInfiniteGame();};
   }
   render();
 }
@@ -4130,7 +4137,7 @@ function renderInfiniteGame(){
 let memWins=0,memTotal=0,memStreak=0,memDish=null;
 function openMemoryModal(){
   openModal("memory-modal");
-  memDish=ALL_DISHES[Math.floor(Math.random()*ALL_DISHES.length)];
+  {const pool=ALL_DISHES.filter(d=>!d.hidden);memDish=pool[Math.floor(Math.random()*pool.length)];}
   memWins=0;memTotal=0;memStreak=0;
   showMemoryIntro();
 }
@@ -4212,7 +4219,7 @@ function startMemoryRound(){
         <button class="play-btn" id="mem-next-btn" style="margin-top:.25rem">Siguiente plato ➜</button>
       </div>`;
     document.getElementById("mem-next-btn").onclick=()=>{
-      const pool=ALL_DISHES.filter(x=>x.name!==memDish.name);
+      const pool=ALL_DISHES.filter(x=>!x.hidden&&x.name!==memDish.name);
       memDish=pool[Math.floor(Math.random()*pool.length)];
       startMemoryRound();
     };
@@ -4350,6 +4357,8 @@ let _giftTargetUser=null;
 const PASSPORT_KEY="comidadle_passport";
 let passport={};
 try{passport=JSON.parse(localStorage.getItem(PASSPORT_KEY)||"{}");}catch(e){passport={};}
+// Unifica el nombre antiguo sin perder el desbloqueo guardado en el Pasaporte.
+if(Array.isArray(passport.Nicaragua)&&passport.Nicaragua.includes("Indio Viejo Nicaragüense")){passport.Nicaragua=[...new Set(passport.Nicaragua.map(n=>n==="Indio Viejo Nicaragüense"?"Indio Viejo":n))];try{localStorage.setItem(PASSPORT_KEY,JSON.stringify(passport));}catch(e){}}
 function recordPassport(dish){
   if(isGuest||isBanned)return;
   if(!dish||!dish.country||!dish.name)return;
@@ -4409,7 +4418,7 @@ function renderPassportGrid(){
   const international=typeof SUNDAY_INTERNATIONAL_DISHES!=="undefined"?SUNDAY_INTERNATIONAL_DISHES:[];
   el.innerHTML=PASSPORT_COUNTRIES.map(c=>{
     const flag=isoFlag(c.iso),safe=c.name.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
-    const dishes=(c.active?ALL_DISHES:international).filter(d=>d.country===c.name);
+    const dishes=(c.active?ALL_DISHES:international).filter(d=>!d.hidden&&d.country===c.name);
     const solved=passport[c.name]||[],done=solved.length,total=dishes.length,pct=total?Math.min(100,Math.round(done/total*100)):0;
     if(c.name==="Israel")return "<button class='passport-card locked' disabled aria-label='Israel no disponible'><span style='font-size:28px'>"+flag+"</span><strong style='font-size:11px'>Israel</strong><span style='font-size:9px;color:var(--red)'>No disponible</span></button>";
     const active=!!c.active,unlocked=done>0,canOpen=active||total>0;
@@ -4454,7 +4463,7 @@ function openPassportCountry(name,active,unlocked){
       <div style="font-size:13px;color:var(--text-muted)">🔒 Todavía no has acertado ningún plato de este país. ¡Sigue jugando para desbloquearlo!</div>
     </div>`;
   }else{
-    const dishes=ALL_DISHES.filter(d=>d.country===name);
+    const dishes=ALL_DISHES.filter(d=>!d.hidden&&d.country===name);
     const solved=passport[name]||[];
     const discovered=dishes.filter(d=>solved.includes(d.name));
     const remaining=Math.max(0,dishes.length-discovered.length);
@@ -5726,7 +5735,7 @@ function renderDuelVoting(row,role){
 }
 
 function pickDishIndices(count){
-  const idxs=shuffleWithSeed(ALL_DISHES.map((_,i)=>i),Date.now()%999983);
+  const idxs=shuffleWithSeed(ALL_DISHES.map((d,i)=>d.hidden?-1:i).filter(i=>i>=0),Date.now()%999983);
   return idxs.slice(0,count);
 }
 
