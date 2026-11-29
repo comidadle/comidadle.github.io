@@ -1,8 +1,10 @@
+const OFFLINE_MESSAGES={"es":"Sin conexión y sin copia guardada todavía. Abre Comidadle una vez con internet para poder jugar sin conexión después.","en":"You are offline and no saved copy is available yet. Open Comidadle once with an internet connection to play offline later.","fr":"Vous êtes hors connexion et aucune copie n’a encore été enregistrée. Ouvrez Comidadle une fois avec une connexion Internet pour pouvoir jouer hors connexion ensuite.","de":"Du bist offline und es ist noch keine Kopie gespeichert. Öffne Comidadle einmal mit Internetverbindung, damit du später offline spielen kannst.","pt-BR":"Você está sem conexão e ainda não há uma cópia salva. Abra o Comidadle uma vez com internet para poder jogar offline depois.","pt-PT":"Estás sem ligação e ainda não há uma cópia guardada. Abre o Comidadle uma vez com internet para poderes jogar offline depois."};
+function offlineMessage(request){const requested=(request.headers.get("Accept-Language")||self.navigator.language||"es").split(",")[0].toLowerCase();const locale=requested.startsWith("pt-pt")?"pt-PT":requested.startsWith("pt")?"pt-BR":requested.split("-")[0];return OFFLINE_MESSAGES[locale]||OFFLINE_MESSAGES.es;}
 // Comidadle service worker — offline play support
 // Bump CACHE_VERSION whenever you release a new version of index.html so
 // clients pick up the fresh copy instead of serving a stale cached one.
-const CACHE_VERSION = "v3.4.2";
-const CACHE_NAME = "comidadle-" + CACHE_VERSION + "-shell-1";
+const CACHE_VERSION = "v3.3.0";
+const CACHE_NAME = "comidadle-preview-" + CACHE_VERSION + "-preview-2f194e44cf91";
 
 // The app shell: index.html is a single self-contained file with ALL game
 // data embedded inline (dish list, hints, everything). Today's dish is
@@ -10,6 +12,17 @@ const CACHE_NAME = "comidadle-" + CACHE_VERSION + "-shell-1";
 // one file is enough to let the daily game, Infinito and Memoria all work
 // fully offline — no separate data file to worry about.
 const APP_SHELL = [
+  "./app.js?v=2f194e44cf91",
+  "../i18n/runtime.js?v=2f194e44cf91",
+  "../i18n/geography.js?v=2f194e44cf91",
+  "../i18n/passport.js?v=2f194e44cf91",
+  "../i18n/game-boot.js?v=2f194e44cf91",
+  "../locales/catalogs/es.json?v=2f194e44cf91",
+  "../locales/catalogs/en.json?v=2f194e44cf91",
+  "../locales/catalogs/fr.json?v=2f194e44cf91",
+  "../locales/catalogs/de.json?v=2f194e44cf91",
+  "../locales/catalogs/pt-BR.json?v=2f194e44cf91",
+  "../locales/catalogs/pt-PT.json?v=2f194e44cf91",
   "./",
   "./index.html",
   "./manifest.json",
@@ -48,7 +61,7 @@ self.addEventListener("activate", (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((n) => n.startsWith("comidadle-") && n !== CACHE_NAME)
+          .filter((n) => n.startsWith("comidadle-preview-") && n !== CACHE_NAME)
           .map((n) => caches.delete(n))
       );
       await self.clients.claim();
@@ -73,23 +86,20 @@ function isCdnAsset(url) {
 // Stale-while-revalidate: serve the cached copy immediately for instant
 // load + offline support, and update the cache in the background whenever
 // the network is available so the next load gets fresh content.
-async function networkFirst(request) {
+async function staleWhileRevalidate(request) {
   const cache = await caches.open(CACHE_NAME);
-  try {
-    const response = await fetch(request, { cache: "no-cache" });
-    if (response && response.ok) await cache.put(request, response.clone());
-    return response;
-  } catch (e) {
-    const cached = await cache.match(request) || await cache.match("./index.html") || await cache.match("./");
-    return cached || new Response(
-      "Sin conexión y sin copia guardada todavía. Abre Comidadle una vez con internet para poder jugar sin conexión después.",
-      { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
-    );
-  }
+  const cached = await cache.match(request);
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response && response.ok) cache.put(request, response.clone());
+      return response;
+    })
+    .catch(() => null);
+  return cached || (await networkPromise) || new Response(
+    offlineMessage(request),
+    { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+  );
 }
-
-// Use a network-first policy for navigations so published app changes appear on
-// the next visit. Keep stale-while-revalidate for same-origin static resources.
 
 // Cache-first: good for pinned/versioned library files and font assets that
 // essentially never change once fetched.
@@ -132,11 +142,7 @@ self.addEventListener("fetch", (event) => {
   // Same-origin navigations and the app shell files themselves.
   const isSameOrigin = url.origin === self.location.origin;
   const isNavigation = req.mode === "navigate";
-  if (isNavigation) {
-    event.respondWith(networkFirst(req));
-    return;
-  }
-  if (isSameOrigin) {
+  if (isSameOrigin || isNavigation) {
     event.respondWith(staleWhileRevalidate(req));
   }
   // Anything else (e.g. other third-party requests) is left to the browser's

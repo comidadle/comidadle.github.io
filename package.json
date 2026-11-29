@@ -1,7 +1,7 @@
 {
   "name": "comidadle",
   "private": true,
-  "version": "3.3.0",
+  "version": "3.4.5",
   "scripts": {
     "test": "node --test tests/*.cjs",
     "i18n:audit": "node scripts/audit-i18n.cjs --write && node scripts/extract-i18n.mjs",

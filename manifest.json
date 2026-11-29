@@ -2,7 +2,7 @@
   "name": "Comidadle",
   "short_name": "Comidadle",
   "description": "Adivina de dónde es la comida. Un nuevo plato cada día.",
-  "start_url": "/",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#100900",
   "theme_color": "#FF6B35",
@@ -15,7 +15,11 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["games", "food"],
+  "categories": [
+    "games",
+    "food"
+  ],
   "lang": "es",
-  "screenshots": []
+  "screenshots": [],
+  "scope": "./"
 }

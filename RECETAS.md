@@ -1,0 +1,18 @@
+# Recetas editoriales de Comidadle
+
+Las recetas son contenido editorial propio, escrito y revisado manualmente e incluido directamente en `index.html`, dentro del objeto `EDITORIAL_RECIPES`. No se generan con IA y no dependen de APIs, Edge Functions, claves secretas ni servicios externos.
+
+Cada receta contiene ingredientes para cuatro raciones, pasos de preparación, una nota cultural y un rango orientativo de coste en la moneda local del país del plato. Los importes son estimaciones editoriales estáticas: pueden variar por región, tienda y temporada y no representan precios en tiempo real.
+
+## Cobertura actual
+
+La colección editorial inicial cubre platos seleccionados de México y España. Los demás platos muestran el estado «Receta editorial en preparación»; no se inventa una receta ni se realiza una petición de red como alternativa.
+
+## Cómo añadir una receta
+
+1. Investigar y redactar la receta manualmente, comprobando que corresponda al plato y a su tradición culinaria.
+2. Añadir una entrada a `EDITORIAL_RECIPES` usando exactamente el nombre del plato que aparece en `ALL_DISHES`.
+3. Incluir `i` (ingredientes), `s` (pasos), `n` (nota cultural), `l` y `h` (coste mínimo y máximo para cuatro raciones), y `c` (código ISO de moneda).
+4. Comprobar que la receta se abre desde el Pasaporte y que no se ha añadido ninguna llamada de red.
+
+No se necesitan secretos ni despliegues de Supabase para publicar recetas.
