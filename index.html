@@ -588,6 +588,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .auth-wordmark{display:flex;align-items:center;justify-content:center;gap:.22em;white-space:nowrap;line-height:1;letter-spacing:-.035em;font-family:'Fraunces',serif;font-size:clamp(2rem,7vw,2.4rem);font-weight:900;color:var(--accent)}
 .auth-wordmark .pepper{display:inline-flex;align-items:center;line-height:1;font-family:system-ui,sans-serif;font-size:.88em;letter-spacing:0;transform:translateY(-.015em)}
 
+.owner-modal-topbar{display:flex;align-items:center;gap:10px}
+.owner-modal-heading{flex:1;min-width:0;margin:0!important;padding:0!important}
+.owner-modal-controls{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+.owner-modal-controls button{height:38px;min-width:38px;padding:0 10px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text-muted);font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.owner-modal-controls #owner-minimize{width:38px;padding:0;font-size:17px}
+.owner-modal-controls #owner-logout{color:var(--red)}
 .owner-pass-row{display:flex;align-items:center;gap:.45rem;margin:.75rem 0 .5rem}
 .owner-pass-toggle{flex:0 0 44px;height:42px;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface2);color:var(--text);font-size:17px;cursor:pointer}
 .owner-notepad{margin-top:1rem;padding:.75rem;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface2);text-align:left}
@@ -681,7 +687,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 <div class="modal-overlay hidden" id="recipe-modal">
-  <div class="modal" style="max-width:480px"><div class="modal-header"><span id="recipe-modal-title" style="font-size:15px;font-weight:700">Receta</span><button class="modal-close" onclick="closeModal('recipe-modal')">✕</button></div><div class="recipe-toolbar"><button type="button" onclick="returnToRecipeCountry()">← Volver al país</button></div><div class="modal-body" style="max-height:72vh;overflow-y:auto" id="recipe-content"></div></div>
+  <div class="modal" style="max-width:480px"><div class="modal-header"><span id="recipe-modal-title" class="modal-title" style="font-size:15px;font-weight:700">Receta</span><button class="recipe-country-back passport-back-in-topbar" type="button" onclick="returnToRecipeCountry()">← Volver al país</button><button class="modal-close" onclick="closeModal('recipe-modal')">✕</button></div><div class="modal-body" style="max-height:72vh;overflow-y:auto" id="recipe-content"></div></div>
 </div>
 
 <!-- SPLASH -->
@@ -856,10 +862,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="modal-overlay hidden" id="owner-modal">
   <div class="modal" style="max-height:90vh;overflow-y:auto;border:1px solid var(--gold)">
     <div style="position:relative;display:flex;align-items:center;width:100%;min-height:30px;margin-bottom:1.1rem;box-sizing:border-box">
-      <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:var(--gold);padding-right:92px;line-height:1.2">👑 Panel del Owner</div>
-      <div style="position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-shrink:0">
-        <button id="owner-minimize" title="Minimizar" style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);font-size:14px">—</button>
-        <button id="owner-logout" title="Cerrar sesión" style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;min-width:48px;height:28px;padding:0 9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--red);font-size:11px;font-weight:700">Salir</button>
+      <div class="owner-modal-heading" style="font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:var(--gold);line-height:1.2">👑 Panel del Owner</div>
+      <div class="owner-modal-controls">
+        <button id="owner-minimize" title="Minimizar" aria-label="Minimizar panel">—</button>
+        <button id="owner-logout" title="Cerrar sesión">Salir</button>
       </div>
     </div>
     <div id="owner-content"><div class="ranking-empty">Cargando...</div></div>
@@ -1014,8 +1020,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- SIDE MENU -->
 <!-- FLOATING OWNER BUTTON (shows when logged in as owner) -->
-<div id="owner-float" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:500">
-  <button id="owner-float-btn" style="width:52px;height:52px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;font-size:22px;box-shadow:0 4px 20px rgba(255,182,39,.5);transition:transform .15s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">👑</button>
+<div id="owner-float" style="display:none;position:fixed;right:1.5rem;bottom:1.5rem;z-index:500;touch-action:none">
+  <button id="owner-float-btn" type="button" aria-label="Abrir panel del Owner" title="Arrastra para mover · Pulsa para abrir" style="width:52px;height:52px;border-radius:50%;background:var(--gold);border:none;cursor:grab;font-size:22px;box-shadow:0 4px 20px rgba(255,182,39,.5);touch-action:none;user-select:none;-webkit-user-select:none">👑</button>
 </div>
 
 <div class="side-overlay" id="side-overlay"></div>
@@ -1974,46 +1980,278 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.21";
+const VERSION="3.4.24";
 const CHANGELOG=[
-  {v:"3.4.21",date:"29 nov 2026",changes:["👑 Alineados los botones de minimizar y salir en el extremo derecho de la barra superior del panel Owner."]},
-  {v:"3.4.20",date:"29 nov 2026",changes:["👑 Eliminada la X duplicada del panel Owner; los botones de minimizar y salir quedan en la barra superior junto al título."]},
-  {v:"3.4.19",date:"29 nov 2026",changes:["🎨 Ajustado el logotipo principal: icono y nombre quedan alineados y unidos en una sola línea, sin espacios entre partes del texto."]},
-  {v:"3.4.18",date:"29 nov 2026",changes:["👑 Simplificados los controles del panel Owner: minimizar con — y cerrar sesión con el botón Salir.","🌍 En PC, el plato de ayer muestra también el nombre de cada país junto a su bandera."]},
-  {v:"3.4.17",date:"29 nov 2026",changes:["🔑 Añadido botón para mostrar u ocultar la contraseña del Owner y un bloc de notas local para guardarla y rellenar el acceso con un clic."]},
-  {v:"3.4.16",date:"29 nov 2026",changes:["👑 Restaurado el acceso al Owner mediante cinco clics en el logotipo; la insignia del ranking vuelve a ser solo informativa."]},
-  {v:"3.4.15",date:"29 nov 2026",changes:["🎨 Logotipo alineado y nombre presentado en una sola línea."]},
-  {v:"3.4.14",date:"29 nov 2026",changes:["🗺️ Corregida la visualización inicial de las tarjetas del Pasaporte.","📱 Ajustada la representación de las tarjetas para evitar huecos vacíos en móvil."]},
-  {v:"3.4.13",date:"29 nov 2026",changes:["🧭 Cabeceras de menús fijadas arriba y navegación del pasaporte ajustada.","🌍 Todos los países de los platos internacionales aparecen en el pasaporte.","📖 Los países internacionales abren sus platos desbloqueados y permiten entrar en las recetas disponibles.","📱 Desplazamiento del pasaporte simplificado para evitar bloqueos en móvil."]},
-  {v:"3.4.7",date:"29 nov 2026",changes:["✨ Diseño renovado con navegación móvil más fluida.","🧭 Corregidos los cambios entre Inicio, Extras y Perfil.","🗺️ Pasaporte más compacto y recetas editoriales sin depender de APIs.","♿ Mejoras del modo daltónico y de accesibilidad."]},
-  {v:"3.4.2",date:"18 nov 2026",changes:["📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.","🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.","📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."]},
-  {v:"3.4.0",date:"18 nov 2026",changes:["🌍 Platos internacionales disponibles los sábados y domingos.","🍳 Primeras recetas editoriales escritas manualmente para México y España, con coste aproximado en la moneda del plato y conversión a la moneda del jugador; el pasaporte muestra cobertura por país.","🗺️ Pasaporte culinario con progreso permanente, detalles por país y acceso a las recetas disponibles.","👑 Insignia pública «Owner de Comidadle» asociada al usuario Anas (👑).","📊 Opción para ocultar tu perfil del ranking y seguir viéndote desde tu cuenta.","🤝 Gestión de solicitudes de amistad y duelos reparada; se reiniciaron las relaciones e invitaciones existentes.","🖥️ Ajustes de interfaz para pantallas grandes y eliminación del botón de recarga de recetas estáticas."]},
-  {v:"3.4.1",date:"18 nov 2026",changes:["🗺️ Pasaporte: el contenido ocupa bien el panel, empieza desde arriba y mantiene el desplazamiento dentro de la cuadrícula.","📖 Los platos sin receta editorial aparecen como pendientes y ya no ofrecen un botón que abre una página vacía.","📜 El historial ordena las versiones correctamente y muestra la versión más reciente como actual."]},
-  {v:"1.0.0",date:"20 dic 2025",changes:["🎉 Lanzamiento de Comidadle: 3 platos diarios, pistas progresivas y grid de países para adivinar el origen."]},
-  {v:"1.1.0",date:"5 ene 2026",changes:["Modo difícil configurable: menos intentos, más países en la tabla, sin pistas.","Pistas progresivas activables/desactivables."]},
-  {v:"1.2.0",date:"15 ene 2026",changes:["Sistema de rachas diarias y estadísticas personales con distribución de intentos."]},
-  {v:"1.3.0",date:"1 feb 2026",changes:["Ranking global con perfiles de jugador visibles para toda la comunidad."]},
-  {v:"1.4.0",date:"18 feb 2026",changes:["Modo Infinito: juega platos sin límite diario fuera del ranking."]},
-  {v:"1.5.0",date:"5 mar 2026",changes:["Ranking semanal con reinicio cada lunes.","Sistema de XP y niveles de jugador."]},
-  {v:"1.6.0",date:"20 mar 2026",changes:["Reseñas y sugerencias de la comunidad.","Panel de moderación para gestionar contenido."]},
-  {v:"1.7.0",date:"2 abr 2026",changes:["Tienda con colores, marcos, badges, títulos y emojis personalizables para tu perfil."]},
-  {v:"1.8.0",date:"15 abr 2026",changes:["Sistema de idiomas: español, inglés y francés."]},
-  {v:"1.9.0",date:"30 abr 2026",changes:["Modo Duelo 1v1: vota rondas y dificultad con tu rival, con ruleta de desempate si no coincidís."]},
-  {v:"2.0.0",date:"12 may 2026",changes:["Duelo grupal: 2v2, 3v3, 4v4 y Todos contra Todos.","Chat en vivo dentro del duelo y sistema de revancha."]},
-  {v:"2.1.0",date:"28 may 2026",changes:["16 logros desbloqueables con recompensa de XP.","Misiones diarias rotativas."]},
-  {v:"2.2.0",date:"10 jun 2026",changes:["Notificaciones in-app (campana): avisos de regalos de XP, bans y sistema.","Panel de Owner reforzado: acciones administrativas verificadas por contraseña en servidor."]},
-  {v:"2.3.0",date:"23 jun 2026",changes:["🎉 Especial Domingo: un plato festivo sustituye al 3er plato cada domingo, con XP extra aleatorio (15-75).","📸 Compartir resultado como imagen (antes solo texto).","🏳️ Corregidas banderas en blanco de Italia y Portugal en la tabla de países."]},
-  {v:"2.4.0",date:"24 jun 2026",changes:["🧑‍🤝‍🧑 Sistema de amigos: solicitudes, lista y búsqueda de jugadores.","⚔️ Reta a un amigo directamente: tu rival ve Aceptar/Rechazar/Ignorar sin necesidad de código. En modos de grupo, al aceptar entráis juntos al lobby y el código aparece ahí para el resto.","🏅 Logros públicos visibles en el perfil de cada jugador desde el Ranking Semanal."]},
-  {v:"2.5.0",date:"25 jun 2026",changes:["📢 Nuevo sistema de avisos del Owner: aparecen como notificaciones flotantes abajo (no tapan el header). Si hay varias, la más reciente se ve nítida abajo y las anteriores con un blur suave encima.","Los avisos marcados como 📌 Importante no se cierran solos.","Todos los avisos quedan accesibles después en la campana 🔔, vistos o no."]},
-  {v:"2.6.0",date:"26 jun 2026",changes:["📱 Añade amigos por código QR: muéstralo o escanéalo con la cámara, también funciona como enlace compartible.","🔴 Indicador en el botón Extras cuando tienes solicitudes de amistad o invitaciones de duelo pendientes."]},
-  {v:"2.7.0",date:"27 jun 2026",changes:["🎁 Regala XP a tus amigos con un mensaje opcional, hasta 100 XP al día en total entre todos.","🧠 Nuevo Modo Memoria: memoriza el plato antes de que desaparezca y adivina el país de un solo intento, +10 XP fijo si aciertas.","🎨 Modo daltónico, opción para ocultar tu posición en los rankings, y exportar/importar tu progreso como archivo .json."]},
-  {v:"2.8.0",date:"27 jun 2026",changes:["⏰ Lista de amigos: ahora se ve cuánto tiempo lleva cada amigo sin jugar, con un botón 📣 para recordarle que vuelva (1 vez al día por amigo)."]},
-  {v:"2.9.0",date:"27 jun 2026",changes:["🔊 Sonido on/off independiente de la vibración, en Configuración."]},
-  {v:"3.0.0",date:"27 jun 2026",changes:["🗺️ Nuevo Pasaporte Culinario: desbloquea cada país a medida que aciertas sus platos. Incluye un mapa de países por descubrir (🔒 próximamente) para los que todavía no tienen platos en Comidadle."]},
-  {v:"3.1.0",date:"10 jul 2026",changes:["📊 Estadísticas detalladas: intentos promedio, XP total, días jugados.","🏆 7 nuevos logros y 7 nuevas misiones diarias.","👤 Selector de país en el perfil de jugador.","🗺️ Banderas correctas para los 48 países no hispanos en el Pasaporte."]},
-  {v:"3.2.0",date:"31 jul 2026",changes:["🌍 Especial Domingo: 73 platos de 48 países no hispanos. Los domingos son internacionales.","🔐 Login con Google — cross-device, recuperación por Gmail.","🍽️ 1082 platos hispanos — 365 días × 3 platos sin apenas repetición.","🔒 Modo invitado con candados en todas las secciones.","📖 Pasaporte: haz clic en platos desbloqueados para ver recetas con IA.","🌍 Filtro de países en ranking global y semanal.","🔂 Sistema de calendario anual sin repeticiones.","🇵🇸 Israel aparece con overlay #FreeGaza, no clickeable.","📊 Nuevas estadísticas, logros y misiones.","(13 ago 2026) 🔥 Reacciones de racha en el ranking: reacción de fuego una vez al día por persona, con notificación.","(13 ago 2026) 🛍️ Tienda semanal rotativa: 3 artículos con -25%.","(13 ago 2026) 🧠 Trivia bonus: versión inicial tras acertar un plato, +10 XP para registrados y sin XP para invitados.","(13 ago 2026) 📡 Modo offline: nuevo sw.js, caché del juego y aviso cuando no hay conexión.","(13 ago 2026) 🐛 Eliminado un filtro duplicado en los rankings.","(13 ago 2026) 🐛 Eliminados «Cerrar sesión» y «Eliminar» del Ranking Global.","(13 ago 2026) ✏️ «Cambiar nombre» desde el perfil por 100 XP, con validaciones.","(13 ago 2026) 🗑️ «Eliminar del ranking» desde el perfil."]},
-  {v:"3.2.1",date:"1 sep 2026",changes:["🐛 Plato de ayer: ahora se muestra siempre que esté activado, aunque no hayas jugado ayer.","🐛 Corregido el motivo real por el que algunos jugadores no aparecían en el ranking: al registrarse, su fila nunca llegaba a crearse en la base de datos.","🐛 El ranking y el semanal ya no pierden puestos por jugadores que se ocultan a sí mismos.","🌍 País obligatorio al registrarte; cámbialo cuando quieras, gratis, desde tu perfil.","🔒 Los nombres de usuario ya no distinguen mayúsculas/minúsculas al comprobarse, y \"Owner\" queda reservado.","🔑 Ahora también puedes iniciar sesión con tu nombre de usuario, además de con tu correo o con Google."]},
-  {v:"3.3.0",date:"17 sep 2026",changes:["🧠 Trivia rediseñada: pregunta primero si quieres jugarla (Sí/No), varias plantillas de pregunta (ya no solo \"¿cuál de estas es una pista?\"), y oculta las pistas y las opciones de país mientras dura para evitar trampas.","🛍️ La tienda semanal ahora rota los domingos, no los lunes.","🎮 Nueva opción en Configuración para activar/desactivar que \"Cómo jugar\" se muestre al entrar.","🐛 Corregido el Pasaporte: los países del Especial de fin de semana nunca se marcaban como desbloqueados por un campo de datos incorrecto, y además dependían de un historial limitado a 42 partidas; ahora usa el registro permanente del propio Pasaporte.","🏆 Los 7 logros y 7 misiones diarias anunciados anteriormente quedan finalmente implementados y conectados correctamente al progreso del juego (Pasaporte, XP, rachas, trivia).","🤖 Recetas con IA: ahora las solicitudes pasan por una Edge Function de Supabase, manteniendo la clave de Anthropic fuera del cliente.","📸 Actualizado el usuario de Instagram a @aanxs404."]},
+  {
+    "v": "3.4.24",
+    "date": "29 nov 2026",
+    "changes": [
+      "🍳 Se incorporan 15 recetas editoriales nuevas, con ingredientes y preparación para cuatro raciones.",
+      "💰 Se revisan los costes orientativos para ofrecer rangos más concretos y coherentes con cada receta.",
+      "📖 El botón «Volver al país» queda en la cabecera de la receta, junto a la X.",
+    ]
+  },
+  {
+    "v": "3.4.23",
+    "date": "29 nov 2026",
+    "changes": [
+      "🗺️ Pasaporte culinario renovado: más países, platos internacionales y acceso a las recetas disponibles.",
+      "📖 Acceso a las recetas editoriales existentes desde el Pasaporte, sin depender de servicios externos.",
+      "📱 Navegación y desplazamiento mejorados para que los menús y el Pasaporte funcionen de forma más fluida en móvil y escritorio.",
+      "♿ Mejoras de accesibilidad, incluido el modo para personas con daltonismo."
+    ]
+  },
+  {
+    "v": "3.4.2",
+    "date": "18 nov 2026",
+    "changes": [
+      "📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.",
+      "🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.",
+      "📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."
+    ]
+  },
+  {
+    "v": "3.4.0",
+    "date": "18 nov 2026",
+    "changes": [
+      "🌍 Platos internacionales disponibles los sábados y domingos.",
+      "🍳 Primeras recetas editoriales escritas manualmente para México y España, con coste aproximado en la moneda del plato y conversión a la moneda del jugador; el pasaporte muestra cobertura por país.",
+      "🗺️ Pasaporte culinario con progreso permanente, detalles por país y acceso a las recetas disponibles.",
+      "👑 Insignia pública «Owner de Comidadle» asociada al usuario Anas (👑).",
+      "📊 Opción para ocultar tu perfil del ranking y seguir viéndote desde tu cuenta.",
+      "🤝 Gestión de solicitudes de amistad y duelos reparada; se reiniciaron las relaciones e invitaciones existentes.",
+      "🖥️ Ajustes de interfaz para pantallas grandes y eliminación del botón de recarga de recetas estáticas."
+    ]
+  },
+  {
+    "v": "3.4.1",
+    "date": "18 nov 2026",
+    "changes": [
+      "🗺️ Pasaporte: el contenido ocupa bien el panel, empieza desde arriba y mantiene el desplazamiento dentro de la cuadrícula.",
+      "📖 Los platos sin receta editorial aparecen como pendientes y ya no ofrecen un botón que abre una página vacía.",
+      "📜 El historial ordena las versiones correctamente y muestra la versión más reciente como actual."
+    ]
+  },
+  {
+    "v": "1.0.0",
+    "date": "20 dic 2025",
+    "changes": [
+      "🎉 Lanzamiento de Comidadle: 3 platos diarios, pistas progresivas y grid de países para adivinar el origen."
+    ]
+  },
+  {
+    "v": "1.1.0",
+    "date": "5 ene 2026",
+    "changes": [
+      "Modo difícil configurable: menos intentos, más países en la tabla, sin pistas.",
+      "Pistas progresivas activables/desactivables."
+    ]
+  },
+  {
+    "v": "1.2.0",
+    "date": "15 ene 2026",
+    "changes": [
+      "Sistema de rachas diarias y estadísticas personales con distribución de intentos."
+    ]
+  },
+  {
+    "v": "1.3.0",
+    "date": "1 feb 2026",
+    "changes": [
+      "Ranking global con perfiles de jugador visibles para toda la comunidad."
+    ]
+  },
+  {
+    "v": "1.4.0",
+    "date": "18 feb 2026",
+    "changes": [
+      "Modo Infinito: juega platos sin límite diario fuera del ranking."
+    ]
+  },
+  {
+    "v": "1.5.0",
+    "date": "5 mar 2026",
+    "changes": [
+      "Ranking semanal con reinicio cada lunes.",
+      "Sistema de XP y niveles de jugador."
+    ]
+  },
+  {
+    "v": "1.6.0",
+    "date": "20 mar 2026",
+    "changes": [
+      "Reseñas y sugerencias de la comunidad.",
+      "Panel de moderación para gestionar contenido."
+    ]
+  },
+  {
+    "v": "1.7.0",
+    "date": "2 abr 2026",
+    "changes": [
+      "Tienda con colores, marcos, badges, títulos y emojis personalizables para tu perfil."
+    ]
+  },
+  {
+    "v": "1.8.0",
+    "date": "15 abr 2026",
+    "changes": [
+      "Sistema de idiomas: español, inglés y francés."
+    ]
+  },
+  {
+    "v": "1.9.0",
+    "date": "30 abr 2026",
+    "changes": [
+      "Modo Duelo 1v1: vota rondas y dificultad con tu rival, con ruleta de desempate si no coincidís."
+    ]
+  },
+  {
+    "v": "2.0.0",
+    "date": "12 may 2026",
+    "changes": [
+      "Duelo grupal: 2v2, 3v3, 4v4 y Todos contra Todos.",
+      "Chat en vivo dentro del duelo y sistema de revancha."
+    ]
+  },
+  {
+    "v": "2.1.0",
+    "date": "28 may 2026",
+    "changes": [
+      "16 logros desbloqueables con recompensa de XP.",
+      "Misiones diarias rotativas."
+    ]
+  },
+  {
+    "v": "2.2.0",
+    "date": "10 jun 2026",
+    "changes": [
+      "Notificaciones in-app (campana): avisos de regalos de XP, bans y sistema.",
+      "Panel de Owner reforzado: acciones administrativas verificadas por contraseña en servidor."
+    ]
+  },
+  {
+    "v": "2.3.0",
+    "date": "23 jun 2026",
+    "changes": [
+      "🎉 Especial Domingo: un plato festivo sustituye al 3er plato cada domingo, con XP extra aleatorio (15-75).",
+      "📸 Compartir resultado como imagen (antes solo texto).",
+      "🏳️ Corregidas banderas en blanco de Italia y Portugal en la tabla de países."
+    ]
+  },
+  {
+    "v": "2.4.0",
+    "date": "24 jun 2026",
+    "changes": [
+      "🧑‍🤝‍🧑 Sistema de amigos: solicitudes, lista y búsqueda de jugadores.",
+      "⚔️ Reta a un amigo directamente: tu rival ve Aceptar/Rechazar/Ignorar sin necesidad de código. En modos de grupo, al aceptar entráis juntos al lobby y el código aparece ahí para el resto.",
+      "🏅 Logros públicos visibles en el perfil de cada jugador desde el Ranking Semanal."
+    ]
+  },
+  {
+    "v": "2.5.0",
+    "date": "25 jun 2026",
+    "changes": [
+      "📢 Nuevo sistema de avisos del Owner: aparecen como notificaciones flotantes abajo (no tapan el header). Si hay varias, la más reciente se ve nítida abajo y las anteriores con un blur suave encima.",
+      "Los avisos marcados como 📌 Importante no se cierran solos.",
+      "Todos los avisos quedan accesibles después en la campana 🔔, vistos o no."
+    ]
+  },
+  {
+    "v": "2.6.0",
+    "date": "26 jun 2026",
+    "changes": [
+      "📱 Añade amigos por código QR: muéstralo o escanéalo con la cámara, también funciona como enlace compartible.",
+      "🔴 Indicador en el botón Extras cuando tienes solicitudes de amistad o invitaciones de duelo pendientes."
+    ]
+  },
+  {
+    "v": "2.7.0",
+    "date": "27 jun 2026",
+    "changes": [
+      "🎁 Regala XP a tus amigos con un mensaje opcional, hasta 100 XP al día en total entre todos.",
+      "🧠 Nuevo Modo Memoria: memoriza el plato antes de que desaparezca y adivina el país de un solo intento, +10 XP fijo si aciertas.",
+      "🎨 Modo daltónico, opción para ocultar tu posición en los rankings, y exportar/importar tu progreso como archivo .json."
+    ]
+  },
+  {
+    "v": "2.8.0",
+    "date": "27 jun 2026",
+    "changes": [
+      "⏰ Lista de amigos: ahora se ve cuánto tiempo lleva cada amigo sin jugar, con un botón 📣 para recordarle que vuelva (1 vez al día por amigo)."
+    ]
+  },
+  {
+    "v": "2.9.0",
+    "date": "27 jun 2026",
+    "changes": [
+      "🔊 Sonido on/off independiente de la vibración, en Configuración."
+    ]
+  },
+  {
+    "v": "3.0.0",
+    "date": "27 jun 2026",
+    "changes": [
+      "🗺️ Nuevo Pasaporte Culinario: desbloquea cada país a medida que aciertas sus platos. Incluye un mapa de países por descubrir (🔒 próximamente) para los que todavía no tienen platos en Comidadle."
+    ]
+  },
+  {
+    "v": "3.1.0",
+    "date": "10 jul 2026",
+    "changes": [
+      "📊 Estadísticas detalladas: intentos promedio, XP total, días jugados.",
+      "🏆 7 nuevos logros y 7 nuevas misiones diarias.",
+      "👤 Selector de país en el perfil de jugador.",
+      "🗺️ Banderas correctas para los 48 países no hispanos en el Pasaporte."
+    ]
+  },
+  {
+    "v": "3.2.0",
+    "date": "31 jul 2026",
+    "changes": [
+      "🌍 Especial Domingo: 73 platos de 48 países no hispanos. Los domingos son internacionales.",
+      "🔐 Login con Google — cross-device, recuperación por Gmail.",
+      "🍽️ 1082 platos hispanos — 365 días × 3 platos sin apenas repetición.",
+      "🔒 Modo invitado con candados en todas las secciones.",
+      "📖 Pasaporte: haz clic en platos desbloqueados para ver recetas con IA.",
+      "🌍 Filtro de países en ranking global y semanal.",
+      "🔂 Sistema de calendario anual sin repeticiones.",
+      "🇵🇸 Israel aparece con overlay #FreeGaza, no clickeable.",
+      "📊 Nuevas estadísticas, logros y misiones.",
+      "(13 ago 2026) 🔥 Reacciones de racha en el ranking: reacción de fuego una vez al día por persona, con notificación.",
+      "(13 ago 2026) 🛍️ Tienda semanal rotativa: 3 artículos con -25%.",
+      "(13 ago 2026) 🧠 Trivia bonus: versión inicial tras acertar un plato, +10 XP para registrados y sin XP para invitados.",
+      "(13 ago 2026) 📡 Modo offline: nuevo sw.js, caché del juego y aviso cuando no hay conexión.",
+      "(13 ago 2026) 🐛 Eliminado un filtro duplicado en los rankings.",
+      "(13 ago 2026) 🐛 Eliminados «Cerrar sesión» y «Eliminar» del Ranking Global.",
+      "(13 ago 2026) ✏️ «Cambiar nombre» desde el perfil por 100 XP, con validaciones.",
+      "(13 ago 2026) 🗑️ «Eliminar del ranking» desde el perfil."
+    ]
+  },
+  {
+    "v": "3.2.1",
+    "date": "1 sep 2026",
+    "changes": [
+      "🐛 Plato de ayer: ahora se muestra siempre que esté activado, aunque no hayas jugado ayer.",
+      "🐛 Corregido el motivo real por el que algunos jugadores no aparecían en el ranking: al registrarse, su fila nunca llegaba a crearse en la base de datos.",
+      "🐛 El ranking y el semanal ya no pierden puestos por jugadores que se ocultan a sí mismos.",
+      "🌍 País obligatorio al registrarte; cámbialo cuando quieras, gratis, desde tu perfil.",
+      "🔒 Los nombres de usuario ya no distinguen mayúsculas/minúsculas al comprobarse, y \"Owner\" queda reservado.",
+      "🔑 Ahora también puedes iniciar sesión con tu nombre de usuario, además de con tu correo o con Google."
+    ]
+  },
+  {
+    "v": "3.3.0",
+    "date": "17 sep 2026",
+    "changes": [
+      "🧠 Trivia rediseñada: pregunta primero si quieres jugarla (Sí/No), varias plantillas de pregunta (ya no solo \"¿cuál de estas es una pista?\"), y oculta las pistas y las opciones de país mientras dura para evitar trampas.",
+      "🛍️ La tienda semanal ahora rota los domingos, no los lunes.",
+      "🎮 Nueva opción en Configuración para activar/desactivar que \"Cómo jugar\" se muestre al entrar.",
+      "🐛 Corregido el Pasaporte: los países del Especial de fin de semana nunca se marcaban como desbloqueados por un campo de datos incorrecto, y además dependían de un historial limitado a 42 partidas; ahora usa el registro permanente del propio Pasaporte.",
+      "🏆 Los 7 logros y 7 misiones diarias anunciados anteriormente quedan finalmente implementados y conectados correctamente al progreso del juego (Pasaporte, XP, rachas, trivia).",
+      "🤖 Recetas con IA: ahora las solicitudes pasan por una Edge Function de Supabase, manteniendo la clave de Anthropic fuera del cliente.",
+      "📸 Actualizado el usuario de Instagram a @aanxs404."
+    ]
+  }
 ];
 
 // ═══ DATA ═══
@@ -2455,16 +2693,31 @@ function countryCurrency(country){
   const map={"México":"MXN","España":"EUR","Argentina":"ARS","Perú":"PEN","Colombia":"COP","Venezuela":"VES","Chile":"CLP","Cuba":"CUP","El Salvador":"USD","Honduras":"HNL","Costa Rica":"CRC","Nicaragua":"NIO","Guatemala":"GTQ","Ecuador":"USD","Bolivia":"BOB","Uruguay":"UYU","Brasil":"BRL","Panamá":"USD","Rep. Dominicana":"DOP","República Dominicana":"DOP","Puerto Rico":"USD","Paraguay":"PYG","Francia":"EUR","Italia":"EUR","Portugal":"EUR","Alemania":"EUR","Reino Unido":"GBP","Grecia":"EUR","Países Bajos":"EUR","Bélgica":"EUR","Suiza":"CHF","Austria":"EUR","Suecia":"SEK","Noruega":"NOK","Dinamarca":"DKK","Polonia":"PLN","Rusia":"RUB","Turquía":"TRY","Irlanda":"EUR","Hungría":"HUF","Rep. Checa":"CZK","Rumanía":"RON","Japón":"JPY","China":"CNY","Corea del Sur":"KRW","India":"INR","Tailandia":"THB","Vietnam":"VND","Indonesia":"IDR","Filipinas":"PHP","Malasia":"MYR","Singapur":"SGD","Israel":"ILS","Líbano":"LBP","Arabia Saudita":"SAR","Emiratos":"AED","Irán":"IRR","Pakistán":"PKR","Marruecos":"MAD","Egipto":"EGP","Sudáfrica":"ZAR","Nigeria":"NGN","Kenia":"KES","Etiopía":"ETB","Túnez":"TND","Ghana":"GHS","Senegal":"XOF","Australia":"AUD","Nueva Zelanda":"NZD","Estados Unidos":"USD","Canadá":"CAD"};return map[country]||"EUR";
 }
 const EDITORIAL_RECIPES={
-"Tacos al Pastor":{i:["600 g de cerdo en láminas","2 cucharadas de achiote","60 ml de zumo de naranja y 30 ml de vinagre","Comino, orégano, ajo y sal","12 tortillas pequeñas","Piña, cebolla, cilantro y lima"],s:["Mezcla achiote, naranja, vinagre y especias; marina el cerdo en frío al menos 4 horas.","Dora la carne por tandas en una sartén muy caliente y córtala fina.","Sirve en tortillas calientes con piña, cebolla, cilantro y lima."],n:"En casa, una sartén muy caliente sustituye al trompo y carameliza el adobo.",l:130,h:220,c:"MXN"},
-"Mole Poblano":{i:["4 piezas de pollo","2 chiles anchos, 2 pasillas y 1 mulato","1 tomate, ¼ cebolla y 1 diente de ajo","20 g de almendras, 15 g de sésamo y 20 g de pasas","1 tortilla tostada y 20 g de chocolate mexicano","Caldo de pollo, aceite y sal"],s:["Desvena y tuesta brevemente los chiles; remójalos 15 minutos en agua caliente.","Dora por separado las almendras, el sésamo, las pasas, la tortilla y las verduras.","Licúa todo con un poco de caldo y cocina la salsa 20 minutos a fuego bajo.","Añade chocolate y pollo cocido; ajusta el espesor con caldo."],n:"El mole poblano combina chiles, semillas, frutos secos y chocolate; la mezcla cambia entre familias.",l:180,h:320,c:"MXN"},
-"Chiles en Nogada":{i:["4 chiles poblanos","300 g de carne picada de cerdo y ternera","1 manzana, 1 pera y 1 melocotón","¼ cebolla, 1 tomate y 30 g de almendras","100 g de nuez de Castilla","120 ml de leche, 80 g de queso fresco, granada y perejil"],s:["Asa los chiles hasta ampollar la piel; tápalos 10 minutos, pélalos y retira las semillas.","Sofríe cebolla y carne; añade tomate, fruta y almendras. Cocina hasta que el relleno quede jugoso.","Tritura nuez, leche y queso hasta obtener una salsa cremosa.","Rellena los chiles y sirve con nogada, granada y perejil."],n:"La presentación poblana tradicional luce los colores verde, blanco y rojo.",l:260,h:440,c:"MXN"},
-"Pozole Rojo":{i:["700 g de espaldilla de cerdo","500 g de maíz cacahuazintle precocido","3 chiles guajillo y 1 ancho","½ cebolla, 2 dientes de ajo y orégano","Lechuga, rábano, lima y tostadas"],s:["Cuece el cerdo con cebolla y ajo en 2 litros de agua hasta que esté tierno; deshébralo.","Remoja los chiles, licúalos con caldo y cuela la salsa.","Añade salsa y maíz al caldo; cocina suavemente 35 minutos.","Sirve con cerdo y acompaña con lechuga, rábano, orégano, lima y tostadas."],n:"El maíz nixtamalizado se abre como flor durante la cocción lenta.",l:190,h:320,c:"MXN"},
-"Cochinita Pibil":{i:["1 kg de paleta de cerdo","60 g de pasta de achiote","120 ml de naranja agria (o naranja y lima)","Comino, orégano y sal","Cebolla morada, lima y tortillas"],s:["Disuelve achiote y especias en el zumo; unta el cerdo y marina de 6 a 12 horas en frío.","Envuelve en hoja de plátano si tienes y hornea tapado a 160 °C unas 3 horas, hasta que se deshaga.","Deshebra la carne y sírvela en tortillas con cebolla morada encurtida en lima."],n:"La cocción lenta y envuelta en hoja recuerda el pib tradicional yucateco.",l:220,h:360,c:"MXN"},
-"Paella Valenciana":{i:["350 g de arroz bomba","500 g de pollo y 300 g de conejo (o más pollo)","150 g de judía verde plana y 100 g de garrofó","2 tomates rallados, aceite y sal","Pimentón dulce, azafrán y romero","1,1 litros de agua"],s:["Dora pollo y conejo en una paellera amplia con aceite y sal.","Añade judías y garrofó; sofríe. Incorpora tomate y cocina hasta que pierda el agua.","Agrega pimentón, azafrán, romero y agua; cuece 20 minutos para formar el caldo.","Reparte el arroz y cocina sin remover 16–18 minutos. Reposa 5 minutos."],n:"La paella valenciana clásica se cocina en capa fina y no lleva marisco ni chorizo.",l:12,h:22,c:"EUR"},
-"Gazpacho":{i:["1 kg de tomates maduros","½ pepino y ½ pimiento verde","½ diente de ajo","40 g de pan del día anterior","50 ml de aceite de oliva y 20 ml de vinagre","Sal y agua fría"],s:["Trocea las verduras y remoja el pan unos minutos.","Tritura tomate, pepino, pimiento, ajo y pan hasta que quede fino.","Añade aceite, vinagre y sal mientras trituras; ajusta con agua fría.","Refrigera al menos una hora y sirve muy frío."],n:"En Andalucía se sirve como sopa fría; el aceite da una textura sedosa.",l:5,h:9,c:"EUR"},
-"Tortilla Española":{i:["700 g de patatas","6 huevos","1 cebolla mediana (opcional)","Aceite de oliva y sal"],s:["Pela las patatas y córtalas en láminas finas; corta la cebolla si la usas.","Cocina patata y cebolla en aceite a fuego medio-bajo hasta que estén tiernas, sin dorarlas demasiado.","Escurre y mezcla con los huevos batidos y sal; deja reposar 5 minutos.","Cuaja en sartén antiadherente; dale la vuelta con un plato y termina al punto deseado."],n:"La tortilla se sirve jugosa o bien cuajada: ambas versiones son populares.",l:4,h:8,c:"EUR"},
-"Pulpo a la Gallega":{i:["1 pulpo de 1–1,2 kg, descongelado","4 patatas medianas","Aceite de oliva virgen extra","Pimentón dulce y picante","Sal gruesa"],s:["Cuece el pulpo en agua abundante; al empezar, sumérgelo y sácalo tres veces para rizar los tentáculos.","Cuece suavemente 35–45 minutos hasta que esté tierno; déjalo reposar 10 minutos en el agua.","Cuece patatas en esa agua, pélalas y córtalas en rodajas.","Corta el pulpo sobre las patatas y aliña con sal gruesa, pimentón y aceite."],n:"En Galicia se sirve a menudo sobre plato de madera y también se llama pulpo á feira.",l:18,h:30,c:"EUR"},
-"Cocido Madrileño":{i:["300 g de garbanzos remojados desde la víspera","300 g de morcillo y 1 hueso de jamón","250 g de pollo o gallina","1 chorizo y 1 morcilla (opcionales)","2 zanahorias, 2 patatas y ¼ de repollo","Fideos finos para la sopa"],s:["Pon garbanzos, carnes y hueso en una olla con agua fría; hierve despacio y retira la espuma.","Cuece a fuego bajo 2–3 horas (o 45 minutos en olla a presión); añade zanahoria al final.","Cuece patatas y repollo; incorpora chorizo y morcilla durante los últimos 30 minutos.","Cuela el caldo y sirve primero sopa con fideos; después, garbanzos, verduras y carnes."],n:"En Madrid se presenta tradicionalmente en vuelcos: sopa, garbanzos con verduras y carnes.",l:14,h:24,c:"EUR"}
+"Tacos al Pastor":{i:["600 g de cerdo en láminas","2 cucharadas de achiote","60 ml de zumo de naranja y 30 ml de vinagre","Comino, orégano, ajo y sal","12 tortillas pequeñas","Piña, cebolla, cilantro y lima"],s:["Mezcla achiote, naranja, vinagre y especias; marina el cerdo en frío al menos 4 horas.","Dora la carne por tandas en una sartén muy caliente y córtala fina.","Sirve en tortillas calientes con piña, cebolla, cilantro y lima."],n:"En casa, una sartén muy caliente sustituye al trompo y carameliza el adobo.",l:145,h:180,c:"MXN"},
+"Mole Poblano":{i:["4 piezas de pollo","2 chiles anchos, 2 pasillas y 1 mulato","1 tomate, ¼ cebolla y 1 diente de ajo","20 g de almendras, 15 g de sésamo y 20 g de pasas","1 tortilla tostada y 20 g de chocolate mexicano","Caldo de pollo, aceite y sal"],s:["Desvena y tuesta brevemente los chiles; remójalos 15 minutos en agua caliente.","Dora por separado las almendras, el sésamo, las pasas, la tortilla y las verduras.","Licúa todo con un poco de caldo y cocina la salsa 20 minutos a fuego bajo.","Añade chocolate y pollo cocido; ajusta el espesor con caldo."],n:"El mole poblano combina chiles, semillas, frutos secos y chocolate; la mezcla cambia entre familias.",l:210,h:260,c:"MXN"},
+"Chiles en Nogada":{i:["4 chiles poblanos","300 g de carne picada de cerdo y ternera","1 manzana, 1 pera y 1 melocotón","¼ cebolla, 1 tomate y 30 g de almendras","100 g de nuez de Castilla","120 ml de leche, 80 g de queso fresco, granada y perejil"],s:["Asa los chiles hasta ampollar la piel; tápalos 10 minutos, pélalos y retira las semillas.","Sofríe cebolla y carne; añade tomate, fruta y almendras. Cocina hasta que el relleno quede jugoso.","Tritura nuez, leche y queso hasta obtener una salsa cremosa.","Rellena los chiles y sirve con nogada, granada y perejil."],n:"La presentación poblana tradicional luce los colores verde, blanco y rojo.",l:300,h:360,c:"MXN"},
+"Pozole Rojo":{i:["700 g de espaldilla de cerdo","500 g de maíz cacahuazintle precocido","3 chiles guajillo y 1 ancho","½ cebolla, 2 dientes de ajo y orégano","Lechuga, rábano, lima y tostadas"],s:["Cuece el cerdo con cebolla y ajo en 2 litros de agua hasta que esté tierno; deshébralo.","Remoja los chiles, licúalos con caldo y cuela la salsa.","Añade salsa y maíz al caldo; cocina suavemente 35 minutos.","Sirve con cerdo y acompaña con lechuga, rábano, orégano, lima y tostadas."],n:"El maíz nixtamalizado se abre como flor durante la cocción lenta.",l:210,h:260,c:"MXN"},
+"Cochinita Pibil":{i:["1 kg de paleta de cerdo","60 g de pasta de achiote","120 ml de naranja agria (o naranja y lima)","Comino, orégano y sal","Cebolla morada, lima y tortillas"],s:["Disuelve achiote y especias en el zumo; unta el cerdo y marina de 6 a 12 horas en frío.","Envuelve en hoja de plátano si tienes y hornea tapado a 160 °C unas 3 horas, hasta que se deshaga.","Deshebra la carne y sírvela en tortillas con cebolla morada encurtida en lima."],n:"La cocción lenta y envuelta en hoja recuerda el pib tradicional yucateco.",l:240,h:290,c:"MXN"},
+"Paella Valenciana":{i:["350 g de arroz bomba","500 g de pollo y 300 g de conejo (o más pollo)","150 g de judía verde plana y 100 g de garrofó","2 tomates rallados, aceite y sal","Pimentón dulce, azafrán y romero","1,1 litros de agua"],s:["Dora pollo y conejo en una paellera amplia con aceite y sal.","Añade judías y garrofó; sofríe. Incorpora tomate y cocina hasta que pierda el agua.","Agrega pimentón, azafrán, romero y agua; cuece 20 minutos para formar el caldo.","Reparte el arroz y cocina sin remover 16–18 minutos. Reposa 5 minutos."],n:"La paella valenciana clásica se cocina en capa fina y no lleva marisco ni chorizo.",l:14,h:18,c:"EUR"},
+"Gazpacho":{i:["1 kg de tomates maduros","½ pepino y ½ pimiento verde","½ diente de ajo","40 g de pan del día anterior","50 ml de aceite de oliva y 20 ml de vinagre","Sal y agua fría"],s:["Trocea las verduras y remoja el pan unos minutos.","Tritura tomate, pepino, pimiento, ajo y pan hasta que quede fino.","Añade aceite, vinagre y sal mientras trituras; ajusta con agua fría.","Refrigera al menos una hora y sirve muy frío."],n:"En Andalucía se sirve como sopa fría; el aceite da una textura sedosa.",l:6,h:8,c:"EUR"},
+"Tortilla Española":{i:["700 g de patatas","6 huevos","1 cebolla mediana (opcional)","Aceite de oliva y sal"],s:["Pela las patatas y córtalas en láminas finas; corta la cebolla si la usas.","Cocina patata y cebolla en aceite a fuego medio-bajo hasta que estén tiernas, sin dorarlas demasiado.","Escurre y mezcla con los huevos batidos y sal; deja reposar 5 minutos.","Cuaja en sartén antiadherente; dale la vuelta con un plato y termina al punto deseado."],n:"La tortilla se sirve jugosa o bien cuajada: ambas versiones son populares.",l:5,h:7,c:"EUR"},
+"Pulpo a la Gallega":{i:["1 pulpo de 1–1,2 kg, descongelado","4 patatas medianas","Aceite de oliva virgen extra","Pimentón dulce y picante","Sal gruesa"],s:["Cuece el pulpo en agua abundante; al empezar, sumérgelo y sácalo tres veces para rizar los tentáculos.","Cuece suavemente 35–45 minutos hasta que esté tierno; déjalo reposar 10 minutos en el agua.","Cuece patatas en esa agua, pélalas y córtalas en rodajas.","Corta el pulpo sobre las patatas y aliña con sal gruesa, pimentón y aceite."],n:"En Galicia se sirve a menudo sobre plato de madera y también se llama pulpo á feira.",l:21,h:25,c:"EUR"},
+"Cocido Madrileño":{i:["300 g de garbanzos remojados desde la víspera","300 g de morcillo y 1 hueso de jamón","250 g de pollo o gallina","1 chorizo y 1 morcilla (opcionales)","2 zanahorias, 2 patatas y ¼ de repollo","Fideos finos para la sopa"],s:["Pon garbanzos, carnes y hueso en una olla con agua fría; hierve despacio y retira la espuma.","Cuece a fuego bajo 2–3 horas (o 45 minutos en olla a presión); añade zanahoria al final.","Cuece patatas y repollo; incorpora chorizo y morcilla durante los últimos 30 minutos.","Cuela el caldo y sirve primero sopa con fideos; después, garbanzos, verduras y carnes."],n:"En Madrid se presenta tradicionalmente en vuelcos: sopa, garbanzos con verduras y carnes.",l:13,h:17,c:"EUR"},
+"Empanadas Salteñas":{i:["500 g de carne de ternera cortada a cuchillo","2 cebollas y 1 patata mediana","2 huevos cocidos y 50 g de aceitunas","Comino, pimentón, ají molido y sal","12 tapas de empanada para horno"],s:["Sofríe la cebolla; añade la carne y las especias y cocina solo hasta que cambie de color.","Incorpora la patata en cubitos con un poco de agua y cocina hasta que esté tierna.","Enfría el relleno y mezcla con huevo y aceitunas picados.","Rellena las tapas, haz el repulgue y hornea a 200 °C durante 18–22 minutos."],n:"La versión salteña suele llevar patata y un relleno jugoso; deja enfriar bien antes de cerrar las empanadas.",l:12,h:15,c:"USD"},
+"Lomo Saltado":{i:["500 g de lomo de res en tiras","1 cebolla morada y 2 tomates","1 ají amarillo (o pimiento), 2 dientes de ajo","3 cucharadas de salsa de soja y 1 de vinagre","500 g de patatas y 300 g de arroz","Cilantro, aceite, sal y pimienta"],s:["Prepara el arroz y corta las patatas en bastones; fríelas hasta que queden doradas.","Saltea la carne por tandas en una sartén o wok muy caliente.","Añade ajo, cebolla, ají y tomate; saltea brevemente para que las verduras mantengan su textura.","Agrega soja y vinagre, mezcla con las patatas y termina con cilantro. Sirve con arroz."],n:"El salteado rápido y la mezcla de soja con ingredientes criollos reflejan la influencia chifa peruana.",l:32,h:39,c:"PEN"},
+"Ají de Gallina":{i:["500 g de pechuga de pollo","3 rebanadas de pan de molde","200 ml de leche evaporada","2 cucharadas de pasta de ají amarillo","1 cebolla, 2 dientes de ajo y 30 g de nueces","40 g de queso parmesano, arroz y patatas"],s:["Cuece el pollo en agua con sal; reserva el caldo y deshilacha la carne.","Remoja el pan en leche y tritúralo hasta formar una crema.","Sofríe cebolla y ajo; añade el ají amarillo y cocina unos minutos.","Incorpora el pan, un poco de caldo, pollo, nueces y queso. Cocina hasta espesar y sirve con arroz y patata cocida."],n:"Se sirve tradicionalmente con huevo cocido y aceitunas negras; ajusta el ají al gusto.",l:30,h:37,c:"PEN"},
+"Bandeja Paisa":{i:["300 g de frijoles cargamanto cocidos","300 g de carne molida de res","200 g de panceta o chicharrón","4 huevos y 2 chorizos pequeños","2 plátanos maduros y 2 arepas","Arroz, aguacate, tomate y cebolla"],s:["Deja los frijoles en remojo la noche anterior y cuécelos hasta que estén tiernos.","Prepara arroz blanco y cocina la carne molida con tomate y cebolla.","Dora el chicharrón y los chorizos; fríe el plátano en tajadas.","Fríe los huevos y sirve cada componente junto con arepa, aguacate y frijoles."],n:"La bandeja paisa es abundante y admite variaciones familiares; las porciones pueden servirse en una fuente para compartir.",l:42000,h:49000,c:"COP"},
+"Arepa Venezolana":{i:["300 g de harina precocida de maíz blanco","400 ml de agua tibia (aprox.)","½ cucharadita de sal","200 g de queso blanco rallado o pollo desmechado","Aceite para la plancha"],s:["Mezcla el agua con la sal y añade la harina poco a poco.","Deja reposar 5 minutos y amasa hasta obtener una masa suave que no se pegue.","Forma cuatro discos gruesos y cocínalos en una plancha ligeramente aceitada 5–7 minutos por lado.","Termina unos minutos en horno medio si hace falta y abre para rellenar."],n:"La arepa se puede rellenar de muchas maneras; esta es la masa básica para cuatro unidades.",l:5,h:8,c:"USD"},
+"Pupusas Salvadoreñas":{i:["300 g de harina de maíz nixtamalizada","350 ml de agua tibia (aprox.)","150 g de queso que funda","100 g de frijoles refritos","Curtido de repollo y salsa de tomate para servir","Sal y aceite"],s:["Mezcla harina, agua y sal hasta conseguir una masa húmeda y manejable.","Combina queso y frijoles para el relleno.","Forma bolas, abre un hueco, coloca el relleno y cierra; aplana con cuidado hasta formar discos.","Cocina en comal caliente 3–4 minutos por lado y sirve con curtido y salsa."],n:"Las pupusas se hacen a mano y se acompañan con curtido; evita rellenarlas demasiado para que no se abran.",l:4,h:6,c:"USD"},
+"Baleada Hondureña":{i:["250 g de harina de trigo","1 cucharada de aceite o manteca","120 ml de agua tibia (aprox.)","1 taza de frijoles rojos refritos","100 g de queso rallado y 100 ml de crema","Sal"],s:["Mezcla harina, sal, aceite y agua; amasa hasta que quede lisa y deja reposar 20 minutos.","Divide en cuatro bolas, estira discos finos y cocina en sartén seca hasta que aparezcan puntos dorados.","Calienta los frijoles y úntalos sobre cada tortilla.","Añade queso y crema, dobla por la mitad y sirve caliente."],n:"La baleada sencilla lleva frijoles, queso y mantequilla o crema; huevo y aguacate son añadidos habituales.",l:95,h:125,c:"HNL"},
+"Gallo Pinto Tico":{i:["300 g de arroz cocido del día anterior","250 g de frijoles negros cocidos con un poco de caldo","½ cebolla y ½ chile dulce","1–2 cucharadas de salsa Lizano","Culantro, aceite y sal","Huevos y natilla para acompañar (opcional)"],s:["Pica cebolla y chile dulce y sofríelos con un poco de aceite.","Añade los frijoles con una cucharada de su caldo y la salsa Lizano.","Incorpora el arroz frío y mezcla hasta que tome el color de los frijoles.","Termina con culantro picado y sirve con huevo si lo deseas."],n:"En Costa Rica se suele preparar con arroz y frijoles ya cocidos; la salsa Lizano aporta su sabor característico.",l:1700,h:2200,c:"CRC"},
+"Feijoada Brasileña":{i:["400 g de frijoles negros secos","350 g de carne de cerdo salada o costilla","200 g de carne de res para guiso","150 g de chorizo ahumado","1 cebolla, 3 dientes de ajo y 2 hojas de laurel","Arroz, naranja y col para acompañar"],s:["Deja los frijoles en remojo durante la noche y enjuágalos.","Desala la carne salada según indique el producto; corta las carnes en trozos.","Cuece frijoles, carnes y laurel en olla hasta que estén tiernos; en olla convencional puede llevar 2–3 horas.","Sofríe cebolla y ajo, incorpóralos al guiso y cocina hasta que el caldo espese. Sirve con arroz, col y naranja."],n:"La feijoada tiene muchas versiones regionales; controla la sal porque las carnes curadas ya aportan bastante.",l:55,h:68,c:"BRL"},
+"Churros con Chocolate":{i:["250 ml de agua","150 g de harina de trigo","1 cucharada de aceite y una pizca de sal","Aceite para freír y azúcar para rebozar","200 g de chocolate negro o a la taza","250 ml de leche y 1 cucharadita de maicena (opcional)"],s:["Calienta el agua con aceite y sal; retira del fuego y añade la harina de golpe.","Mezcla hasta obtener una masa espesa, pásala a una manga con boquilla estrellada.","Forma tiras sobre aceite caliente y fríe hasta dorar; escúrrelas y rebózalas en azúcar.","Calienta la leche con chocolate troceado y remueve hasta fundir; espesa ligeramente si lo prefieres."],n:"La masa tradicional no necesita huevo ni levadura; utiliza una manga resistente y fríe con cuidado.",l:4,h:6,c:"EUR"},
+"Patatas Bravas":{i:["800 g de patatas","1 cebolla pequeña y 2 dientes de ajo","1 cucharadita de pimentón dulce y ½ de picante","200 g de tomate triturado","1 cucharada de vinagre y aceite de oliva","Sal y una pizca de azúcar"],s:["Corta las patatas en dados y cuécelas 5 minutos en agua con sal; escúrrelas y sécalas.","Fríelas en aceite hasta que queden doradas y tiernas por dentro.","Para la salsa, sofríe cebolla y ajo; añade pimentones, tomate y vinagre.","Cocina la salsa 10–12 minutos, tritura si quieres y sírvela sobre las patatas."],n:"La salsa brava cambia mucho según el bar; esta versión casera combina tomate y pimentón.",l:4,h:6,c:"EUR"},
+"Fabada Asturiana":{i:["400 g de fabes secas","200 g de compango: chorizo, morcilla y panceta","½ cebolla y 1 diente de ajo","Azafrán o pimentón dulce","Agua y sal con moderación"],s:["Deja las fabes en remojo 10–12 horas y escúrrelas.","Ponlas en una olla con agua fría, cebolla y el compango; lleva a hervor suave.","Retira la espuma y cocina a fuego muy bajo 2–3 horas, añadiendo agua fría si hace falta para cubrirlas.","Mueve la olla suavemente para ligar el caldo; comprueba la sal al final y deja reposar."],n:"La fabada asturiana se hace a fuego lento y con fabes de buena calidad; no remuevas con cuchara para evitar romperlas.",l:13,h:17,c:"EUR"},
+"Causa Limeña":{i:["800 g de patatas amarillas","2 cucharadas de pasta de ají amarillo","2 limas","2 latas pequeñas de atún o 250 g de pollo cocido","3 cucharadas de mayonesa","Aguacate, huevo cocido, sal y aceite"],s:["Cuece las patatas, pélalas en caliente y pásalas por un prensapatatas.","Mezcla el puré con ají amarillo, zumo de lima, aceite y sal; deja templar.","Mezcla el atún o pollo con mayonesa y ajusta de sal.","Monta capas de patata, relleno y aguacate; termina con huevo cocido y enfría antes de servir."],n:"La causa se sirve fría y puede rellenarse de atún, pollo o mariscos; el ají amarillo define su sabor.",l:24,h:30,c:"PEN"},
+"Mofongo Boricua":{i:["4 plátanos verdes","3 dientes de ajo","80 g de chicharrón triturado","2 cucharadas de aceite de oliva","Caldo de pollo para ajustar la textura","Sal y cilantro opcional"],s:["Pela los plátanos y córtalos en rodajas gruesas.","Fríelos a temperatura media hasta que estén tiernos, sin dorarlos en exceso.","Machaca ajo con sal; añade plátano frito y chicharrón por tandas hasta formar una mezcla compacta.","Forma cuatro montículos y sirve con un poco de caldo o salsa por encima."],n:"El mofongo se machaca tradicionalmente en pilón; no lo tritures demasiado para conservar su textura.",l:7,h:10,c:"USD"},
+"Salmorejo Cordobés":{i:["1 kg de tomates maduros","180 g de pan del día anterior","100 ml de aceite de oliva virgen extra","1 diente pequeño de ajo","1 cucharada de vinagre de Jerez (opcional)","2 huevos y 60 g de jamón serrano para servir","Sal"],s:["Lava y trocea los tomates; tritúralos y pásalos por un colador si quieres una textura muy fina.","Añade el pan troceado y deja que se empape unos minutos.","Incorpora ajo y sal; tritura mientras añades el aceite poco a poco hasta emulsionar.","Refrigera al menos una hora y sirve con huevo cocido picado y jamón."],n:"El salmorejo cordobés es más espeso que el gazpacho y se emulsiona con pan y aceite; sirve bien frío.",l:7,h:9,c:"EUR"}
 };
 function editorialRecipeCoverage(country){const dishes=ALL_DISHES.filter(d=>d.country===country);const ready=dishes.filter(d=>Object.prototype.hasOwnProperty.call(EDITORIAL_RECIPES,d.name)).length;return{ready,total:dishes.length,percent:dishes.length?Math.round(ready/dishes.length*100):0};}
 function openDishRecipe(name,country,emoji,flag){
@@ -2474,10 +2727,11 @@ function openDishRecipe(name,country,emoji,flag){
   openModal("recipe-modal");
   const el=document.getElementById("recipe-content");if(!el)return;
   const r=EDITORIAL_RECIPES[name];
-  if(!r){const c=editorialRecipeCoverage(country);el.innerHTML="<div style='text-align:center;padding:1rem;color:var(--text-muted);line-height:1.7'><div style='font-size:32px'>📖</div><strong>Receta editorial en preparación</strong><div>"+c.ready+" de "+c.total+" platos de "+escapeHtml(country)+" ("+c.percent+"%) ya tienen receta.</div><div style='font-size:12px;margin-top:.5rem'>Estamos empezando por México y España. Esta receta no se genera con IA.</div></div>";return;}
+  if(!r){const c=editorialRecipeCoverage(country);el.innerHTML="<div style='text-align:center;padding:1rem;color:var(--text-muted);line-height:1.7'><div style='font-size:32px'>📖</div><strong>Receta editorial en preparación</strong><div>"+c.ready+" de "+c.total+" platos de "+escapeHtml(country)+" ("+c.percent+"%) ya tienen receta.</div><div style='font-size:12px;margin-top:.5rem'>Esta receta aún no tiene ficha editorial. Las disponibles se escriben y mantienen dentro del proyecto, sin generarse con IA.</div></div>";return;}
   const money=new Intl.NumberFormat("es-ES",{style:"currency",currency:r.c,maximumFractionDigits:0});
   const c=editorialRecipeCoverage(country);
-  el.innerHTML="<div style='font-size:12px;color:var(--gold);margin-bottom:.75rem'>✍️ Receta editorial · "+c.ready+"/"+c.total+" platos de "+escapeHtml(country)+" ("+c.percent+"%)</div><h3 style='font-size:14px;margin:.5rem 0'>Ingredientes · 4 raciones</h3><ul style='padding-left:1.25rem;line-height:1.8;font-size:13px;color:var(--text-muted)'>"+r.i.map(x=>"<li>"+escapeHtml(x)+"</li>").join("")+"</ul><h3 style='font-size:14px;margin:1rem 0 .5rem'>Preparación</h3><ol style='padding-left:1.25rem;line-height:1.8;font-size:13px;color:var(--text-muted)'>"+r.s.map(x=>"<li style='margin-bottom:.4rem'>"+escapeHtml(x)+"</li>").join("")+"</ol><p style='font-size:12px;color:var(--text-muted);line-height:1.6;margin-top:.75rem'>"+escapeHtml(r.n)+"</p><div style='margin-top:1rem;padding:.8rem;border-radius:var(--r-sm);background:var(--surface2);font-size:13px;color:var(--gold)'>💰 Coste aproximado de ingredientes · 4 raciones: "+money.format(r.l)+"–"+money.format(r.h)+"<div style='font-size:11px;color:var(--text-muted);margin-top:.3rem'>Estimación editorial orientativa para comprar en "+escapeHtml(country)+"; puede variar según región, tienda y temporada. No es un precio en tiempo real.</div></div>";
+  const costNote=(r.c==="USD"&&(country==="Argentina"||country==="Venezuela"))?"Importe expresado en USD como referencia estable; el equivalente en moneda local puede variar.":"Estimación editorial orientativa para comprar en "+escapeHtml(country)+"; puede variar según región, tienda y temporada. No es un precio en tiempo real.";
+  el.innerHTML="<div style='font-size:12px;color:var(--gold);margin-bottom:.75rem'>✍️ Receta editorial · "+c.ready+"/"+c.total+" platos de "+escapeHtml(country)+" ("+c.percent+"%)</div><h3 style='font-size:14px;margin:.5rem 0'>Ingredientes · 4 raciones</h3><ul style='padding-left:1.25rem;line-height:1.8;font-size:13px;color:var(--text-muted)'>"+r.i.map(x=>"<li>"+escapeHtml(x)+"</li>").join("")+"</ul><h3 style='font-size:14px;margin:1rem 0 .5rem'>Preparación</h3><ol style='padding-left:1.25rem;line-height:1.8;font-size:13px;color:var(--text-muted)'>"+r.s.map(x=>"<li style='margin-bottom:.4rem'>"+escapeHtml(x)+"</li>").join("")+"</ol><p style='font-size:12px;color:var(--text-muted);line-height:1.6;margin-top:.75rem'>"+escapeHtml(r.n)+"</p><div style='margin-top:1rem;padding:.8rem;border-radius:var(--r-sm);background:var(--surface2);font-size:13px;color:var(--gold)'>💰 Coste aproximado de ingredientes · 4 raciones: "+money.format(r.l)+"–"+money.format(r.h)+"<div style='font-size:11px;color:var(--text-muted);margin-top:.3rem'>"+escapeHtml(costNote)+"</div></div>";
 }
 let _activeRecipe=null;
 function returnToRecipeCountry(){if(!_activeRecipe)return;const r={..._activeRecipe};closeModal("recipe-modal");openModal("passport-country-modal");openPassportCountry(r.country,ALL_COUNTRIES.includes(r.country),true);}
@@ -2782,7 +3036,7 @@ async function checkIfBanned(){
 }
 
 // ═══ OWNER PANEL ═══
-function openOwnerPanel(){openModal("owner-modal");renderOwnerPanel();}
+function openOwnerPanel(){const floater=document.getElementById("owner-float");if(floater)floater.style.display="none";openModal("owner-modal");renderOwnerPanel();}
 function ownerTab(show){
   ["oc-ann","oc-ban","oc-rank","oc-xp","oc-sug"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=id===show?"block":"none";});
   const map={"oc-ann":"ot-ann","oc-ban":"ot-ban","oc-rank":"ot-rank","oc-xp":"ot-xp","oc-sug":"ot-sug"};
@@ -3018,6 +3272,15 @@ function ensureModalTopbar(id,showExtrasBack=false){
   }
   const title=modal.querySelector('.modal-title');
   let close=modal.querySelector('.modal-close');
+  if(id==='recipe-modal'){
+    const oldHeader=modal.querySelector('.modal-header');
+    const back=modal.querySelector('.recipe-country-back');
+    const bar=document.createElement('div');bar.className='modal-topbar recipe-modal-topbar';
+    if(title)bar.appendChild(title);
+    if(back){back.classList.add('passport-back-in-topbar');bar.appendChild(back);}
+    if(close)bar.appendChild(close);
+    oldHeader?.remove();modal.insertBefore(bar,modal.firstChild);modal.dataset.topbarReady='1';return;
+  }
   if(!close){close=document.createElement('button');close.type='button';close.className='modal-close';close.textContent='✕';close.setAttribute('aria-label','Cerrar');close.addEventListener('click',()=>closeModal(id));}
   const bar=document.createElement('div');bar.className='modal-topbar'+(title?'':' no-title');
   if(title)bar.appendChild(title);
@@ -3039,7 +3302,7 @@ function backToExtrasFromModal(id){
 }
 let _modalOpenedFromExtras=false;
 function openModal(id){const el=document.getElementById(id);if(el){const fromExtras=_modalOpenedFromExtras;_modalOpenedFromExtras=false;ensureModalTopbar(id,fromExtras);const modal=el.querySelector('.modal');if(modal)modal.scrollTop=0;el.classList.remove("hidden");document.body.style.overflow="hidden";}}
-function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen)setDockSection('home');}}
+function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");if(id==="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display=isOwner?"block":"none";}const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen)setDockSection('home');}}
 function showToast(msg,ms=2400){
   const t=document.createElement("div");
   t.style.cssText="position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border-strong);color:var(--text);border-radius:12px;padding:.65rem 1.1rem;font-size:13px;font-weight:600;z-index:9999;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:'Plus Jakarta Sans',sans-serif;animation:toastSlideUp .25s ease both;text-align:center;max-width:85vw";
@@ -4737,9 +5000,21 @@ onC("stats-close",()=>closeModal("stats-modal"));
 onC("ranking-close",()=>closeModal("ranking-modal"));onC("ranking-refresh-btn",async()=>{document.getElementById("ranking-list").innerHTML='<div class="ranking-empty">Cargando...</div>';try{renderRankingList(await fetchRanking());}catch(e){}});
 onC("weekly-close",()=>closeModal("weekly-modal"));onC("weekly-refresh-btn",async()=>{document.getElementById("weekly-list").innerHTML='<div class="ranking-empty">Cargando...</div>';try{renderWeeklyList(await fetchWeekly());}catch(e){}});
 onC("profile-close",()=>{closeModal("profile-modal");});onC("profile-open-btn",()=>{openProfile();});
-onC("owner-minimize",()=>{closeModal("owner-modal");if(isOwner){document.getElementById("owner-float").style.display="block";}});
+onC("owner-minimize",()=>closeModal("owner-modal"));
 onC("owner-logout",()=>{isOwner=false;isAdmin=false;_ownerSecret=null;closeModal("owner-modal");document.getElementById("owner-float").style.display="none";});
 onC("owner-float-btn",()=>openOwnerPanel());
+(function initOwnerFloatDrag(){
+  const wrap=document.getElementById("owner-float"),btn=document.getElementById("owner-float-btn");if(!wrap||!btn)return;
+  try{const saved=JSON.parse(localStorage.getItem("comidadle_owner_float_pos")||"null");if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){wrap.style.left=Math.max(0,Math.min(innerWidth-52,saved.left))+"px";wrap.style.top=Math.max(0,Math.min(innerHeight-52,saved.top))+"px";wrap.style.right="auto";wrap.style.bottom="auto";}}catch(e){}
+  let startX=0,startY=0,baseL=0,baseT=0,moved=false,active=false,pointerId=null;
+  btn.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;active=true;moved=false;pointerId=e.pointerId;const r=wrap.getBoundingClientRect();startX=e.clientX;startY=e.clientY;baseL=r.left;baseT=r.top;btn.style.cursor="grabbing";try{btn.setPointerCapture(pointerId);}catch(err){}e.preventDefault();});
+  btn.addEventListener("pointermove",e=>{if(!active||e.pointerId!==pointerId)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;const left=Math.max(0,Math.min(innerWidth-wrap.offsetWidth,baseL+dx)),top=Math.max(0,Math.min(innerHeight-wrap.offsetHeight,baseT+dy));wrap.style.left=left+"px";wrap.style.top=top+"px";wrap.style.right="auto";wrap.style.bottom="auto";});
+  const finish=e=>{if(!active||e.pointerId!==pointerId)return;active=false;pointerId=null;btn.style.cursor="grab";if(moved){try{const r=wrap.getBoundingClientRect();localStorage.setItem("comidadle_owner_float_pos",JSON.stringify({left:r.left,top:r.top}));}catch(err){}e.preventDefault();}};
+  btn.addEventListener("pointerup",finish);btn.addEventListener("pointercancel",finish);
+  btn.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}},true);
+  window.addEventListener("resize",()=>{if(wrap.style.left){const r=wrap.getBoundingClientRect();wrap.style.left=Math.max(0,Math.min(innerWidth-wrap.offsetWidth,r.left))+"px";wrap.style.top=Math.max(0,Math.min(innerHeight-wrap.offsetHeight,r.top))+"px";}});
+})();
+
 onC("reviews-close",()=>closeModal("reviews-modal"));
 onC("ann-modal-close",()=>closeModal("ann-modal"));
 onC("suggestions-close",()=>closeModal("suggestions-modal"));

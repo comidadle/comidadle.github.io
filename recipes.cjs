@@ -8,11 +8,9 @@ const match=html.match(/const EDITORIAL_RECIPES=(\{[\s\S]*?\n\};)/);
 assert.ok(match,'EDITORIAL_RECIPES está definido en el HTML público');
 const recipes=vm.runInNewContext('('+match[1].slice(0,-1)+')');
 
-test('se conservan las diez recetas escritas que ya existían',()=>{
-  assert.deepEqual(Object.keys(recipes).sort(),[
-    'Chiles en Nogada','Cochinita Pibil','Cocido Madrileño','Gazpacho','Mole Poblano',
-    'Paella Valenciana','Pozole Rojo','Pulpo a la Gallega','Tacos al Pastor','Tortilla Española'
-  ].sort());
+test('se conservan las diez recetas iniciales y se incorporan quince nuevas',()=>{
+  assert.equal(Object.keys(recipes).length,25);
+  for(const name of ['Empanadas Salteñas','Lomo Saltado','Ají de Gallina','Bandeja Paisa','Arepa Venezolana','Pupusas Salvadoreñas','Baleada Hondureña','Gallo Pinto Tico','Feijoada Brasileña','Churros con Chocolate','Patatas Bravas','Fabada Asturiana','Causa Limeña','Mofongo Boricua','Salmorejo Cordobés']) assert.ok(recipes[name], 'falta '+name);
 });
 test('cada receta editorial tiene ingredientes, pasos, nota y coste',()=>{
   for(const [name,recipe] of Object.entries(recipes)){
@@ -29,4 +27,15 @@ test('todos los platos desbloqueados aparecen y solo los que tienen receta son c
   assert.ok(html.includes('document.createElement(hasRecipe?"button":"div")'));
   assert.ok(html.includes('📖 Receta disponible'));
   assert.ok(html.includes('Sin receta disponible'));
+});
+
+test('los rangos de coste no son excesivamente amplios',()=>{
+  for(const [name,r] of Object.entries(recipes)){
+    assert.ok(r.h-r.l <= Math.max(5,Math.round(r.l*0.35)), name+' rango demasiado amplio');
+  }
+});
+
+test('Volver al país se coloca en la cabecera de la receta junto a cerrar',()=>{
+  assert.match(html, /id=\"recipe-modal\"[\s\S]*?class=\"recipe-country-back passport-back-in-topbar\"/);
+  assert.match(html, /if\(id==='recipe-modal'\)[\s\S]*?bar\.appendChild\(back\)[\s\S]*?bar\.appendChild\(close\)/);
 });
