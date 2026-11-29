@@ -105,3 +105,11 @@ test('la vista de escritorio usa el ancho disponible y una composición de dos c
   assert.match(html, /@media \(min-width: 900px\)[\s\S]*?\.game\s*\{[\s\S]*?width: 100% !important; max-width: 1760px/);
   assert.match(html, /grid-template-columns: minmax\(0, 1\.08fr\) minmax\(420px, \.92fr\)/);
 });
+
+test('las tarjetas del Pasaporte se pintan al abrir y evitan filtros que fallan en Safari', () => {
+  assert.match(html, /#passport-grid \.passport-card\s*\{[^}]*display:flex!important;visibility:visible!important/s);
+  assert.match(html, /#passport-grid \.passport-card\s*\{[^}]*filter:none!important/s);
+  assert.doesNotMatch(html, /opacity:\.72;filter:grayscale\(\.6\)/);
+  const open = html.slice(html.indexOf('function openPassportModal(){'), html.indexOf('function renderPassportGrid(){'));
+  assert.match(open, /openModal\("passport-modal"\);\s*renderPassportGrid\(\);[\s\S]*?requestAnimationFrame\(\(\)=>\{\s*renderPassportGrid\(\);/s);
+});
