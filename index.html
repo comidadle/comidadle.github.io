@@ -404,6 +404,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* 3.4.8 — modal header stays visible while the content scrolls */
+.modal{scrollbar-gutter:stable;}
+.modal-topbar{position:sticky;top:-22px;z-index:20;display:flex;align-items:center;gap:10px;margin:-22px -18px 18px;padding:14px 18px;background:rgba(29,24,20,.97);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.modal-topbar .modal-title{flex:1;min-width:0;margin:0;padding-right:2px;font-size:clamp(16px,4vw,20px);line-height:1.2}
+.modal-topbar .modal-close{position:static;flex:0 0 36px;width:36px;height:36px;margin:0;border-radius:11px;font-size:18px}
+.modal-back-extras{flex:0 0 auto;min-height:36px;padding:0 11px;border:1px solid var(--border-strong);border-radius:11px;background:var(--surface2);color:var(--text);font:600 11px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer}
+.modal-back-extras:active{transform:scale(.97)}
+.modal-topbar.no-title .modal-back-extras{margin-right:auto}
+.game{text-align:center}
+.dish-tabs{justify-content:center}
+.dish-card,.dish-card *{text-align:center}
+.hints .hint{text-align:center}
+.country-grid{justify-items:stretch}
+.country-btn{justify-content:center;text-align:center}
+.passport-card{min-height:112px;padding:.55rem .35rem}
+@media(max-width:600px){
+ .modal-overlay{align-items:center!important;justify-content:center!important;padding:12px!important}
+ .modal-overlay>.modal{margin:auto!important;max-height:min(84dvh,760px)!important;max-height:min(84svh,760px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+ .modal-topbar{top:-22px;margin:-22px -18px 16px;padding:13px 15px;gap:8px}
+ .modal-back-extras{font-size:10px;padding:0 9px}
+ .game{align-items:stretch}
+ .dish-card{display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .dish-name,.dish-desc{width:100%;text-align:center}
+ .hint{text-align:center!important}
+ .country-btn{display:flex;align-items:center;justify-content:center}
+ .passport-card{min-height:104px;padding:.45rem .25rem}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
@@ -1767,7 +1796,7 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.7";
+const VERSION="3.4.8";
 const CHANGELOG=[
   {v:"3.4.7",date:"29 nov 2026",changes:["✨ Diseño renovado con navegación móvil más fluida.","🧭 Corregidos los cambios entre Inicio, Extras y Perfil.","🗺️ Pasaporte más compacto y recetas editoriales sin depender de APIs.","♿ Mejoras del modo daltónico y de accesibilidad."]},
   {v:"3.4.2",date:"18 nov 2026",changes:["📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.","🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.","📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."]},
@@ -2784,8 +2813,28 @@ function recordAttempt(won,attempts){
 }
 
 // ═══ MODALS ═══
-function openModal(id){const el=document.getElementById(id);if(el){el.classList.remove("hidden");document.body.style.overflow="hidden";}}
-function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");document.body.style.overflow="";}}
+function ensureModalTopbar(id){
+  const overlay=document.getElementById(id),modal=overlay?.querySelector('.modal');
+  if(!modal||modal.dataset.topbarReady==='1')return;
+  const title=modal.querySelector('.modal-title');
+  let close=modal.querySelector('.modal-close');
+  if(!close){close=document.createElement('button');close.type='button';close.className='modal-close';close.textContent='✕';close.setAttribute('aria-label','Cerrar');close.addEventListener('click',()=>closeModal(id));}
+  const bar=document.createElement('div');bar.className='modal-topbar'+(title?'':' no-title');
+  if(title)bar.appendChild(title);
+  const back=document.createElement('button');back.type='button';back.className='modal-back-extras';back.textContent='← Volver a Extras';back.addEventListener('click',()=>backToExtrasFromModal(id));
+  bar.appendChild(back);bar.appendChild(close);modal.insertBefore(bar,modal.firstChild);modal.dataset.topbarReady='1';
+}
+function backToExtrasFromModal(id){
+  closeModal(id);
+  document.getElementById('profile-modal')?.classList.add('hidden');
+  document.getElementById('side-menu')?.classList.add('open');
+  document.getElementById('side-overlay')?.classList.add('open');
+  document.body.style.overflow='hidden';
+  document.querySelectorAll('.mobile-dock-item').forEach(b=>{const active=b.dataset.dockAction==='extras';b.classList.toggle('is-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  document.querySelector('.mobile-dock')?.style.setProperty('--dock-index','1');
+}
+function openModal(id){const el=document.getElementById(id);if(el){ensureModalTopbar(id);el.classList.remove("hidden");document.body.style.overflow="hidden";}}
+function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen){document.querySelectorAll('.mobile-dock-item').forEach(b=>{const active=b.dataset.dockAction==='home';b.classList.toggle('is-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.querySelector('.mobile-dock')?.style.setProperty('--dock-index','0');}}}
 function showToast(msg,ms=2400){
   const t=document.createElement("div");
   t.style.cssText="position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border-strong);color:var(--text);border-radius:12px;padding:.65rem 1.1rem;font-size:13px;font-weight:600;z-index:9999;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:'Plus Jakarta Sans',sans-serif;animation:toastSlideUp .25s ease both;text-align:center;max-width:85vw";
@@ -2798,7 +2847,7 @@ function showToast(msg,ms=2400){
   },ms);
 }
 function openSideMenu(){document.getElementById("side-menu").classList.add("open");document.getElementById("side-overlay").classList.add("open");document.body.style.overflow="hidden";applyGuestLocks();}
-function closeSideMenu(){document.getElementById("side-menu").classList.remove("open");document.getElementById("side-overlay").classList.remove("open");document.body.style.overflow="";document.querySelector(".mobile-dock")?.style.setProperty("--dock-index","0");document.querySelectorAll(".mobile-dock-item").forEach((b,i)=>{b.classList.toggle("is-active",i===0);if(i===0)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+function closeSideMenu(){document.getElementById("side-menu").classList.remove("open");document.getElementById("side-overlay").classList.remove("open");document.body.style.overflow=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length?'hidden':'';}
 function updateBadge(){const r=document.getElementById("header-hard-row"),m=document.getElementById("hard-multiplier");if(!r)return;const c=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;r.style.display=c>0?"flex":"none";if(m)m.textContent="x"+c;}
 function openStats(){openModal("stats-modal");renderStats();}
 function renderChangelog(){
@@ -4444,7 +4493,7 @@ onC("share-img-btn",()=>shareResultImage());
 onC("stats-close",()=>closeModal("stats-modal"));
 onC("ranking-close",()=>closeModal("ranking-modal"));onC("ranking-refresh-btn",async()=>{document.getElementById("ranking-list").innerHTML='<div class="ranking-empty">Cargando...</div>';try{renderRankingList(await fetchRanking());}catch(e){}});
 onC("weekly-close",()=>closeModal("weekly-modal"));onC("weekly-refresh-btn",async()=>{document.getElementById("weekly-list").innerHTML='<div class="ranking-empty">Cargando...</div>';try{renderWeeklyList(await fetchWeekly());}catch(e){}});
-onC("profile-close",()=>{closeModal("profile-modal");document.querySelector(".mobile-dock")?.style.setProperty("--dock-index","0");document.querySelectorAll(".mobile-dock-item").forEach((b,i)=>{b.classList.toggle("is-active",i===0);if(i===0)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});});onC("profile-open-btn",()=>{openProfile();});
+onC("profile-close",()=>{closeModal("profile-modal");});onC("profile-open-btn",()=>{openProfile();});
 onC("owner-minimize",()=>{closeModal("owner-modal");if(isOwner){document.getElementById("owner-float").style.display="block";}});
 onC("owner-logout",()=>{isOwner=false;isAdmin=false;_ownerSecret=null;closeModal("owner-modal");document.getElementById("owner-float").style.display="none";});
 onC("owner-float-btn",()=>openOwnerPanel());
@@ -6531,59 +6580,46 @@ setTimeout(updateNotifBadge,2000);
 </nav>
 <script>
 (() => {
-  const dock = document.querySelector('.mobile-dock');
-  if (!dock) return;
-  const items = [...dock.querySelectorAll('[data-dock-action]')];
-  const setActive = (action) => {
-    items.forEach((item) => {
-      const active = item.dataset.dockAction === action;
-      item.classList.toggle('is-active', active);
-      if (active) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
-    });
-    dock.style.setProperty('--dock-index', String(Math.max(0, items.findIndex(item => item.dataset.dockAction === action))));
+  const dock=document.querySelector('.mobile-dock');
+  if(!dock)return;
+  const items=[...dock.querySelectorAll('[data-dock-action]')];
+  const getActive=()=>items.findIndex(x=>x.classList.contains('is-active'));
+  const setActive=(action)=>{
+    items.forEach(item=>{const active=item.dataset.dockAction===action;item.classList.toggle('is-active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});
+    dock.style.setProperty('--dock-index',String(Math.max(0,items.findIndex(x=>x.dataset.dockAction===action))));
   };
-  const syncExtrasBadge = () => {
-    const source = document.getElementById('extras-dot');
-    const target = document.getElementById('dock-extras-dot');
-    if (source && target) target.style.display = getComputedStyle(source).display === 'none' ? 'none' : 'block';
+  const closeAllExtras=()=>{
+    document.getElementById('side-menu')?.classList.remove('open');
+    document.getElementById('side-overlay')?.classList.remove('open');
+    document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m=>{if(m.id!=='auth-prompt-modal')m.classList.add('hidden');});
+    document.body.style.overflow='';
   };
-  items.forEach((item) => item.addEventListener('click', () => {
-    const action = item.dataset.dockAction;
-    if (action === 'home') {
-      setActive('home');
-      document.getElementById('side-menu')?.classList.remove('open');
-      document.getElementById('side-overlay')?.classList.remove('open');
-      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(modal => { if (modal.id === 'profile-modal') modal.classList.add('hidden'); });
-      document.body.style.overflow = '';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (action === 'extras') {
-      setActive('extras');
+  const syncBadge=()=>{const a=document.getElementById('extras-dot'),b=document.getElementById('dock-extras-dot');if(a&&b)b.style.display=getComputedStyle(a).display==='none'?'none':'block';};
+  items.forEach(item=>item.addEventListener('click',()=>{
+    const action=item.dataset.dockAction;setActive(action);
+    if(action==='home'){
+      closeAllExtras();window.scrollTo({top:0,behavior:'smooth'});
+    }else if(action==='extras'){
       document.getElementById('profile-modal')?.classList.add('hidden');
-      document.getElementById('side-menu')?.classList.add('open');
-      document.getElementById('side-overlay')?.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    } else if (action === 'profile') {
-      setActive('profile');
-      document.getElementById('side-menu')?.classList.remove('open');
-      document.getElementById('side-overlay')?.classList.remove('open');
-      document.body.style.overflow = '';
-      if (typeof openProfile === 'function') openProfile();
+      document.getElementById('side-menu')?.classList.add('open');document.getElementById('side-overlay')?.classList.add('open');document.body.style.overflow='hidden';
+    }else if(action==='profile'){
+      document.getElementById('side-menu')?.classList.remove('open');document.getElementById('side-overlay')?.classList.remove('open');
+      if(typeof openProfile==='function')openProfile();
     }
   }));
-  let swipeStartX = 0;
-  dock.addEventListener('touchstart', (event) => { swipeStartX = event.changedTouches[0]?.clientX || 0; }, { passive: true });
-  dock.addEventListener('touchend', (event) => {
-    const endX = event.changedTouches[0]?.clientX || 0;
-    const delta = endX - swipeStartX;
-    if (Math.abs(delta) < 38) return;
-    const current = Math.max(0, items.findIndex(item => item.classList.contains('is-active')));
-    const next = Math.max(0, Math.min(items.length - 1, current + (delta < 0 ? 1 : -1)));
-    if (next !== current) items[next].click();
-  }, { passive: true });
-  const badge = document.getElementById('extras-dot');
-  if (badge && 'MutationObserver' in window) new MutationObserver(syncExtrasBadge).observe(badge, { attributes: true, attributeFilter: ['style', 'class'] });
-  syncExtrasBadge();
+  let sx=0,sy=0;
+  const start=e=>{if(e.touches?.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;};
+  const end=e=>{
+    if(!sx)return;const t=e.changedTouches?.[0];if(!t)return;
+    const dx=t.clientX-sx,dy=t.clientY-sy;sx=0;sy=0;
+    if(Math.abs(dx)<85||Math.abs(dy)>55||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    if(e.target.closest('input,textarea,select,a,.modal,.side-menu,.country-grid,.dish-tabs'))return;
+    if(e.target.closest('button')&&!e.target.closest('.mobile-dock'))return;
+    const current=Math.max(0,getActive()),next=Math.max(0,Math.min(items.length-1,current+(dx<0?1:-1)));
+    if(next!==current)items[next].click();
+  };
+  document.addEventListener('touchstart',start,{passive:true});document.addEventListener('touchend',end,{passive:true});
+  const badge=document.getElementById('extras-dot');if(badge&&'MutationObserver'in window)new MutationObserver(syncBadge).observe(badge,{attributes:true,attributeFilter:['style','class']});syncBadge();
 })();
 </script>
 
