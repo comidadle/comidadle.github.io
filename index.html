@@ -527,6 +527,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .game { column-gap: 64px; row-gap: 24px; }
   .country-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 }
+
+/* 3.4.13 — modal headers flush to the top + single-scroll passport */
+.modal{padding-top:0!important;}
+.modal-topbar{
+  top:0!important;
+  margin:0 -24px 16px!important;
+  padding:0 18px!important;
+  border-radius:23px 23px 0 0;
+}
+.modal-topbar .modal-close{margin-left:auto!important;flex:0 0 38px;}
+.modal-topbar.no-title{justify-content:space-between;}
+.modal-topbar .passport-back-in-topbar{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:auto!important;min-width:0;min-height:38px;height:38px;
+  margin:0!important;padding:0 12px!important;flex:0 1 auto;
+  text-align:center;white-space:nowrap;font-size:12px;
+}
+#passport-country-modal .passport-back-btn{margin:0!important;}
+#passport-modal .modal{
+  display:block!important;
+  height:auto!important;min-height:0!important;
+  max-height:min(90dvh,900px)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+}
+#passport-progress{max-height:none!important;overflow:visible!important;}
+#passport-grid{
+  display:grid!important;flex:none!important;height:auto!important;min-height:0!important;
+  overflow:visible!important;overscroll-behavior:initial!important;
+  touch-action:pan-y;padding-bottom:1rem!important;
+}
+@media(max-width:600px){
+  .modal-topbar{margin:0 -18px 14px!important;padding:0 13px!important;}
+  .modal-topbar .passport-back-in-topbar{font-size:11px;padding:0 10px!important;}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
@@ -1890,8 +1928,9 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.11";
+const VERSION="3.4.13";
 const CHANGELOG=[
+  {v:"3.4.13",date:"29 nov 2026",changes:["🧭 Cabeceras de menús fijadas arriba y navegación del pasaporte ajustada.","🌍 Todos los países de los platos internacionales aparecen en el pasaporte.","📖 Los países internacionales abren sus platos desbloqueados y permiten entrar en las recetas disponibles.","📱 Desplazamiento del pasaporte simplificado para evitar bloqueos en móvil."]},
   {v:"3.4.7",date:"29 nov 2026",changes:["✨ Diseño renovado con navegación móvil más fluida.","🧭 Corregidos los cambios entre Inicio, Extras y Perfil.","🗺️ Pasaporte más compacto y recetas editoriales sin depender de APIs.","♿ Mejoras del modo daltónico y de accesibilidad."]},
   {v:"3.4.2",date:"18 nov 2026",changes:["📱 El ranking global y semanal adapta el nombre y la insignia de Owner al ancho del móvil sin cortar el usuario.","🖥️ Amplié el ancho de la partida, Extras y Perfil en escritorio.","📜 Completé el resumen de v3.4.0 con los cambios de recetas, monedas, pasaporte, Platos internacionales, ranking y comunidad."]},
   {v:"3.4.0",date:"18 nov 2026",changes:["🌍 Platos internacionales disponibles los sábados y domingos.","🍳 Primeras recetas editoriales escritas manualmente para México y España, con coste aproximado en la moneda del plato y conversión a la moneda del jugador; el pasaporte muestra cobertura por país.","🗺️ Pasaporte culinario con progreso permanente, detalles por país y acceso a las recetas disponibles.","👑 Insignia pública «Owner de Comidadle» asociada al usuario Anas (👑).","📊 Opción para ocultar tu perfil del ranking y seguir viéndote desde tu cuenta.","🤝 Gestión de solicitudes de amistad y duelos reparada; se reiniciaron las relaciones e invitaciones existentes.","🖥️ Ajustes de interfaz para pantallas grandes y eliminación del botón de recarga de recetas estáticas."]},
@@ -2916,6 +2955,10 @@ function ensureModalTopbar(id,showExtrasBack=false){
   const bar=document.createElement('div');bar.className='modal-topbar'+(title?'':' no-title');
   if(title)bar.appendChild(title);
   if(showExtrasBack){const back=document.createElement('button');back.type='button';back.className='modal-back-extras';back.textContent='← Volver a Extras';back.addEventListener('click',()=>backToExtrasFromModal(id));bar.appendChild(back);}
+  if(id==='passport-country-modal'){
+    const passportBack=modal.querySelector('.passport-back-btn');
+    if(passportBack){passportBack.classList.add('passport-back-in-topbar');bar.appendChild(passportBack);}
+  }
   bar.appendChild(close);modal.insertBefore(bar,modal.firstChild);modal.dataset.topbarReady='1';
 }
 function backToExtrasFromModal(id){
@@ -3964,7 +4007,7 @@ function recordPassport(dish){
 }
 function isoFlag(code){return String.fromCodePoint(...code.toUpperCase().split("").map(c=>127397+c.charCodeAt(0)));}
 const ACTIVE_ISO={México:"MX",España:"ES",Argentina:"AR",Perú:"PE",Colombia:"CO",Venezuela:"VE",Chile:"CL",Cuba:"CU","El Salvador":"SV",Honduras:"HN","Costa Rica":"CR",Nicaragua:"NI",Guatemala:"GT",Ecuador:"EC",Bolivia:"BO",Uruguay:"UY",Brasil:"BR",Panamá:"PA","Rep. Dominicana":"DO","Puerto Rico":"PR",Paraguay:"PY"};
-const FUTURE_ISO={Francia:"FR",Italia:"IT",Portugal:"PT",Alemania:"DE","Reino Unido":"GB",Grecia:"GR","Países Bajos":"NL",Bélgica:"BE",Suiza:"CH",Austria:"AT",Suecia:"SE",Noruega:"NO",Dinamarca:"DK",Polonia:"PL",Rusia:"RU",Turquía:"TR",Irlanda:"IE",Hungría:"HU","Rep. Checa":"CZ",Rumanía:"RO",Japón:"JP",China:"CN","Corea del Sur":"KR",India:"IN",Tailandia:"TH",Vietnam:"VN",Indonesia:"ID",Filipinas:"PH",Malasia:"MY",Singapur:"SG",Israel:"IL",Líbano:"LB","Arabia Saudita":"SA",Emiratos:"AE",Irán:"IR",Pakistán:"PK",Marruecos:"MA",Egipto:"EG",Sudáfrica:"ZA",Nigeria:"NG",Kenia:"KE",Etiopía:"ET",Túnez:"TN",Ghana:"GH",Senegal:"SN",Australia:"AU","Nueva Zelanda":"NZ","Estados Unidos":"US",Canadá:"CA"};
+const FUTURE_ISO={Francia:"FR",Italia:"IT",Portugal:"PT",Alemania:"DE","Reino Unido":"GB",Grecia:"GR","Países Bajos":"NL",Bélgica:"BE",Suiza:"CH",Austria:"AT",Suecia:"SE",Noruega:"NO",Dinamarca:"DK",Polonia:"PL",Rusia:"RU",Turquía:"TR",Irlanda:"IE",Hungría:"HU","Rep. Checa":"CZ",Rumanía:"RO",Japón:"JP",China:"CN","Corea del Sur":"KR",India:"IN",Tailandia:"TH",Vietnam:"VN",Indonesia:"ID",Filipinas:"PH",Malasia:"MY",Singapur:"SG",Israel:"IL",Líbano:"LB","Arabia Saudí":"SA",Emiratos:"AE",Irán:"IR",Pakistán:"PK",Marruecos:"MA",Egipto:"EG",Sudáfrica:"ZA",Nigeria:"NG",Kenia:"KE",Etiopía:"ET",Túnez:"TN",Ghana:"GH",Senegal:"SN",Australia:"AU","Nueva Zelanda":"NZ","Estados Unidos":"US",Canadá:"CA",Jamaica:"JM",Haití:"HT",Ucrania:"UA","Trinidad y Tobago":"TT",Guyana:"GY",Belice:"BZ",Birmania:"MM",Bangladesh:"BD"};
 const PASSPORT_COUNTRIES=[
   ...Object.keys(ACTIVE_ISO).map(name=>({name,iso:ACTIVE_ISO[name],active:true})),
   ...Object.keys(FUTURE_ISO).map(name=>({name,iso:FUTURE_ISO[name],active:false}))
@@ -4016,6 +4059,7 @@ function backToPassport(){closeModal("passport-country-modal");openModal("passpo
 
 function openPassportCountry(name,active,unlocked){
   const el=document.getElementById("passport-detail");if(!el)return;
+  openModal("passport-country-modal");
   const iso=ACTIVE_ISO[name]||FUTURE_ISO[name];
   const flag=isoFlag(iso);
   if(!active){
@@ -4062,7 +4106,6 @@ function openPassportCountry(name,active,unlocked){
       el.appendChild(card);
     });
   }
-  openModal("passport-country-modal");
 }
 // ═══ XP GIFTS (check on init) ═══
 async function checkXPGifts(){

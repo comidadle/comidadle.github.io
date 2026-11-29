@@ -93,3 +93,15 @@ test('el service worker guarda archivos que existen y puede servir el HTML sin r
     assert.equal(await response, cachedResponse);
   }
 });
+
+test('Extras abre desde el borde izquierdo hacia la derecha y se cierra arrastrando a la izquierda', () => {
+  const navigation = html.slice(html.indexOf('let touchStart=null;'), html.indexOf("const badge=document.getElementById('extras-dot')"));
+  assert.match(navigation, /startPoint\.x<42&&dx>0/);
+  assert.match(navigation, /startPoint\.menuOpen&&startPoint\.fromMenu&&dx<0/);
+  assert.doesNotMatch(navigation, /current\+(dx<0\?1:-1)/);
+});
+
+test('la vista de escritorio usa el ancho disponible y una composición de dos columnas', () => {
+  assert.match(html, /@media \(min-width: 900px\)[\s\S]*?\.game\s*\{[\s\S]*?width: 100% !important; max-width: 1760px/);
+  assert.match(html, /grid-template-columns: minmax\(0, 1\.08fr\) minmax\(420px, \.92fr\)/);
+});
