@@ -2,7 +2,7 @@
 
 Juego diario para adivinar el país de origen de distintos platos.
 
-Versión pública: **3.6.0**. Incluye entrada directa a jugar sin pantalla de registro, pistas que no regalan el país, resumen del día compartible en texto e imagen sin spoilers, arreglo visual en móvil, herencia de la racha de invitado al crear la cuenta y tutorial al entrar según el ajuste de Configuración.
+Versión pública: **3.7.0**. Incluye entrada directa a jugar sin pantalla de registro, pistas que no regalan el país, resumen del día compartible en texto e imagen sin spoilers, arreglo visual en móvil, herencia de la racha de invitado al crear la cuenta, tutorial al entrar según el ajuste de Configuración, título del plato solo con la pregunta, perfil deslizando desde el borde derecho y aviso sin conexión en la barra de la cabecera junto al modo difícil.
 
 ## Estructura del repositorio
 

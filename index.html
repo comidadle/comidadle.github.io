@@ -51,7 +51,11 @@ header{width:100%;border-bottom:1px solid var(--border);position:sticky;top:0;ba
 .logo .logo-name{display:inline-block;white-space:nowrap;letter-spacing:-.045em;line-height:1}
 .header-actions{flex-shrink:0;display:flex;gap:8px;align-items:center}
 .date-pill{font-size:11px;font-weight:600;color:var(--text-muted);background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;white-space:nowrap}
-.header-hard-row{display:none;background:rgba(255,182,39,.08);border-bottom:1px solid rgba(255,182,39,.2);padding:4px 1.25rem;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.07em;justify-content:center;gap:6px}
+.header-status-row{display:none;padding:4px 1.25rem;font-size:10px;font-weight:700;letter-spacing:.07em;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;text-align:center}
+.header-status-row.has-hard{background:rgba(255,182,39,.08);border-bottom:1px solid rgba(255,182,39,.2);color:var(--gold)}
+.header-status-row.has-offline:not(.has-hard){background:var(--surface2);border-bottom:1px solid var(--border-strong);color:var(--text-muted)}
+#status-offline,#status-sep{color:var(--text-muted)}
+.header-status-row [hidden]{display:none!important}
 .icon-btn{background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--r-sm);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:color .15s,border-color .15s}
 .icon-btn:hover{color:var(--accent);border-color:var(--accent)}
 /* MODALS */
@@ -983,7 +987,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <button class="icon-btn" id="cfg-open-btn" title="Configuración"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
-  <div class="header-hard-row" id="header-hard-row">🔥 MODO DIFÍCIL · <span id="hard-multiplier">x1</span></div>
+  <div class="header-status-row" id="header-status-row" role="status" aria-live="polite">
+    <span id="status-offline" hidden>📡 SIN CONEXIÓN</span>
+    <span id="status-sep" hidden aria-hidden="true">·</span>
+    <span id="status-hard" hidden>🔥 MODO DIFÍCIL · <span id="hard-multiplier">x1</span></span>
+  </div>
 </header>
 
 <div id="main-shortcuts" style="max-width:520px;width:100%;margin:0 auto;padding:.5rem 1.25rem 0;position:relative;z-index:1">
@@ -1985,8 +1993,27 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.6.0";
+const VERSION="3.7.0";
 const CHANGELOG=[
+  {
+    "v": "3.7.0",
+    "date": "12 dic 2026",
+    "changes": [
+      "🍽️ Debajo del emoji ahora solo pregunta «¿De dónde es?», sin el número de plato.",
+      "👤 Desliza desde el borde derecho hacia la izquierda para abrir tu perfil, igual que desde la izquierda abres Extras.",
+      "📡 El aviso sin conexión ya no tapa la cabecera: vive en la misma barra que el modo difícil y conviven sin pisarse."
+    ],
+    "changes_en": [
+      "🍽️ Under the emoji it now just asks “Where is it from?”, with no dish number.",
+      "👤 Swipe from the right edge to the left to open your profile, just like swiping from the left opens Extras.",
+      "📡 The offline notice no longer covers the header: it lives in the same bar as hard mode and they sit side by side."
+    ],
+    "changes_fr": [
+      "🍽️ Sous l'emoji, ça demande maintenant juste « D'où vient-il ? », sans le numéro du plat.",
+      "👤 Glisse depuis le bord droit vers la gauche pour ouvrir ton profil, comme depuis la gauche tu ouvres Extras.",
+      "📡 L'avis hors ligne ne couvre plus l'en-tête : il vit dans la même barre que le mode difficile, côte à côte."
+    ]
+  },
   {
     "v": "3.6.0",
     "date": "12 dic 2026",
@@ -3433,7 +3460,22 @@ function showToast(msg,ms=2400){
 function setDockSection(section){const dock=document.querySelector('.mobile-dock');if(!dock)return;dock.querySelectorAll('[data-dock-action]').forEach(b=>{const active=b.dataset.dockAction===section;b.classList.toggle('is-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});dock.style.setProperty('--dock-index',String(Math.max(0,[...dock.querySelectorAll('[data-dock-action]')].findIndex(b=>b.dataset.dockAction===section))));}
 function openSideMenu(){closeOtherPanels(null);document.getElementById("side-menu").classList.add("open");document.getElementById("side-overlay").classList.add("open");document.body.style.overflow="hidden";setDockSection('extras');applyGuestLocks();}
 function closeSideMenu(){document.getElementById("side-menu").classList.remove("open");document.getElementById("side-overlay").classList.remove("open");document.body.style.overflow=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length?'hidden':'';if(!document.querySelector('.modal-overlay:not(.hidden)'))setDockSection('home');}
-function updateBadge(){const r=document.getElementById("header-hard-row"),m=document.getElementById("hard-multiplier");if(!r)return;const c=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;r.style.display=c>0?"flex":"none";if(m)m.textContent="x"+c;}
+// Barra de estado de la cabecera: offline y dificultad comparten fila con
+// segmentos independientes, para que nunca se solapen ni tapen la cabecera.
+function renderHeaderStatus(){
+  const r=document.getElementById("header-status-row");if(!r)return;
+  const off=document.getElementById("status-offline"),sep=document.getElementById("status-sep"),hard=document.getElementById("status-hard"),m=document.getElementById("hard-multiplier");
+  const c=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;
+  const offline=!navigator.onLine;
+  if(off){off.hidden=!offline;off.textContent=t("status_offline");off.title=t("offline_detail");off.setAttribute("aria-label",t("offline_detail"));}
+  if(hard){hard.hidden=c===0;if(hard.childNodes[0])hard.childNodes[0].textContent=t("status_hard")+" · ";}
+  if(m)m.textContent="x"+c;
+  if(sep)sep.hidden=!(offline&&c>0);
+  r.classList.toggle("has-offline",offline);
+  r.classList.toggle("has-hard",c>0);
+  r.style.display=(offline||c>0)?"flex":"none";
+}
+function updateBadge(){renderHeaderStatus();}
 function openStats(){openModal("stats-modal");renderStats();}
 function renderChangelog(){
   const el=document.getElementById("changelog-content");if(!el)return;
@@ -3640,7 +3682,7 @@ function renderAll(){
   }
   document.getElementById("dish-emoji").textContent=dish.emoji;
   const nameEl=document.getElementById("dish-name");
-  if(done)nameEl.textContent=dish.name;else nameEl.textContent=t("dish_hidden_title",{n:String(currentDish+1)});
+  if(done)nameEl.textContent=dish.name;else nameEl.textContent=t("dish_hidden_title");
   const descEl=document.getElementById("dish-desc");descEl.textContent=done?dish.desc:maskAnswer(dish.desc,dish.country);descEl.style.display=cfg.noDesc?"none":"";
   const dotsEl=document.getElementById("dots");dotsEl.innerHTML="";
   for(let i=0;i<MAX;i++){const d=document.createElement("div");d.className="dot"+(i<log.length?(log[i]?" correct":" wrong"):"");dotsEl.appendChild(d);}
@@ -4905,7 +4947,10 @@ const T={
     profile:"Perfil",
     infinite_title:"♾️ Modo Infinito",
     rules_title:"📋 Reglas de Comidadle",
-    dish_hidden_title:"Plato {n}/3 · ¿De dónde es?",
+    dish_hidden_title:"¿De dónde es?",
+    status_offline:"📡 SIN CONEXIÓN",
+    status_hard:"🔥 MODO DIFÍCIL",
+    offline_detail:"Sin conexión — puedes jugar, pero el ranking, la tienda y el inicio de sesión necesitan internet",
     day_completed:"🏁 Día completado: {n}/3",
     day_dishes:"{n}/3 platos",
     attempts_total:"{n} intentos en total",
@@ -4981,7 +5026,10 @@ const T={
     profile:"Profile",
     infinite_title:"♾️ Infinite Mode",
     rules_title:"📋 Comidadle Rules",
-    dish_hidden_title:"Dish {n}/3 · Where is it from?",
+    dish_hidden_title:"Where is it from?",
+    status_offline:"📡 OFFLINE",
+    status_hard:"🔥 HARD MODE",
+    offline_detail:"Offline — you can keep playing, but rankings, the shop and signing in need internet",
     day_completed:"🏁 Day completed: {n}/3",
     day_dishes:"{n}/3 dishes",
     attempts_total:"{n} attempts in total",
@@ -5057,7 +5105,10 @@ const T={
     profile:"Profil",
     infinite_title:"♾️ Mode Infini",
     rules_title:"📋 Règles de Comidadle",
-    dish_hidden_title:"Plat {n}/3 · D'où vient-il ?",
+    dish_hidden_title:"D'où vient-il ?",
+    status_offline:"📡 HORS LIGNE",
+    status_hard:"🔥 MODE DIFFICILE",
+    offline_detail:"Hors ligne — tu peux continuer à jouer, mais le classement, la boutique et la connexion ont besoin d'internet",
     day_completed:"🏁 Journée terminée : {n}/3",
     day_dishes:"{n}/3 plats",
     attempts_total:"{n} tentatives au total",
@@ -5125,6 +5176,8 @@ function applyLang(){
   if(howFooter)howFooter.textContent=t("how_footer");
   const howBtn=document.getElementById("how-open-btn");
   if(howBtn){howBtn.title=t("how_title");howBtn.setAttribute("aria-label",t("how_title"));}
+  // Update header status bar (offline / hard mode) in the new language
+  renderHeaderStatus();
   // Re-render if game is in progress
   renderAll&&renderAll();
 }
@@ -7309,14 +7362,11 @@ document.querySelector(".logo").addEventListener("click",()=>{
 
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 function renderOfflineBanner(){
+  // El aviso offline ya no es un div fijo que tapa la cabecera: vive en la
+  // barra de estado de la cabecera, junto a la dificultad (renderHeaderStatus).
   const existing=document.getElementById("offline-banner");
-  if(navigator.onLine){if(existing)existing.remove();return;}
-  if(existing)return;
-  const b=document.createElement("div");
-  b.id="offline-banner";
-  b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9997;background:var(--surface2);border-bottom:1px solid var(--border-strong);color:var(--text-muted);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;text-align:center;padding:.45rem;padding-top:calc(.45rem + env(safe-area-inset-top,0px))";
-  b.textContent="📡 Sin conexión — puedes jugar, pero el ranking, la tienda y el inicio de sesión necesitan internet";
-  document.body.prepend(b);
+  if(existing)existing.remove();
+  renderHeaderStatus();
 }
 window.addEventListener("online",()=>{
   renderOfflineBanner();
@@ -7410,6 +7460,13 @@ setTimeout(updateNotifBadge,2000);
     sideMenu?.classList.add('open');sideOverlay?.classList.add('open');
     document.body.style.overflow='hidden';
   };
+  const openProfileByGesture=()=>{
+    if(hasOpenModal())return;
+    sideMenu?.classList.remove('open');sideOverlay?.classList.remove('open');
+    document.body.style.overflow='';
+    setActive('profile');
+    if(typeof openProfile==='function')openProfile();
+  };
   const closeExtrasByGesture=()=>{
     if(!isMenuOpen())return;
     sideMenu?.classList.remove('open');sideOverlay?.classList.remove('open');
@@ -7428,6 +7485,10 @@ setTimeout(updateNotifBadge,2000);
     const dx=t.clientX-startPoint.x,dy=t.clientY-startPoint.y;
     if(Math.abs(dx)<75||Math.abs(dy)>55||Math.abs(dx)<Math.abs(dy)*1.35)return;
     if(e.target.closest('input,textarea,select,button,a,.modal,.mobile-dock'))return;
+    // Profile enters from the right: swipe left from the right edge. With Extras
+    // open this switches to Profile (like the dock); checked before closing
+    // Extras because the drawer can reach into the right-edge zone.
+    if(startPoint.x>window.innerWidth-42&&dx<0){openProfileByGesture();return;}
     // Extras enters from the left: swipe right from the left edge. Close it by swiping left inside the drawer.
     if(startPoint.menuOpen&&startPoint.fromMenu&&dx<0){closeExtrasByGesture();return;}
     if(!startPoint.menuOpen&&!startPoint.fromMenu&&startPoint.x<42&&dx>0){openExtrasByGesture();}
