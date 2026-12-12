@@ -735,7 +735,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="setting-row"><div class="setting-info"><div class="setting-label">Pistas progresivas</div><div class="setting-desc">Las pistas aparecen de una en una con cada fallo.</div></div><label class="toggle"><input type="checkbox" id="prog-toggle" checked><div class="toggle-track"></div></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-label">Ocultar descripción</div><div class="setting-desc">Solo ves el nombre y el emoji.</div></div><label class="toggle"><input type="checkbox" id="no-desc-toggle"><div class="toggle-track"></div></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-label">Plato de ayer</div><div class="setting-desc">Muestra el resultado de ayer encima del plato de hoy.</div></div><label class="toggle"><input type="checkbox" id="show-yesterday-toggle" checked><div class="toggle-track"></div></label></div>
-    <div class="setting-row"><div class="setting-info"><div class="setting-label">Mostrar "Cómo jugar" al entrar</div><div class="setting-desc">Abre la guía de reglas automáticamente cada vez que entras al juego.</div></div><label class="toggle"><input type="checkbox" id="show-howto-toggle" checked><div class="toggle-track"></div></label></div>
+    <div class="setting-row"><div class="setting-info"><div class="setting-label" data-i18n="how_setting_label">Mostrar "Cómo jugar" al entrar</div><div class="setting-desc" data-i18n="how_setting_desc">Abre la guía de reglas automáticamente cada vez que entras al juego.</div></div><label class="toggle"><input type="checkbox" id="show-howto-toggle" checked><div class="toggle-track"></div></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-label">Sonido</div><div class="setting-desc">Efectos de sonido al acertar o fallar, independiente de la vibración.</div></div><label class="toggle"><input type="checkbox" id="sound-toggle" checked><div class="toggle-track"></div></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-label">Vibración</div><div class="setting-desc">Feedback háptico al acertar o fallar. <strong>No funciona en iPhone</strong> — es una limitación de iOS, no del juego.</div></div><label class="toggle"><input type="checkbox" id="haptics-toggle" checked><div class="toggle-track"></div></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-label">Modo daltónico</div><div class="setting-desc">Cambia el verde/rojo de aciertos por colores más distinguibles.</div></div><label class="toggle"><input type="checkbox" id="colorblind-toggle"><div class="toggle-track"></div></label></div>
@@ -979,7 +979,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span id="notif-badge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:99px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px">0</span>
       </button>
-      <button class="icon-btn" id="how-open-btn" title="Cómo jugar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
+      <button class="icon-btn" id="how-open-btn" title="Cómo jugar" aria-label="Cómo jugar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
       <button class="icon-btn" id="cfg-open-btn" title="Configuración"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -1985,8 +1985,27 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.5.0";
+const VERSION="3.6.0";
 const CHANGELOG=[
+  {
+    "v": "3.6.0",
+    "date": "12 dic 2026",
+    "changes": [
+      "🔥 Tu racha de invitado ahora se guarda de verdad al crear tu cuenta: días seguidos, mejor racha y partidas pasan a tu perfil.",
+      "❓ \"Cómo jugar\" vuelve a salir al entrar si lo tienes activado en Ajustes; puedes desactivarlo ahí o abrirlo cuando quieras con el botón ? de arriba.",
+      "👤 Al registrarte, tu cuenta se activa al momento, sin recargar: XP, misiones y Extras quedan disponibles enseguida."
+    ],
+    "changes_en": [
+      "🔥 Your guest streak is now truly saved when you create your account: streak, best streak and games move to your profile.",
+      "❓ “How to play” shows again on entry if you have it enabled in Settings; turn it off there or open it any time with the ? button above.",
+      "👤 When you sign up, your account activates right away, no reload needed: XP, missions and Extras unlock instantly."
+    ],
+    "changes_fr": [
+      "🔥 Ta série d'invité est maintenant vraiment enregistrée quand tu crées ton compte : série, meilleure série et parties passent sur ton profil.",
+      "❓ \"Comment jouer\" s'affiche à nouveau à l'entrée si tu l'as activé dans les Réglages ; désactive-le là ou ouvre-le quand tu veux avec le bouton ? ci-dessus.",
+      "👤 Quand tu t'inscris, ton compte s'active tout de suite, sans recharger : XP, missions et Extras se débloquent immédiatement."
+    ]
+  },
   {
     "v": "3.5.0",
     "date": "12 dic 2026",
@@ -2487,6 +2506,66 @@ function setupGuestLockDelegation(){
 }
 function enterGuestMode(){isGuest=true;const ov=document.getElementById("login-overlay");if(ov)ov.style.display="none";applyGuestLocks();try{renderAll();}catch(e){}}
 function _closeLoginOverlay(){const ov=document.getElementById("login-overlay");if(ov)ov.style.display="none";}
+function exitGuestMode(){
+  isGuest=false;
+  _closeLoginOverlay();
+  const uo=document.getElementById("username-setup-overlay");if(uo)uo.style.display="none";
+  applyGuestLocks();
+  try{updateMiniAvatar();}catch(e){}
+  try{renderAll();}catch(e){}
+}
+// Herencia de racha al autenticarse: leer la fila del servidor antes de escribir,
+// para que una cuenta existente nunca quede pisada por la racha local de invitado.
+const STREAK_SYNC_PENDING_KEY="comidadle_streak_sync_pending";
+function _activeStreakCount(){
+  const yd=new Date(_now);yd.setDate(yd.getDate()-1);
+  return (streak.lastDate===todayStr||streak.lastDate===yd.toISOString().slice(0,10))?streak.streak:0;
+}
+async function _upsertRankingTracked(){
+  if(!myUser||isBanned)return false;
+  try{
+    await upsertRanking();
+    try{localStorage.removeItem(STREAK_SYNC_PENDING_KEY);}catch(e){}
+    return true;
+  }catch(e){
+    try{localStorage.setItem(STREAK_SYNC_PENDING_KEY,"1");}catch(_){}
+    return false;
+  }
+}
+async function _inheritStreakOnAuth(uid){
+  if(!uid||!myUser||isBanned)return false;
+  let rows=null;
+  try{
+    rows=await sb("/rest/v1/ranking?id=eq."+encodeURIComponent(uid)+"&select=username,streak,best_streak,wins,played");
+  }catch(e){
+    // Sin lectura no se escribe a ciegas: podría pisar la racha de la cuenta.
+    try{localStorage.setItem(STREAK_SYNC_PENDING_KEY,"1");}catch(_){}
+    return false;
+  }
+  const row=rows&&rows.length?rows[0]:null;
+  if(row&&Number(row.played)>0){
+    // Cuenta existente: manda el servidor, salvo la mejor racha personal.
+    const yd=new Date(_now);yd.setDate(yd.getDate()-1);
+    const ydStr=yd.toISOString().slice(0,10);
+    streak.best=Math.max(Number(streak.best)||0,Number(row.best_streak)||0);
+    streak.streak=Number(row.streak)||0;
+    streak.wins=Number(row.wins)||0;
+    streak.played=Number(row.played)||0;
+    if(streak.streak>0&&streak.lastDate!==todayStr&&streak.lastDate!==ydStr){
+      // Mantener la continuidad sin contar el día dos veces al completar hoy.
+      streak.lastDate=allDishesDoneToday()?todayStr:ydStr;
+    }
+    saveStreak();
+    return await _upsertRankingTracked();
+  }
+  // Cuenta nueva (sin fila o sin partidas): hereda la racha local completa.
+  const inherited=_activeStreakCount();
+  const ok=await _upsertRankingTracked();
+  if(ok&&inherited>0){
+    try{showToast(t("streak_inherited",{n:inherited,s:inherited!==1?"s":""}),3500);}catch(e){}
+  }
+  return ok;
+}
 async function logOut(){_initSBClient();if(sbClient)await sbClient.auth.signOut().catch(()=>{});localStorage.removeItem(UK);localStorage.removeItem(UDK);localStorage.removeItem(SESSK);location.reload();}
 async function saveGoogleUsername(){
   const input=document.getElementById("username-setup-input");const user=(input?.value||"").trim();
@@ -2501,10 +2580,10 @@ async function saveGoogleUsername(){
   myUser=user;if(_sbSession)myId=_sbSession.user.id;if(!myId)myId=crypto.randomUUID();
   localStorage.setItem(UK,myUser);localStorage.setItem(UDK,myId);
   saveMyCountry(country);
-  await upsertRanking().catch(()=>{});
-  const ov=document.getElementById("username-setup-overlay");if(ov)ov.style.display="none";
+  await _inheritStreakOnAuth(myId);
+  exitGuestMode();
 }
-async function checkLoginOnLoad(){try{_initSBClient();if(!sbClient)return;const{data}=await sbClient.auth.getSession().catch(()=>({data:{session:null}}));const session=data?.session;if(!session)return;_sbSession=session;SH.Authorization="Bearer "+session.access_token;const uid=session.user.id;localStorage.setItem(UDK,uid);const localUser=localStorage.getItem(UK);if(localUser){myUser=localUser;myId=uid;_closeLoginOverlay();syncRanking();return;}const rows=await sb("/rest/v1/ranking?id=eq."+uid+"&select=username").catch(()=>null);if(rows&&rows.length&&rows[0].username){myUser=rows[0].username;myId=uid;localStorage.setItem(UK,myUser);_closeLoginOverlay();}else{_closeLoginOverlay();openUsernameSetupOverlay();}}catch(err){console.warn("checkLoginOnLoad error:",err);}}
+async function checkLoginOnLoad(){try{_initSBClient();if(!sbClient)return;const{data}=await sbClient.auth.getSession().catch(()=>({data:{session:null}}));const session=data?.session;if(!session)return;_sbSession=session;SH.Authorization="Bearer "+session.access_token;const uid=session.user.id;localStorage.setItem(UDK,uid);const localUser=localStorage.getItem(UK);if(localUser){myUser=localUser;myId=uid;await _inheritStreakOnAuth(uid);exitGuestMode();return;}const rows=await sb("/rest/v1/ranking?id=eq."+uid+"&select=username").catch(()=>null);if(rows&&rows.length&&rows[0].username){myUser=rows[0].username;myId=uid;localStorage.setItem(UK,myUser);await _inheritStreakOnAuth(uid);exitGuestMode();}else{_closeLoginOverlay();openUsernameSetupOverlay();}}catch(err){console.warn("checkLoginOnLoad error:",err);}}
 function openUsernameSetupOverlay(){
   const sel=document.getElementById("username-setup-country");if(sel&&!sel.options.length)sel.innerHTML=countryRequiredOptionsHtml("");
   const ov=document.getElementById("username-setup-overlay");if(ov)ov.style.display="flex";
@@ -2533,11 +2612,9 @@ let _pendingRegUsername="",_pendingRegEmail="",_pendingRegPassword="",_pendingRe
 async function _finalizeAuthenticatedAccount(uid,username){
   myUser=username;myId=uid;
   localStorage.setItem(UK,myUser);localStorage.setItem(UDK,myId);
-  await upsertRanking().catch(()=>{});
-  _closeLoginOverlay();
-  const vo=document.getElementById("username-setup-overlay");if(vo)vo.style.display="none";
+  await _inheritStreakOnAuth(uid);
   showLoginState("home");
-  updateMiniAvatar();
+  exitGuestMode();
 }
 async function registerWithEmail(){
   _initSBClient();if(!sbClient){_showAuthErr("register-err","Error de conexión.");return;}
@@ -2760,7 +2837,15 @@ function openDishRecipe(name,country,emoji,flag){
 let _activeRecipe=null;
 function returnToRecipeCountry(){if(!_activeRecipe)return;const r={..._activeRecipe};closeModal("recipe-modal");openModal("passport-country-modal");openPassportCountry(r.country,ALL_COUNTRIES.includes(r.country),true);}
 
-function syncRanking(){if(!myUser||isBanned)return Promise.resolve();return upsertRanking().catch(()=>{});}
+function syncRanking(){
+  if(!myUser||isBanned)return Promise.resolve(false);
+  // Si quedó una herencia/sincronización pendiente, reintentar leyendo antes
+  // de escribir; si no, sincronización normal con marca de reintento al fallar.
+  try{
+    if(localStorage.getItem(STREAK_SYNC_PENDING_KEY)==="1"&&myId)return _inheritStreakOnAuth(myId);
+  }catch(e){}
+  return _upsertRankingTracked();
+}
 
 const RENAME_COST=100;
 async function changeUsername(){
@@ -2790,7 +2875,7 @@ async function changeUsername(){
   try{await sb("/rest/v1/user_inventory?username=eq."+encodeURIComponent(oldName),{method:"PATCH",headers:{...SH,"Prefer":"return=minimal"},body:JSON.stringify({username:newName})});}catch(e){}
   totalXP-=RENAME_COST;localStorage.setItem(XPK,String(totalXP));
   myUser=newName;localStorage.setItem(UK,myUser);
-  await upsertRanking().catch(()=>{});
+  await syncRanking();
   updateMiniAvatar();
   const panel=document.getElementById("prof-rename-panel");if(panel)panel.style.display="none";
   renderProfile();
@@ -3360,7 +3445,7 @@ function renderChangelog(){
         <span style="font-size:11px;color:var(--text-muted)">${entry.date}</span>
       </div>
       <ul style="margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4px">
-        ${entry.changes.map(c=>`<li style="font-size:12px;color:var(--text-muted);line-height:1.5">${c}</li>`).join("")}
+        ${(entry["changes_"+currentLang]||entry.changes).map(c=>`<li style="font-size:12px;color:var(--text-muted);line-height:1.5">${c}</li>`).join("")}
       </ul>
     </div>`).join("");
 }
@@ -3474,7 +3559,7 @@ async function openRanking(){
   _rankingCountryF="";
   populateCountryFilterSelects();
   document.getElementById("ranking-list").innerHTML='<div class="ranking-empty">Cargando...</div>';
-  try{if(myUser&&!isGuest)await upsertRanking();renderRankingList(await fetchRanking());}catch(e){document.getElementById("ranking-list").innerHTML='<div class="ranking-empty">No se pudo sincronizar tu posición. Comprueba tu conexión e inténtalo de nuevo.</div>';}
+  try{if(myUser&&!isGuest)await syncRanking();renderRankingList(await fetchRanking());}catch(e){document.getElementById("ranking-list").innerHTML='<div class="ranking-empty">No se pudo sincronizar tu posición. Comprueba tu conexión e inténtalo de nuevo.</div>';}
 }
 async function renderWeeklyList(rows,cache=true){
   const el=document.getElementById("weekly-list");if(!el)return;
@@ -3524,7 +3609,7 @@ async function openWeekly(){
   document.getElementById("weekly-list").innerHTML='<div class="ranking-empty">Cargando...</div>';
   // The weekly insert policy depends on the user row in the global ranking.
   try{
-    if(myUser&&!isGuest){await upsertRanking();if(weekly.points>0){const syncResult=await syncWeekly();if(syncResult?.error)throw syncResult.error;}}
+    if(myUser&&!isGuest){await syncRanking();if(weekly.points>0){const syncResult=await syncWeekly();if(syncResult?.error)throw syncResult.error;}}
     renderWeeklyList(await fetchWeekly());
   }catch(e){document.getElementById("weekly-list").innerHTML='<div class="ranking-empty">No se pudo sincronizar tu puntuación. Comprueba tu conexión e inténtalo de nuevo.</div>';}
 }
@@ -4827,7 +4912,10 @@ const T={
     attempts_short:"{n} intento{s}",
     dish_row:"Plato {i} {squares} · {n} intento{s}",
     share_day_btn:"📤 Compartir mi día",
-    save_streak_btn:"🔥 Guarda tu racha y tu XP — crear cuenta",
+    save_streak_btn:"🔥 Guarda tu racha — crear cuenta",
+    how_setting_label:'Mostrar "Cómo jugar" al entrar',
+    how_setting_desc:"Abre la guía de reglas automáticamente cada vez que entras al juego.",
+    streak_inherited:"🔥 Racha guardada en tu cuenta: {n} día{s}",
     share_image_btn:"📸 Compartir como imagen",
     share_image_generating:"Generando imagen...",
     share_image_downloaded:"¡Descargada! 📸",
@@ -4900,7 +4988,10 @@ const T={
     attempts_short:"{n} attempt{s}",
     dish_row:"Dish {i} {squares} · {n} attempt{s}",
     share_day_btn:"📤 Share my day",
-    save_streak_btn:"🔥 Save your streak and XP — create an account",
+    save_streak_btn:"🔥 Save your streak — create an account",
+    how_setting_label:"Show “How to play” on entry",
+    how_setting_desc:"Automatically opens the rules guide every time you enter the game.",
+    streak_inherited:"🔥 Streak saved to your account: {n} day{s}",
     share_image_btn:"📸 Share as image",
     share_image_generating:"Generating image...",
     share_image_downloaded:"Downloaded! 📸",
@@ -4973,7 +5064,10 @@ const T={
     attempts_short:"{n} tentative{s}",
     dish_row:"Plat {i} {squares} · {n} tentative{s}",
     share_day_btn:"📤 Partager ma journée",
-    save_streak_btn:"🔥 Gardez votre série et vos XP — créer un compte",
+    save_streak_btn:"🔥 Gardez votre série — créer un compte",
+    how_setting_label:'Afficher "Comment jouer" à l\'entrée',
+    how_setting_desc:"Ouvre automatiquement le guide des règles à chaque fois que tu entres dans le jeu.",
+    streak_inherited:"🔥 Série enregistrée sur ton compte : {n} jour{s}",
     share_image_btn:"📸 Partager en image",
     share_image_generating:"Génération de l'image...",
     share_image_downloaded:"Téléchargée ! 📸",
@@ -5029,6 +5123,8 @@ function applyLang(){
   howSteps.forEach(el=>{const k=el.getAttribute("data-i18n");el.innerHTML=t(k);});
   const howFooter=document.querySelector("[data-i18n='how_footer']");
   if(howFooter)howFooter.textContent=t("how_footer");
+  const howBtn=document.getElementById("how-open-btn");
+  if(howBtn){howBtn.title=t("how_title");howBtn.setAttribute("aria-label",t("how_title"));}
   // Re-render if game is in progress
   renderAll&&renderAll();
 }
@@ -7239,13 +7335,11 @@ setTimeout(updateFriendsBadge,1500);setInterval(updateFriendsBadge,30000);
 if(myUser)syncAchievementsToServer(loadAchievements()).catch(()=>{});
 setTimeout(applyLang,100);
 const vEl=document.getElementById("about-version");if(vEl)vEl.textContent=VERSION;if(!myUser)enterGuestMode();renderYesterday();renderTabs();renderAll();
-// "Cómo jugar" solo la primera vez (y si la preferencia lo permite): repetirlo en cada
-// recarga frena a quien vuelve a jugar.
+// "Cómo jugar" según el ajuste de Anas: sale cada vez que se entra si
+// «Mostrar "Cómo jugar" al entrar» está activado; desactivado no sale y el
+// botón «?» lo abre siempre. La clave comidadle_how_seen de la 3.5.0 ya no manda.
 try{
-  if(cfg.showHowToPlay!==false&&!localStorage.getItem("comidadle_how_seen")){
-    openModal("how-modal");
-    localStorage.setItem("comidadle_how_seen","1");
-  }
+  if(cfg.showHowToPlay!==false)openModal("how-modal");
 }catch(e){}
 checkStreakExpiry();
 setTimeout(pollAnnouncementsForToasts,2000);startAnnPoll();
