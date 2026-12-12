@@ -302,7 +302,9 @@ footer{width:100%;border-top:1px solid var(--border);padding:1rem 1.25rem;positi
 }
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:radial-gradient(ellipse at 50% -18%,rgba(255,112,72,.13),transparent 42%),var(--bg);letter-spacing:-.012em}
-body::before{width:900px;height:620px;top:-260px;background:radial-gradient(ellipse,rgba(255,112,72,.09),transparent 68%);filter:blur(12px)}
+body::before{width:min(900px,100vw);height:620px;top:-260px;background:radial-gradient(ellipse,rgba(255,112,72,.09),transparent 68%);filter:blur(12px);z-index:-1;pointer-events:none}
+#splash{pointer-events:none}
+.dish-card>*{position:relative;z-index:1}
 header{background:rgba(17,14,12,.78);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border-bottom-color:rgba(255,255,255,.075)}
 .header-inner{max-width:1440px;padding:14px clamp(16px,3vw,36px)}
 .logo{font-size:21px;letter-spacing:-.045em}
@@ -613,7 +615,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </head>
 <body>
 <!-- LOGIN OVERLAY -->
-<div id="login-overlay" style="position:fixed;inset:0;background:var(--bg);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto">
+<div id="login-overlay" style="position:fixed;inset:0;background:var(--bg);z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto">
   <div style="width:100%;max-width:360px">
     <div style="text-align:center;margin-bottom:2rem">
       <div class="auth-wordmark" aria-label="Comidadle"><span class="pepper" aria-hidden="true">🌶️</span><span>Comidadle</span></div>
@@ -2250,6 +2252,8 @@ const CHANGELOG=[
 
 // ═══ DATA ═══
 function buildBlurRegex(c){const t=[c,...(DEMONYMS[c]||[])];const e=t.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).sort((a,b)=>b.length-a.length);return new RegExp(e.join("|"),"gi");}
+// Oculta el país/gentilicio respuesta en descripción y pistas hasta terminar el plato.
+function maskAnswer(text,country){return String(text||"").replace(buildBlurRegex(country),"···");}
 const FLAGS={México:"🇲🇽",España:"🇪🇸",Argentina:"🇦🇷",Perú:"🇵🇪",Colombia:"🇨🇴",Venezuela:"🇻🇪",Chile:"🇨🇱",Cuba:"🇨🇺","El Salvador":"🇸🇻",Honduras:"🇭🇳","Costa Rica":"🇨🇷",Nicaragua:"🇳🇮",Guatemala:"🇬🇹",Ecuador:"🇪🇨",Bolivia:"🇧🇴",Uruguay:"🇺🇾",Brasil:"🇧🇷","Panamá":"🇵🇦","Rep. Dominicana":"🇩🇴","Puerto Rico":"🇵🇷",Paraguay:"🇵🇾",
 Francia:"🇫🇷",Italia:"🇮🇹",Japón:"🇯🇵",India:"🇮🇳",China:"🇨🇳",Marruecos:"🇲🇦",Grecia:"🇬🇷","Turquía":"🇹🇷","Corea del Sur":"🇰🇷",Vietnam:"🇻🇳",Tailandia:"🇹🇭",Alemania:"🇩🇪",Portugal:"🇵🇹","Reino Unido":"🇬🇧","Estados Unidos":"🇺🇸","Líbano":"🇱🇧","Etiopía":"🇪🇹",Nigeria:"🇳🇬",Jamaica:"🇯🇲",Indonesia:"🇮🇩",Israel:"🇮🇱",Rusia:"🇷🇺",Polonia:"🇵🇱","Sudáfrica":"🇿🇦",Egipto:"🇪🇬","Arabia Saudí":"🇸🇦",Filipinas:"🇵🇭","Canadá":"🇨🇦","Haití":"🇭🇹","Túnez":"🇹🇳",Senegal:"🇸🇳",Malasia:"🇲🇾",Ucrania:"🇺🇦","Países Bajos":"🇳🇱",Suecia:"🇸🇪",Suiza:"🇨🇭",Austria:"🇦🇹","Bélgica":"🇧🇪",Irlanda:"🇮🇪","Trinidad y Tobago":"🇹🇹",Guyana:"🇬🇾",Belice:"🇧🇿","Irán":"🇮🇷","Pakistán":"🇵🇰",Singapur:"🇸🇬",Kenia:"🇰🇪",Ghana:"🇬🇭",Birmania:"🇲🇲",Bangladesh:"🇧🇩"};
 const ALL_COUNTRIES=Object.keys(FLAGS);
@@ -3533,7 +3537,7 @@ function renderAll(){
   const MAX=getMax(),opts=getOpts();
   document.getElementById("subtitle-attempts").textContent="Adivina el país de origen — "+MAX+" intento"+(MAX!==1?"s":"");
   const gb_=document.getElementById("guest-banner");
-  if(gb_)gb_.innerHTML=isGuest?`<div style="background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:.6rem .9rem;text-align:center;margin-bottom:.875rem"><span style="font-size:12px;font-weight:600;color:var(--text-muted)">👀 Jugando como invitado — no recibirás XP</span></div>`:"";
+  if(gb_)gb_.innerHTML="";
   const sb_=document.getElementById("special-banner");
   if(sb_){
     const isSpecialNow=isInternationalDay&&currentDish===2&&dish===INTERNATIONAL_DISH_OF_DAY;
@@ -3541,12 +3545,12 @@ function renderAll(){
   }
   document.getElementById("dish-emoji").textContent=dish.emoji;
   const nameEl=document.getElementById("dish-name");
-  if(done)nameEl.textContent=dish.name;else nameEl.innerHTML=dish.name.replace(buildBlurRegex(dish.country),m=>`<span style="filter:blur(5px);user-select:none;pointer-events:none">${m}</span>`);
-  const descEl=document.getElementById("dish-desc");descEl.textContent=dish.desc;descEl.style.display=cfg.noDesc?"none":"";
+  if(done)nameEl.textContent=dish.name;else nameEl.textContent="Plato "+(currentDish+1)+"/3 · ¿De dónde es?";
+  const descEl=document.getElementById("dish-desc");descEl.textContent=done?dish.desc:maskAnswer(dish.desc,dish.country);descEl.style.display=cfg.noDesc?"none":"";
   const dotsEl=document.getElementById("dots");dotsEl.innerHTML="";
   for(let i=0;i<MAX;i++){const d=document.createElement("div");d.className="dot"+(i<log.length?(log[i]?" correct":" wrong"):"");dotsEl.appendChild(d);}
   const hintsEl=document.getElementById("hints");hintsEl.innerHTML="";
-  if(!cfg.noHints){const n=done?dish.hints.length:cfg.progressive?Math.min(log.length+1,dish.hints.length):dish.hints.length;for(let i=0;i<n;i++){const h=document.createElement("div");h.className="hint";h.innerHTML=`<strong>Pista ${i+1}</strong> — ${dish.hints[i]}`;hintsEl.appendChild(h);}}
+  if(!cfg.noHints){const n=done?dish.hints.length:cfg.progressive?Math.min(log.length+1,dish.hints.length):dish.hints.length;for(let i=0;i<n;i++){const h=document.createElement("div");h.className="hint";h.innerHTML=`<strong>Pista ${i+1}</strong> — ${done?dish.hints[i]:maskAnswer(dish.hints[i],dish.country)}`;hintsEl.appendChild(h);}}
   const gridEl=document.getElementById("grid");gridEl.innerHTML="";
   opts.forEach(c=>{const btn=document.createElement("button");btn.className="country-btn";btn.innerHTML=`<span>${getFlag(c)}</span><span>${c}</span>`;if(done){btn.disabled=true;if(c===dish.country)btn.classList.add("correct-answer");}else if(wrong.has(c))btn.disabled=true;else btn.addEventListener("click",()=>handleGuess(c,btn));gridEl.appendChild(btn);});
   if(done&&!document.querySelector(".result-box"))showResultBox(log[log.length-1]===true,0);
@@ -3596,7 +3600,7 @@ function startCountdown(){
   const tick=()=>{const n=new Date(),mn=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),diff=mn-n;if(el)el.textContent=String(Math.floor(diff/3600000)).padStart(2,"0")+":"+String(Math.floor(diff%3600000/60000)).padStart(2,"0")+":"+String(Math.floor(diff%60000/1000)).padStart(2,"0");};
   tick();setInterval(tick,1000);
 }
-let shareText="";
+let shareText="",dishShareText="";
 // ═══ TRIVIA BONUS (post-acierto) ═══
 function getTriviaStateKey(dishIdx){return "comidadle_trivia_"+todayStr+"_"+dishIdx;}
 function getTriviaResult(dishIdx){try{return JSON.parse(localStorage.getItem(getTriviaStateKey(dishIdx)));}catch(e){return null;}}
@@ -3650,7 +3654,7 @@ function renderTriviaCard(){
   // Antes de mostrar la pregunta, se pregunta si el jugador quiere hacer la trivia.
   el.innerHTML=`<div style="background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--r);padding:1rem;margin-top:.75rem;text-align:center">
     <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:.3rem">🧠 Trivia bonus</div>
-    <div style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">¿Quieres jugar una pregunta extra sobre gastronomía? ${isGuest?'<span>🔒 sin XP en modo invitado</span>':'<span style="color:var(--gold);font-weight:700">+10 XP si aciertas</span>'}</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">¿Quieres jugar una pregunta extra sobre gastronomía? ${isGuest?'':'<span style="color:var(--gold);font-weight:700">+10 XP si aciertas</span>'}</div>
     <div style="display:flex;gap:8px;justify-content:center">
       <button id="trivia-decline-btn" class="ranking-btn" style="flex:1">No</button>
       <button id="trivia-accept-btn" class="ranking-btn primary" style="flex:1">Sí</button>
@@ -3674,7 +3678,7 @@ function startTriviaQuestion(dishIdx,d){
   if(gridEl)gridEl.innerHTML="";
   el.innerHTML=`<div style="background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--r);padding:1rem;margin-top:.75rem">
     <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:.3rem">🧠 Trivia bonus</div>
-    <div style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">${q.prompt} ${isGuest?'<span>🔒 sin XP en modo invitado</span>':'<span style="color:var(--gold);font-weight:700">+10 XP si aciertas</span>'}</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">${q.prompt} ${isGuest?'':'<span style="color:var(--gold);font-weight:700">+10 XP si aciertas</span>'}</div>
     <div id="trivia-options" style="display:flex;flex-direction:column;gap:6px"></div>
   </div>`;
   const optsEl=document.getElementById("trivia-options");
@@ -3715,7 +3719,7 @@ function showResultBox(won, xpEarned){
   const emojiStr=log.map(g=>g?"🟩":"🟥").join("");
   const hardCount=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;
   const isSpecialNow=isInternationalDay&&currentDish===2&&dish===INTERNATIONAL_DISH_OF_DAY;
-  shareText="🌶️ Comidadle — Plato "+(currentDish+1)+"/3"+(isSpecialNow?" 🎉 Platos internacionales":"")+"\n"+dish.name+"\n"+emojiStr+"\n"+(won?"¡Acertaste en "+log.length+" intento"+(log.length!==1?"s":"")+"!":"¡No lo conseguí hoy!")+(streak.streak>1?" · 🔥 Racha de "+streak.streak+" días":"")+(hardCount>0?"\n🔥 Modo difícil x"+hardCount:"")+"\n👉 comidadle.github.io";
+  shareText=dishShareText="🌶️ Comidadle · Día "+dayOfYear+" — Plato "+(currentDish+1)+"/3"+(isSpecialNow?" 🎉 Platos internacionales":"")+"\n"+emojiStr+"\n"+(won?"¡Acertaste en "+log.length+" intento"+(log.length!==1?"s":"")+"!":"¡No lo conseguí hoy!")+(streak.streak>1?" · 🔥 Racha de "+streak.streak+" días":"")+(hardCount>0?"\n🔥 Modo difícil x"+hardCount:"")+"\n¿Puedes superarme? https://comidadle.github.io/";
   const box=document.createElement("div");box.className="result-box";
   box.innerHTML=`
     <span class="result-big">${won?"🎉":"😔"}</span>
@@ -3732,13 +3736,39 @@ function showResultBox(won, xpEarned){
     </button>
     ${currentDish<2?`<button class="infinite-btn" id="next-dish-btn" style="margin-top:.5rem">${t("next_plate",{n:currentDish+2})}</button>`:""}`;
   resultEl.appendChild(box);
-  document.getElementById("share-btn-"+currentDish).onclick=openShareModal;
+  document.getElementById("share-btn-"+currentDish).onclick=()=>{shareText=dishShareText;openShareModal();};
   const ndb=document.getElementById("next-dish-btn");if(ndb)ndb.onclick=()=>switchDish(currentDish+1);
   startCountdown();
+  renderDaySummary();
   if(won)renderTriviaCard();
   // Sistema de notificaciones de racha desactivado por ahora
 }
 
+
+function renderDaySummary(){
+  if(!allDishesDoneToday())return;
+  const resultEl=document.getElementById("result");
+  if(!resultEl||resultEl.querySelector(".day-summary-box"))return;
+  const states=[0,1,2].map(i=>loadState(i));
+  const wonCount=states.filter(s=>s.log[s.log.length-1]===true).length;
+  const totalAttempts=states.reduce((a,s)=>a+s.log.length,0);
+  const squares=states.map(s=>s.log[s.log.length-1]===true?"🟩":"🟥").join("");
+  const rows=states.map((s,i)=>`<div style="font-size:13px;color:var(--text-muted)">Plato ${i+1} ${s.log.map(g=>g?"🟩":"🟥").join("")} · ${s.log.length} intento${s.log.length!==1?"s":""}</div>`).join("");
+  const dayShareText="🌶️ Comidadle · Día "+dayOfYear+"\n"+squares+" "+wonCount+"/3 platos · "+totalAttempts+" intentos en total"+(streak.streak>0?"\n🔥 Racha de "+streak.streak+" día"+(streak.streak!==1?"s":""):"")+"\n¿Puedes superarme? https://comidadle.github.io/";
+  const box=document.createElement("div");box.className="result-box day-summary-box";
+  box.style.marginTop=".75rem";
+  box.innerHTML=`
+    <div class="result-title">🏁 Día completado: ${wonCount}/3</div>
+    <div class="emoji-row">${squares}</div>
+    <div class="result-sub">${totalAttempts} intentos en total${streak.streak>0?" · 🔥 Racha de "+streak.streak+" día"+(streak.streak!==1?"s":""):""}</div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin:.5rem 0">${rows}</div>
+    <button class="share-btn" id="share-day-btn" style="margin-top:.5rem">📤 Compartir mi día</button>
+    ${isGuest?`<button class="infinite-btn" id="save-streak-btn" style="margin-top:.5rem">🔥 Guarda tu racha y tu XP — crear cuenta</button>`:""}`;
+  resultEl.appendChild(box);
+  document.getElementById("share-day-btn").onclick=()=>{shareText=dayShareText;openShareModal();};
+  const ssb=document.getElementById("save-streak-btn");
+  if(ssb)ssb.onclick=()=>{showLoginState("register");const ov=document.getElementById("login-overlay");if(ov)ov.style.display="flex";};
+}
 
 function generateShareImageBlob(){
   return new Promise(resolve=>{
@@ -3760,7 +3790,7 @@ function generateShareImageBlob(){
     // emoji plato
     ctx.font="64px serif";ctx.fillText(dish.emoji,W/2,160);
     ctx.font="700 22px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FFF3E0";
-    ctx.fillText(dish.name,W/2,196);
+    ctx.fillText("¿De dónde es?",W/2,196);
     // grid de cuadritos (emoji result)
     const sq=34,gap=8,n=log.length,totalW=n*sq+(n-1)*gap,startX=W/2-totalW/2,y=222;
     log.forEach((g,i)=>{
@@ -7085,10 +7115,15 @@ updateMiniAvatar();updateBadge();setupGuestLockDelegation();
 setTimeout(updateFriendsBadge,1500);setInterval(updateFriendsBadge,30000);
 if(myUser)syncAchievementsToServer(loadAchievements()).catch(()=>{});
 setTimeout(applyLang,100);
-const vEl=document.getElementById("about-version");if(vEl)vEl.textContent=VERSION;renderYesterday();renderTabs();renderAll();
-// Muestra "Cómo jugar" al entrar según la preferencia del usuario (por defecto activada),
-// no solo la primera vez — antes solo se mostraba una vez en la vida del navegador.
-if(cfg.showHowToPlay!==false)openModal("how-modal");
+const vEl=document.getElementById("about-version");if(vEl)vEl.textContent=VERSION;if(!myUser)enterGuestMode();renderYesterday();renderTabs();renderAll();
+// "Cómo jugar" solo la primera vez (y si la preferencia lo permite): repetirlo en cada
+// recarga frena a quien vuelve a jugar.
+try{
+  if(cfg.showHowToPlay!==false&&!localStorage.getItem("comidadle_how_seen")){
+    openModal("how-modal");
+    localStorage.setItem("comidadle_how_seen","1");
+  }
+}catch(e){}
 checkStreakExpiry();
 setTimeout(pollAnnouncementsForToasts,2000);startAnnPoll();
 if(new URLSearchParams(location.search).get("duel"))setTimeout(openDuelModal,300);
