@@ -130,11 +130,11 @@ test('al abrir un panel se cierran los anteriores y Owner queda por encima de to
   assert.match(html, /function openSideMenu\(\)\{closeOtherPanels\(null\)/);
 });
 
-test('el lanzamiento consolidado conserva 3.4.23 sin entradas públicas por cada parche', () => {
-  assert.match(html, /const VERSION="3\.4\.23"/);
-  assert.match(html, /"v": "3\.4\.23"/);
+test('el lanzamiento consolidado conserva 3.5.0 sin entradas públicas por cada parche', () => {
+  assert.match(html, /const VERSION="3\.5\.0"/);
+  assert.match(html, /"v": "3\.5\.0"/);
   assert.doesNotMatch(html, /"v": "3\.4\.2[456]"/);
-  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.4\.23-final"/);
+  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.5\.0-final"/);
 });
 
 test('la navegación Inicio también restaura el acceso flotante del Owner al cerrar su panel', () => {

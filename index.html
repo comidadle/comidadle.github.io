@@ -755,7 +755,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="modal">
     <button class="modal-close" id="share-modal-close">✕</button>
     <div class="modal-title"><span data-i18n="share_title">📤 Compartir resultado</span></div>
-    <button class="share-btn" id="share-img-btn" style="width:100%;margin-bottom:.75rem">📸 Compartir como imagen</button>
+    <button class="share-btn" id="share-img-btn" style="width:100%;margin-bottom:.75rem"><span data-i18n="share_image_btn">📸 Compartir como imagen</span></button>
     <div style="font-size:13px;color:var(--text-muted);margin-bottom:.5rem">O copia el texto:</div>
     <textarea class="share-textarea" id="share-textarea" rows="5" readonly></textarea>
     <button class="copy-btn" id="copy-btn"><span data-i18n="copy_btn">Copiar al portapapeles</span></button>
@@ -1985,8 +1985,18 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.4.23";
+const VERSION="3.5.0";
 const CHANGELOG=[
+  {
+    "v": "3.5.0",
+    "date": "12 dic 2026",
+    "changes": [
+      "🚪 Ahora entras directo a jugar: ya no hay pantalla de registro antes del plato del día y la cuenta solo se ofrece al terminar, para guardar tu racha y tu XP.",
+      "🕵️ Las pistas ya no regalan la respuesta: el nombre del plato y el país quedan ocultos hasta que aciertas o agotas los intentos.",
+      "🏁 Al completar los 3 platos tienes el resumen de tu día, listo para compartir en texto o imagen sin spoilers para tus amigos.",
+      "📱 Arreglo visual en móvil: el brillo decorativo ya no tapa las pistas ni la tarjeta del plato."
+    ]
+  },
   {
     "v": "3.4.23",
     "date": "29 nov 2026",
@@ -3545,7 +3555,7 @@ function renderAll(){
   }
   document.getElementById("dish-emoji").textContent=dish.emoji;
   const nameEl=document.getElementById("dish-name");
-  if(done)nameEl.textContent=dish.name;else nameEl.textContent="Plato "+(currentDish+1)+"/3 · ¿De dónde es?";
+  if(done)nameEl.textContent=dish.name;else nameEl.textContent=t("dish_hidden_title",{n:String(currentDish+1)});
   const descEl=document.getElementById("dish-desc");descEl.textContent=done?dish.desc:maskAnswer(dish.desc,dish.country);descEl.style.display=cfg.noDesc?"none":"";
   const dotsEl=document.getElementById("dots");dotsEl.innerHTML="";
   for(let i=0;i<MAX;i++){const d=document.createElement("div");d.className="dot"+(i<log.length?(log[i]?" correct":" wrong"):"");dotsEl.appendChild(d);}
@@ -3600,7 +3610,7 @@ function startCountdown(){
   const tick=()=>{const n=new Date(),mn=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),diff=mn-n;if(el)el.textContent=String(Math.floor(diff/3600000)).padStart(2,"0")+":"+String(Math.floor(diff%3600000/60000)).padStart(2,"0")+":"+String(Math.floor(diff%60000/1000)).padStart(2,"0");};
   tick();setInterval(tick,1000);
 }
-let shareText="",dishShareText="";
+let shareText="",dishShareText="",shareMode="dish"; // "dish" | "day": qué comparte el modal (texto e imagen)
 // ═══ TRIVIA BONUS (post-acierto) ═══
 function getTriviaStateKey(dishIdx){return "comidadle_trivia_"+todayStr+"_"+dishIdx;}
 function getTriviaResult(dishIdx){try{return JSON.parse(localStorage.getItem(getTriviaStateKey(dishIdx)));}catch(e){return null;}}
@@ -3719,7 +3729,7 @@ function showResultBox(won, xpEarned){
   const emojiStr=log.map(g=>g?"🟩":"🟥").join("");
   const hardCount=[cfg.fewAttempts,cfg.moreCountries,cfg.noHints].filter(Boolean).length;
   const isSpecialNow=isInternationalDay&&currentDish===2&&dish===INTERNATIONAL_DISH_OF_DAY;
-  shareText=dishShareText="🌶️ Comidadle · Día "+dayOfYear+" — Plato "+(currentDish+1)+"/3"+(isSpecialNow?" 🎉 Platos internacionales":"")+"\n"+emojiStr+"\n"+(won?"¡Acertaste en "+log.length+" intento"+(log.length!==1?"s":"")+"!":"¡No lo conseguí hoy!")+(streak.streak>1?" · 🔥 Racha de "+streak.streak+" días":"")+(hardCount>0?"\n🔥 Modo difícil x"+hardCount:"")+"\n¿Puedes superarme? https://comidadle.github.io/";
+  shareText=dishShareText="🌶️ Comidadle · "+t("share_day_label",{n:String(dayOfYear)})+" — "+t("share_dish_label",{n:String(currentDish+1)})+(isSpecialNow?" "+t("share_intl"):"")+"\n"+emojiStr+"\n"+(won?t("share_won",{n:String(log.length),s:log.length!==1?"s":""}):t("share_lost"))+(streak.streak>1?" · "+t("share_streak",{n:String(streak.streak),s:"s"}):"")+(hardCount>0?"\n"+t("share_hard",{n:String(hardCount)}):"")+"\n"+t("share_challenge")+" https://comidadle.github.io/";
   const box=document.createElement("div");box.className="result-box";
   box.innerHTML=`
     <span class="result-big">${won?"🎉":"😔"}</span>
@@ -3736,7 +3746,7 @@ function showResultBox(won, xpEarned){
     </button>
     ${currentDish<2?`<button class="infinite-btn" id="next-dish-btn" style="margin-top:.5rem">${t("next_plate",{n:currentDish+2})}</button>`:""}`;
   resultEl.appendChild(box);
-  document.getElementById("share-btn-"+currentDish).onclick=()=>{shareText=dishShareText;openShareModal();};
+  document.getElementById("share-btn-"+currentDish).onclick=()=>{shareMode="dish";shareText=dishShareText;openShareModal();};
   const ndb=document.getElementById("next-dish-btn");if(ndb)ndb.onclick=()=>switchDish(currentDish+1);
   startCountdown();
   renderDaySummary();
@@ -3753,19 +3763,19 @@ function renderDaySummary(){
   const wonCount=states.filter(s=>s.log[s.log.length-1]===true).length;
   const totalAttempts=states.reduce((a,s)=>a+s.log.length,0);
   const squares=states.map(s=>s.log[s.log.length-1]===true?"🟩":"🟥").join("");
-  const rows=states.map((s,i)=>`<div style="font-size:13px;color:var(--text-muted)">Plato ${i+1} ${s.log.map(g=>g?"🟩":"🟥").join("")} · ${s.log.length} intento${s.log.length!==1?"s":""}</div>`).join("");
-  const dayShareText="🌶️ Comidadle · Día "+dayOfYear+"\n"+squares+" "+wonCount+"/3 platos · "+totalAttempts+" intentos en total"+(streak.streak>0?"\n🔥 Racha de "+streak.streak+" día"+(streak.streak!==1?"s":""):"")+"\n¿Puedes superarme? https://comidadle.github.io/";
+  const rows=states.map((s,i)=>`<div style="font-size:13px;color:var(--text-muted)">${t("dish_row",{i:String(i+1),squares:s.log.map(g=>g?"🟩":"🟥").join(""),n:String(s.log.length),s:s.log.length!==1?"s":""})}</div>`).join("");
+  const dayShareText="🌶️ Comidadle · "+t("share_day_label",{n:String(dayOfYear)})+"\n"+squares+" "+t("day_dishes",{n:String(wonCount)})+" · "+t("attempts_total",{n:String(totalAttempts)})+(streak.streak>0?"\n"+t("share_streak",{n:String(streak.streak),s:streak.streak!==1?"s":""}):"")+"\n"+t("share_challenge")+" https://comidadle.github.io/";
   const box=document.createElement("div");box.className="result-box day-summary-box";
   box.style.marginTop=".75rem";
   box.innerHTML=`
-    <div class="result-title">🏁 Día completado: ${wonCount}/3</div>
+    <div class="result-title">${t("day_completed",{n:String(wonCount)})}</div>
     <div class="emoji-row">${squares}</div>
-    <div class="result-sub">${totalAttempts} intentos en total${streak.streak>0?" · 🔥 Racha de "+streak.streak+" día"+(streak.streak!==1?"s":""):""}</div>
+    <div class="result-sub">${t("attempts_total",{n:String(totalAttempts)})}${streak.streak>0?" · "+t("share_streak",{n:String(streak.streak),s:streak.streak!==1?"s":""}):""}</div>
     <div style="display:flex;flex-direction:column;gap:4px;margin:.5rem 0">${rows}</div>
-    <button class="share-btn" id="share-day-btn" style="margin-top:.5rem">📤 Compartir mi día</button>
-    ${isGuest?`<button class="infinite-btn" id="save-streak-btn" style="margin-top:.5rem">🔥 Guarda tu racha y tu XP — crear cuenta</button>`:""}`;
+    <button class="share-btn" id="share-day-btn" style="margin-top:.5rem">${t("share_day_btn")}</button>
+    ${isGuest?`<button class="infinite-btn" id="save-streak-btn" style="margin-top:.5rem">${t("save_streak_btn")}</button>`:""}`;
   resultEl.appendChild(box);
-  document.getElementById("share-day-btn").onclick=()=>{shareText=dayShareText;openShareModal();};
+  document.getElementById("share-day-btn").onclick=()=>{shareMode="day";shareText=dayShareText;openShareModal();};
   const ssb=document.getElementById("save-streak-btn");
   if(ssb)ssb.onclick=()=>{showLoginState("register");const ov=document.getElementById("login-overlay");if(ov)ov.style.display="flex";};
 }
@@ -3786,11 +3796,11 @@ function generateShareImageBlob(){
     ctx.fillText("🌶️ COMIDADLE",W/2,46);
     ctx.font="900 30px Georgia, serif";ctx.fillStyle="#FFF3E0";
     const isSpecialNow=isInternationalDay&&currentDish===2&&dish===INTERNATIONAL_DISH_OF_DAY;
-    ctx.fillText((isSpecialNow?"🎉 Platos internacionales · ":"")+("Plato "+(currentDish+1)+"/3"),W/2,82);
+    ctx.fillText((isSpecialNow?t("share_intl")+" · ":"")+t("share_dish_label",{n:String(currentDish+1)}),W/2,82);
     // emoji plato
     ctx.font="64px serif";ctx.fillText(dish.emoji,W/2,160);
     ctx.font="700 22px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FFF3E0";
-    ctx.fillText("¿De dónde es?",W/2,196);
+    ctx.fillText(t("share_where"),W/2,196);
     // grid de cuadritos (emoji result)
     const sq=34,gap=8,n=log.length,totalW=n*sq+(n-1)*gap,startX=W/2-totalW/2,y=222;
     log.forEach((g,i)=>{
@@ -3802,11 +3812,11 @@ function generateShareImageBlob(){
     const won=log[log.length-1]===true;
     ctx.font="700 18px 'Plus Jakarta Sans',sans-serif";
     ctx.fillStyle=won?"#22C55E":"#F05050";
-    ctx.fillText(won?"¡Acertado en "+log.length+" intento"+(log.length!==1?"s":"")+"!":"No lo conseguí hoy",W/2,y+62);
+    ctx.fillText(won?t("share_won",{n:String(log.length),s:log.length!==1?"s":""}):t("share_lost"),W/2,y+62);
     // racha
     if(streak.streak>1){
       ctx.font="600 15px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FFB627";
-      ctx.fillText("🔥 Racha de "+streak.streak+" días",W/2,y+90);
+      ctx.fillText(t("share_streak",{n:String(streak.streak),s:"s"}),W/2,y+90);
     }
     // footer
     ctx.font="500 13px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#9A7050";
@@ -3814,26 +3824,73 @@ function generateShareImageBlob(){
     cv.toBlob(b=>resolve(b),"image/png");
   });
 }
+
+function generateDayShareImageBlob(){
+  return new Promise(resolve=>{
+    const states=[0,1,2].map(i=>loadState(i));
+    const wonCount=states.filter(s=>s.log[s.log.length-1]===true).length;
+    const totalAttempts=states.reduce((a,s)=>a+s.log.length,0);
+    const W=640,H=520,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    const ctx=cv.getContext("2d");
+    const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,"#1C1208");grad.addColorStop(1,"#100900");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    const rg=ctx.createRadialGradient(W/2,-40,10,W/2,-40,360);rg.addColorStop(0,"rgba(255,107,53,.18)");rg.addColorStop(1,"rgba(255,107,53,0)");
+    ctx.fillStyle=rg;ctx.fillRect(0,0,W,200);
+    ctx.textAlign="center";
+    ctx.font="700 22px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FF6B35";
+    ctx.fillText("🌶️ COMIDADLE",W/2,46);
+    ctx.font="900 30px Georgia, serif";ctx.fillStyle="#FFF3E0";
+    ctx.fillText(t("share_day_title",{n:String(dayOfYear),won:String(wonCount)}),W/2,86);
+    // Una fila por plato: emoji del plato (sin nombre ni país), cuadritos e intentos
+    states.forEach((s,i)=>{
+      const y=140+i*86;
+      ctx.textAlign="left";
+      ctx.font="40px serif";ctx.fillText(DAILY[i].emoji,84,y+14);
+      ctx.font="700 19px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FFF3E0";
+      ctx.fillText(t("share_dish_label",{n:String(i+1)}),150,y-8);
+      const sq=26,gap=6;
+      s.log.forEach((g,j)=>{
+        const x=150+j*(sq+gap);
+        ctx.fillStyle=g?"#22C55E":"#F05050";
+        ctx.beginPath();ctx.roundRect(x,y+4,sq,sq,6);ctx.fill();
+      });
+      ctx.textAlign="right";
+      ctx.font="600 17px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#9A7050";
+      ctx.fillText(t("attempts_short",{n:String(s.log.length),s:s.log.length!==1?"s":""}),W-84,y+14);
+      ctx.textAlign="center";
+    });
+    ctx.font="700 20px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FFF3E0";
+    ctx.fillText(t("attempts_total",{n:String(totalAttempts)}),W/2,428);
+    if(streak.streak>0){
+      ctx.font="600 16px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#FFB627";
+      ctx.fillText(t("share_streak",{n:String(streak.streak),s:streak.streak!==1?"s":""}),W/2,458);
+    }
+    ctx.font="500 13px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#9A7050";
+    ctx.fillText("👉 comidadle.github.io",W/2,H-22);
+    cv.toBlob(b=>resolve(b),"image/png");
+  });
+}
 async function shareResultImage(){
   const cb=document.getElementById("share-img-btn");
-  if(cb)cb.textContent="Generando imagen...";
+  if(cb)cb.textContent=t("share_image_generating");
   try{
-    const blob=await generateShareImageBlob();
-    const file=new File([blob],"comidadle.png",{type:"image/png"});
+    const blob=shareMode==="day"?await generateDayShareImageBlob():await generateShareImageBlob();
+    const fileName=shareMode==="day"?"comidadle-dia-"+dayOfYear+".png":"comidadle.png";
+    const file=new File([blob],fileName,{type:"image/png"});
     if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
       await navigator.share({files:[file],title:"Comidadle 🌶️",text:shareText});
       bumpMission("share_1");bumpMission("share_2");
-      if(cb)cb.textContent="📸 Compartir como imagen";
+      if(cb)cb.textContent=t("share_image_btn");
       return;
     }
     // fallback: descargar la imagen
     const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");a.href=url;a.download="comidadle.png";document.body.appendChild(a);a.click();a.remove();
+    const a=document.createElement("a");a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
     bumpMission("share_1");bumpMission("share_2");
-    if(cb)cb.textContent="¡Descargada! 📸";
-  }catch(e){if(e&&e.name==="AbortError"){/*cancelado por el usuario, no es error*/}else if(cb)cb.textContent="Error generando imagen 😔";}
-  setTimeout(()=>{if(cb)cb.textContent="📸 Compartir como imagen";},2200);
+    if(cb)cb.textContent=t("share_image_downloaded");
+  }catch(e){if(e&&e.name==="AbortError"){/*cancelado por el usuario, no es error*/}else if(cb)cb.textContent=t("share_image_error");}
+  setTimeout(()=>{if(cb)cb.textContent=t("share_image_btn");},2200);
 }
 
 function openShareModal(){
@@ -4763,6 +4820,28 @@ const T={
     profile:"Perfil",
     infinite_title:"♾️ Modo Infinito",
     rules_title:"📋 Reglas de Comidadle",
+    dish_hidden_title:"Plato {n}/3 · ¿De dónde es?",
+    day_completed:"🏁 Día completado: {n}/3",
+    day_dishes:"{n}/3 platos",
+    attempts_total:"{n} intentos en total",
+    attempts_short:"{n} intento{s}",
+    dish_row:"Plato {i} {squares} · {n} intento{s}",
+    share_day_btn:"📤 Compartir mi día",
+    save_streak_btn:"🔥 Guarda tu racha y tu XP — crear cuenta",
+    share_image_btn:"📸 Compartir como imagen",
+    share_image_generating:"Generando imagen...",
+    share_image_downloaded:"¡Descargada! 📸",
+    share_image_error:"Error generando imagen 😔",
+    share_challenge:"¿Puedes superarme?",
+    share_day_label:"Día {n}",
+    share_dish_label:"Plato {n}/3",
+    share_intl:"🎉 Platos internacionales",
+    share_won:"¡Acertaste en {n} intento{s}!",
+    share_lost:"¡No lo conseguí hoy!",
+    share_streak:"🔥 Racha de {n} día{s}",
+    share_hard:"🔥 Modo difícil x{n}",
+    share_where:"¿De dónde es?",
+    share_day_title:"Día {n} · {won}/3 platos",
   },
   en:{
     main_title:"Where is this food from?",
@@ -4814,6 +4893,28 @@ const T={
     profile:"Profile",
     infinite_title:"♾️ Infinite Mode",
     rules_title:"📋 Comidadle Rules",
+    dish_hidden_title:"Dish {n}/3 · Where is it from?",
+    day_completed:"🏁 Day completed: {n}/3",
+    day_dishes:"{n}/3 dishes",
+    attempts_total:"{n} attempts in total",
+    attempts_short:"{n} attempt{s}",
+    dish_row:"Dish {i} {squares} · {n} attempt{s}",
+    share_day_btn:"📤 Share my day",
+    save_streak_btn:"🔥 Save your streak and XP — create an account",
+    share_image_btn:"📸 Share as image",
+    share_image_generating:"Generating image...",
+    share_image_downloaded:"Downloaded! 📸",
+    share_image_error:"Error generating image 😔",
+    share_challenge:"Can you beat me?",
+    share_day_label:"Day {n}",
+    share_dish_label:"Dish {n}/3",
+    share_intl:"🎉 International dishes",
+    share_won:"You got it in {n} attempt{s}!",
+    share_lost:"I didn't get it today!",
+    share_streak:"🔥 {n}-day streak",
+    share_hard:"🔥 Hard mode x{n}",
+    share_where:"Where is it from?",
+    share_day_title:"Day {n} · {won}/3 dishes",
   },
   fr:{
     main_title:"D'où vient ce plat ?",
@@ -4865,6 +4966,28 @@ const T={
     profile:"Profil",
     infinite_title:"♾️ Mode Infini",
     rules_title:"📋 Règles de Comidadle",
+    dish_hidden_title:"Plat {n}/3 · D'où vient-il ?",
+    day_completed:"🏁 Journée terminée : {n}/3",
+    day_dishes:"{n}/3 plats",
+    attempts_total:"{n} tentatives au total",
+    attempts_short:"{n} tentative{s}",
+    dish_row:"Plat {i} {squares} · {n} tentative{s}",
+    share_day_btn:"📤 Partager ma journée",
+    save_streak_btn:"🔥 Gardez votre série et vos XP — créer un compte",
+    share_image_btn:"📸 Partager en image",
+    share_image_generating:"Génération de l'image...",
+    share_image_downloaded:"Téléchargée ! 📸",
+    share_image_error:"Erreur lors de la génération 😔",
+    share_challenge:"Pouvez-vous me battre ?",
+    share_day_label:"Jour {n}",
+    share_dish_label:"Plat {n}/3",
+    share_intl:"🎉 Plats internationaux",
+    share_won:"Trouvé en {n} tentative{s} !",
+    share_lost:"Je ne l'ai pas trouvé aujourd'hui !",
+    share_streak:"🔥 Série de {n} jour{s}",
+    share_hard:"🔥 Mode difficile x{n}",
+    share_where:"D'où vient-il ?",
+    share_day_title:"Jour {n} · {won}/3 plats",
   }
 };
 

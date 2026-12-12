@@ -2,7 +2,7 @@
 
 Juego diario para adivinar el país de origen de distintos platos.
 
-Versión pública: **3.4.13**. Incluye cabeceras de menú ancladas arriba, navegación del Pasaporte corregida y acceso a los platos internacionales desbloqueados.
+Versión pública: **3.5.0**. Incluye entrada directa a jugar sin pantalla de registro, pistas que no regalan el país, resumen del día compartible en texto e imagen sin spoilers y arreglo visual en móvil.
 
 ## Estructura del repositorio
 
