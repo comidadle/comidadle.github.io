@@ -1,5 +1,5 @@
 // Comidadle production service worker. Increment on every public release.
-const CACHE_VERSION = "v3.7.0-final";
+const CACHE_VERSION = "v3.5.0-consolidada1";
 const CACHE_NAME = "comidadle-production-" + CACHE_VERSION;
 const APP_SHELL = ["./", "./index.html", "./manifest.json"];
 const CDN_ASSETS = [
@@ -11,7 +11,7 @@ const CDN_ASSETS = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await Promise.all([...APP_SHELL, ...CDN_ASSETS].map(url => cache.add(url).catch(() => {})));
+    await Promise.all([...APP_SHELL.map(url => cache.add(new Request(url, {cache: "reload"})).catch(() => {})), ...CDN_ASSETS.map(url => cache.add(url).catch(() => {}))]);
     await self.skipWaiting();
   })());
 });

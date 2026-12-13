@@ -386,7 +386,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .result-box{padding:22px 16px}
   footer{padding:16px 16px 24px}
   .footer-inner{justify-content:center;text-align:center}
-  .mobile-dock{--dock-index:0;position:fixed;z-index:90;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 34px));min-height:64px;padding:7px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(35,29,25,.82);box-shadow:0 14px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%);isolation:isolate;overflow:hidden}
+  .mobile-dock{--dock-index:1;position:fixed;z-index:90;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 34px));min-height:64px;padding:7px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(35,29,25,.82);box-shadow:0 14px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%);isolation:isolate;overflow:hidden}
   .mobile-dock::before{content:"";position:absolute;z-index:-1;top:7px;bottom:7px;left:10px;width:calc((100% - 30px)/3);border-radius:15px;background:rgba(255,112,72,.17);transform:translateX(calc(var(--dock-index)*100% + var(--dock-index)*5px));transition:transform .38s cubic-bezier(.22,1,.36,1),background .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
   .mobile-dock-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;border:0;border-radius:15px;background:transparent;color:#a99a8b;font:600 10px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
   .mobile-dock-item .dock-icon{font-size:21px;line-height:1.1}
@@ -1993,54 +1993,20 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"]};
 // ═══ VERSION ═══
-const VERSION="3.7.0";
+const VERSION="3.5.0";
 const CHANGELOG=[
-  {
-    "v": "3.7.0",
-    "date": "12 dic 2026",
-    "changes": [
-      "🍽️ Debajo del emoji ahora solo pregunta «¿De dónde es?», sin el número de plato.",
-      "👤 Desliza desde el borde derecho hacia la izquierda para abrir tu perfil, igual que desde la izquierda abres Extras.",
-      "📡 El aviso sin conexión ya no tapa la cabecera: vive en la misma barra que el modo difícil y conviven sin pisarse."
-    ],
-    "changes_en": [
-      "🍽️ Under the emoji it now just asks “Where is it from?”, with no dish number.",
-      "👤 Swipe from the right edge to the left to open your profile, just like swiping from the left opens Extras.",
-      "📡 The offline notice no longer covers the header: it lives in the same bar as hard mode and they sit side by side."
-    ],
-    "changes_fr": [
-      "🍽️ Sous l'emoji, ça demande maintenant juste « D'où vient-il ? », sans le numéro du plat.",
-      "👤 Glisse depuis le bord droit vers la gauche pour ouvrir ton profil, comme depuis la gauche tu ouvres Extras.",
-      "📡 L'avis hors ligne ne couvre plus l'en-tête : il vit dans la même barre que le mode difficile, côte à côte."
-    ]
-  },
-  {
-    "v": "3.6.0",
-    "date": "12 dic 2026",
-    "changes": [
-      "🔥 Tu racha de invitado ahora se guarda de verdad al crear tu cuenta: días seguidos, mejor racha y partidas pasan a tu perfil.",
-      "❓ \"Cómo jugar\" vuelve a salir al entrar si lo tienes activado en Ajustes; puedes desactivarlo ahí o abrirlo cuando quieras con el botón ? de arriba.",
-      "👤 Al registrarte, tu cuenta se activa al momento, sin recargar: XP, misiones y Extras quedan disponibles enseguida."
-    ],
-    "changes_en": [
-      "🔥 Your guest streak is now truly saved when you create your account: streak, best streak and games move to your profile.",
-      "❓ “How to play” shows again on entry if you have it enabled in Settings; turn it off there or open it any time with the ? button above.",
-      "👤 When you sign up, your account activates right away, no reload needed: XP, missions and Extras unlock instantly."
-    ],
-    "changes_fr": [
-      "🔥 Ta série d'invité est maintenant vraiment enregistrée quand tu crées ton compte : série, meilleure série et parties passent sur ton profil.",
-      "❓ \"Comment jouer\" s'affiche à nouveau à l'entrée si tu l'as activé dans les Réglages ; désactive-le là ou ouvre-le quand tu veux avec le bouton ? ci-dessus.",
-      "👤 Quand tu t'inscris, ton compte s'active tout de suite, sans recharger : XP, missions et Extras se débloquent immédiatement."
-    ]
-  },
   {
     "v": "3.5.0",
     "date": "12 dic 2026",
     "changes": [
-      "🚪 Ahora entras directo a jugar: ya no hay pantalla de registro antes del plato del día y la cuenta solo se ofrece al terminar, para guardar tu racha y tu XP.",
-      "🕵️ Las pistas ya no regalan la respuesta: el nombre del plato y el país quedan ocultos hasta que aciertas o agotas los intentos.",
-      "🏁 Al completar los 3 platos tienes el resumen de tu día, listo para compartir en texto o imagen sin spoilers para tus amigos.",
-      "📱 Arreglo visual en móvil: el brillo decorativo ya no tapa las pistas ni la tarjeta del plato."
+      "🚪 Entrada directa a jugar, sin registro antes del plato; la cuenta solo se ofrece al terminar.",
+      "🕵️ Nombre y país ocultos hasta terminar; debajo del emoji solo «¿De dónde es?».",
+      "🏁 Resumen del día al completar los 3 platos, para compartir sin spoilers.",
+      "🔥 La racha de invitado se guarda al registrarte, sin recargar y sin pisar una cuenta existente.",
+      "❓ «Cómo jugar» al entrar solo si está activado en Configuración.",
+      "👤 Perfil desde el borde derecho y Extras desde el izquierdo.",
+      "📱 Botón de inicio en el medio del dock, entre Extras y Perfil.",
+      "📡 Aviso offline en la barra de la cabecera, junto al modo difícil y sin tapar nada."
     ]
   },
   {
@@ -3433,8 +3399,7 @@ function backToExtrasFromModal(id){
   document.getElementById('side-menu')?.classList.add('open');
   document.getElementById('side-overlay')?.classList.add('open');
   document.body.style.overflow='hidden';
-  document.querySelectorAll('.mobile-dock-item').forEach(b=>{const active=b.dataset.dockAction==='extras';b.classList.toggle('is-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  document.querySelector('.mobile-dock')?.style.setProperty('--dock-index','1');
+  setDockSection('extras');
 }
 let _modalOpenedFromExtras=false;
 function closeSideMenuForSwitch(){document.getElementById("side-menu")?.classList.remove("open");document.getElementById("side-overlay")?.classList.remove("open");}
@@ -7360,7 +7325,7 @@ document.querySelector(".logo").addEventListener("click",()=>{
   if(_logoTaps>=5){_logoTaps=0;openModal("admin-login-modal");document.getElementById("admin-login-pass").focus();}
 });
 
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(registration=>registration.update()).catch(()=>{});
 function renderOfflineBanner(){
   // El aviso offline ya no es un div fijo que tapa la cabecera: vive en la
   // barra de estado de la cabecera, junto a la dificultad (renderHeaderStatus).
@@ -7414,8 +7379,8 @@ setTimeout(updateNotifBadge,2000);
 
 <!-- Mobile navigation: proxies existing controls, preserving the original actions -->
 <nav class="mobile-dock" aria-label="Navegación principal">
-  <button class="mobile-dock-item is-active" type="button" data-dock-action="home" aria-label="Inicio" aria-current="page"><span class="dock-icon" aria-hidden="true">⌂</span><span>Inicio</span></button>
   <button class="mobile-dock-item" type="button" data-dock-action="extras" aria-label="Abrir Extras"><span class="dock-icon" aria-hidden="true">☷</span><span>Extras</span><i id="dock-extras-dot" aria-hidden="true"></i></button>
+  <button class="mobile-dock-item is-active" type="button" data-dock-action="home" aria-label="Inicio" aria-current="page"><span class="dock-icon" aria-hidden="true">⌂</span><span>Inicio</span></button>
   <button class="mobile-dock-item" type="button" data-dock-action="profile" aria-label="Abrir perfil"><span class="dock-icon" aria-hidden="true">◉</span><span>Perfil</span></button>
 </nav>
 <script>

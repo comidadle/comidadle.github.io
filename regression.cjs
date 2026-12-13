@@ -65,7 +65,9 @@ test('el service worker guarda archivos que existen y puede servir el HTML sin r
   const saved = new Map();
   const cachedResponse = { ok: true, clone() { return this; } };
   const cache = {
-    add: async url => {
+    add: async request => {
+      const url = typeof request === 'string' ? request : request.url;
+      if (!url.startsWith('https:')) assert.equal(request.cache, 'reload');
       if (url.startsWith('https:')) return;
       assert.ok(fs.existsSync(path.join(root, url === './' ? 'index.html' : url)));
       saved.set(new URL(url, 'https://comidadle.test/').href, cachedResponse);
@@ -75,6 +77,7 @@ test('el service worker guarda archivos que existen y puede servir el HTML sin r
   };
   const context = vm.createContext({
     URL, Response,
+    Request: class { constructor(url, options = {}) { this.url = url; this.cache = options.cache; } },
     fetch: async () => { throw new Error('sin red'); },
     caches: { open: async () => cache },
     self: {
@@ -130,11 +133,16 @@ test('al abrir un panel se cierran los anteriores y Owner queda por encima de to
   assert.match(html, /function openSideMenu\(\)\{closeOtherPanels\(null\)/);
 });
 
-test('el lanzamiento consolidado conserva 3.7.0 sin entradas públicas por cada parche', () => {
-  assert.match(html, /const VERSION="3\.7\.0"/);
-  assert.match(html, /"v": "3\.7\.0"/);
+test('la consolidación deja una sola entrada 3.5.0 del 12 dic 2026 y caché nueva', () => {
+  assert.match(html, /const VERSION="3\.5\.0"/);
+  assert.match(html, /"v": "3\.5\.0",\s*"date": "12 dic 2026"/);
+  assert.doesNotMatch(html, /"v": "3\.[67]\.0"/);
   assert.doesNotMatch(html, /"v": "3\.4\.2[456]"/);
-  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.7\.0-final"/);
+  assert.equal((html.match(/"date": "12 dic 2026"/g) || []).length, 1);
+  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.5\.0-consolidada1"/);
+  const dock = html.slice(html.indexOf('<nav class="mobile-dock"'), html.indexOf('</nav>', html.indexOf('<nav class="mobile-dock"')));
+  assert.ok(dock.indexOf('data-dock-action="extras"') < dock.indexOf('data-dock-action="home"'));
+  assert.ok(dock.indexOf('data-dock-action="home"') < dock.indexOf('data-dock-action="profile"'));
 });
 
 test('la navegación Inicio también restaura el acceso flotante del Owner al cerrar su panel', () => {

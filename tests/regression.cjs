@@ -65,7 +65,9 @@ test('el service worker guarda archivos que existen y puede servir el HTML sin r
   const saved = new Map();
   const cachedResponse = { ok: true, clone() { return this; } };
   const cache = {
-    add: async url => {
+    add: async request => {
+      const url = typeof request === 'string' ? request : request.url;
+      if (!url.startsWith('https:')) assert.equal(request.cache, 'reload');
       if (url.startsWith('https:')) return;
       assert.ok(fs.existsSync(path.join(root, url === './' ? 'index.html' : url)));
       saved.set(new URL(url, 'https://comidadle.test/').href, cachedResponse);
@@ -75,6 +77,7 @@ test('el service worker guarda archivos que existen y puede servir el HTML sin r
   };
   const context = vm.createContext({
     URL, Response,
+    Request: class { constructor(url, options = {}) { this.url = url; this.cache = options.cache; } },
     fetch: async () => { throw new Error('sin red'); },
     caches: { open: async () => cache },
     self: {
