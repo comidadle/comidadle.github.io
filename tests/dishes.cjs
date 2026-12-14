@@ -29,18 +29,24 @@ const DEMONYMS = grab('DEMONYMS');
 const FUTURE_ISO = grab('FUTURE_ISO');
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 
-test('el pool internacional tiene 172 platos de 62 países', () => {
-  assert.equal(INTL.length, 172);
-  assert.equal(new Set(INTL.map(d => d.country)).size, 62);
+test('el pool internacional tiene 272 platos de 70 países', () => {
+  assert.equal(INTL.length, 272);
+  assert.equal(new Set(INTL.map(d => d.country)).size, 70);
   const by = {};
   INTL.forEach(d => { by[d.country] = (by[d.country] || 0) + 1; });
   for (const c of ['Argelia', 'Jordania', 'Siria', 'Nepal', 'Sri Lanka', 'Camboya', 'Mongolia', 'Georgia', 'Armenia', 'Croacia', 'Hungría', 'Australia', 'Nueva Zelanda']) {
-    assert.equal(by[c], 2, c + ' debe tener 2 platos');
+    assert.equal(by[c], 4, c + ' debe tener 4 platos');
     assert.ok(FLAGS[c], c + ' sin bandera en FLAGS');
     assert.ok(DEMONYMS[c] && DEMONYMS[c].length, c + ' sin gentilicios en DEMONYMS');
     assert.ok(FUTURE_ISO[c], c + ' sin ISO en FUTURE_ISO');
   }
-  assert.equal(by['Israel'], 3);
+  assert.equal(by['Israel'], 4);
+  for (const c of ['Noruega', 'Dinamarca', 'Rep. Checa', 'Rumanía', 'Emiratos', 'Tanzania', 'Uzbekistán', 'Laos']) {
+    assert.equal(by[c], 3, c + ' debe tener 3 platos');
+    assert.ok(FLAGS[c], c + ' sin bandera en FLAGS');
+    assert.ok(DEMONYMS[c] && DEMONYMS[c].length, c + ' sin gentilicios en DEMONYMS');
+    assert.ok(FUTURE_ISO[c], c + ' sin ISO en FUTURE_ISO');
+  }
 });
 
 test('todo plato cumple el esquema: 5 pistas, 7 distractores y países válidos', () => {
@@ -73,7 +79,7 @@ test('sin duplicados en el pool internacional ni contra el catálogo hispano', (
   for (const d of INTL.slice(72)) assert.ok(!hisp.has(norm(d.name)), 'el plato nuevo duplica uno hispano: ' + d.name);
 });
 
-test('los 100 platos nuevos no nombran país ni gentilicio en nombre, descripción ni pistas', () => {
+test('los 200 platos nuevos no nombran país ni gentilicio en nombre, descripción ni pistas', () => {
   for (const d of INTL.slice(72)) {
     const words = [d.country, ...(DEMONYMS[d.country] || [])].map(norm).filter(w => w.length > 3);
     const texts = [d.name, d.desc, ...d.hints];
