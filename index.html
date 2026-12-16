@@ -296,6 +296,7 @@ footer{width:100%;border-top:1px solid var(--border);padding:1rem 1.25rem;positi
    Presentation layer only: game logic and existing IDs stay intact.
    ═══════════════════════════════════════════════════════════════ */
 :root{
+  color-scheme:dark;
   --bg:#100d0b;--surface:#1b1714;--surface2:#24201c;
   --border:rgba(255,239,220,.09);--border-strong:rgba(255,239,220,.15);
   --text:#fff4e8;--text-muted:#b2a092;--accent:#ff7048;
@@ -329,7 +330,7 @@ main{width:100%;padding:0 20px}
 .dish-tab{flex:0 0 auto;min-height:42px;padding:0 17px;border-radius:999px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#c6b6a6;font-size:13px}
 .dish-tab.active{background:var(--accent);border-color:var(--accent);box-shadow:0 7px 22px rgba(255,112,72,.22);color:#24120d}
 .dish-tab.completed{border-color:rgba(72,202,130,.4);color:#68d99a}
-.dish-card{position:relative;isolation:isolate;overflow:hidden;min-height:230px;padding:clamp(28px,5vw,58px) clamp(20px,4vw,48px);border:1px solid var(--glass-border);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.025) 55%,rgba(255,255,255,.04)),var(--glass);box-shadow:var(--glass-shadow);backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%)}
+.dish-card{position:relative;isolation:isolate;overflow:hidden;min-height:230px;padding:clamp(28px,5vw,58px) clamp(20px,4vw,48px);border:1px solid var(--glass-border);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.025) 55%,rgba(255,255,255,.04)),#241d18;box-shadow:var(--glass-shadow);backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%)}
 .dish-card::before{content:none!important}
 .dish-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.035),transparent 38%,rgba(255,255,255,.012));pointer-events:none}
 .dish-emoji{font-size:clamp(58px,8vw,82px);margin-bottom:20px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.2));}
@@ -2010,7 +2011,8 @@ const CHANGELOG=[
     "changes": [
       "⏱️ Nuevo modo Contrarreloj: 60 segundos, +100 por acierto, combo y −3 segundos si fallas.",
       "🏆 Ranking semanal de Contrarreloj: Mundial y Amigos, los puntos se reinician cada lunes.",
-      "🧠 Modo Infinito ahora explica cómo se juega al entrar, como Modo Memoria."
+      "🧠 Modo Infinito ahora explica cómo se juega al entrar, como Modo Memoria.",
+      "👀 Nombre del plato con más contraste, se lee bien en todos los modos."
     ]
   },
   {

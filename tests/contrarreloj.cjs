@@ -130,6 +130,6 @@ test('versión 3.8.0, caché nueva y una sola entrada de changelog el 16 dic', (
   assert.match(html, /const VERSION="3\.8\.0"/);
   assert.match(html, /"v": "3\.8\.0",\s*"date": "16 dic 2026"/);
   assert.equal((html.match(/"date": "16 dic 2026"/g) || []).length, 1);
-  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.8\.0-contrarreloj"/);
+  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.8\.0-contraste1"/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.8.0');
 });

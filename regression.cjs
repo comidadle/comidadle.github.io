@@ -144,7 +144,7 @@ test('la 3.8.0 añade Contrarreloj y deja una sola entrada por día', () => {
   assert.equal((html.match(/"date": "13 dic 2026"/g) || []).length, 1);
   assert.doesNotMatch(html, /"v": "3\.4\.2[456]"/);
   assert.equal((html.match(/"date": "12 dic 2026"/g) || []).length, 1);
-  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.8\.0-contrarreloj"/);
+  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.8\.0-contraste1"/);
   const dock = html.slice(html.indexOf('<nav class="mobile-dock"'), html.indexOf('</nav>', html.indexOf('<nav class="mobile-dock"')));
   assert.ok(dock.indexOf('data-dock-action="extras"') < dock.indexOf('data-dock-action="home"'));
   assert.ok(dock.indexOf('data-dock-action="home"') < dock.indexOf('data-dock-action="profile"'));

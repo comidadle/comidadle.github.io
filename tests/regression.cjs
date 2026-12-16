@@ -108,3 +108,8 @@ test('la vista de escritorio usa el ancho disponible y una composición de dos c
   assert.match(html, /@media \(min-width: 900px\)[\s\S]*?\.game\s*\{[\s\S]*?width: 100% !important; max-width: 1760px/);
   assert.match(html, /grid-template-columns: minmax\(0, 1\.08fr\) minmax\(420px, \.92fr\)/);
 });
+
+test('la tarjeta del plato tiene base opaca oscura y la web declara esquema oscuro', () => {
+  assert.match(html, /\.dish-card\{[^}]*background:linear-gradient\(145deg,rgba\(255,255,255,\.055\),rgba\(255,255,255,\.025\) 55%,rgba\(255,255,255,\.04\)\),#241d18;/);
+  assert.match(html, /:root\{\s*color-scheme:dark;/);
+});
