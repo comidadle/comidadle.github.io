@@ -2,7 +2,7 @@
 
 Juego diario para adivinar el país de origen de distintos platos.
 
-Versión pública: **3.7.0**. Suma otros 100 platos internacionales para el fin de semana (de 172 a 272, con 8 países más; antes, de 72 a 172 con 13 países más). Incluye entrada directa a jugar sin pantalla de registro, nombre y país ocultos hasta terminar, resumen del día compartible sin spoilers, herencia de la racha de invitado al crear la cuenta, tutorial al entrar según el ajuste de Configuración, perfil y Extras deslizando desde los bordes, botón de inicio en el medio del dock y aviso sin conexión en la barra de la cabecera junto al modo difícil.
+Versión pública: **3.8.0**. Añade el modo Contrarreloj de 60 segundos con ranking semanal Mundial y de Amigos (los puntos se reinician cada lunes) y la explicación de cómo se juega al entrar en Modo Infinito, como en Modo Memoria. Antes sumó 100 platos internacionales para el fin de semana (de 172 a 272, con 8 países más; antes, de 72 a 172 con 13 países más). Incluye entrada directa a jugar sin pantalla de registro, nombre y país ocultos hasta terminar, resumen del día compartible sin spoilers, herencia de la racha de invitado al crear la cuenta, tutorial al entrar según el ajuste de Configuración, perfil y Extras deslizando desde los bordes, botón de inicio en el medio del dock y aviso sin conexión en la barra de la cabecera junto al modo difícil.
 
 ## Estructura del repositorio
 

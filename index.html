@@ -904,7 +904,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="modal" style="max-height:90vh;overflow-y:auto">
     <button class="modal-close" id="infinite-close">✕</button>
     <div class="modal-title">♾️ Modo Infinito</div>
-    <div style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;line-height:1.6">Juega todos los platos que quieras sin límite diario. Los puntos <strong style="color:var(--text)">no cuentan</strong> para el ranking.</div>
     <div id="infinite-modal-content"></div>
   </div>
 </div>
@@ -915,6 +914,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <button class="modal-close" id="memory-close">✕</button>
     <div class="modal-title">🧠 Modo Memoria</div>
     <div id="memory-modal-content"></div>
+  </div>
+</div>
+
+<!-- CONTRARRELOJ MODAL -->
+<div class="modal-overlay hidden" id="contrarreloj-modal">
+  <div class="modal" style="max-height:90vh;overflow-y:auto">
+    <button class="modal-close" id="contrarreloj-close">✕</button>
+    <div class="modal-title" id="contrarreloj-title-text">⏱️ Contrarreloj 60s</div>
+    <div id="contrarreloj-modal-content"></div>
   </div>
 </div>
 
@@ -1050,6 +1058,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="side-menu-label">🕹️ Modos</div>
     <button class="side-menu-item" id="sm-infinite"><div class="side-menu-item-icon">♾️</div><div><div class="side-menu-item-name">Modo Infinito</div><div class="side-menu-item-desc">Juega platos sin límite</div></div></button>
     <button class="side-menu-item" id="sm-memory"><div class="side-menu-item-icon">🧠</div><div><div class="side-menu-item-name">Modo Memoria</div><div class="side-menu-item-desc">Memoriza el plato antes de que desaparezca</div></div></button>
+    <button class="side-menu-item" id="sm-contrarreloj"><div class="side-menu-item-icon">⏱️</div><div><div class="side-menu-item-name">Contrarreloj 60s</div><div class="side-menu-item-desc">Acierta todos los países que puedas en 60 segundos</div></div></button>
     <button class="side-menu-item" id="sm-passport"><div class="side-menu-item-icon">🗺️</div><div><div class="side-menu-item-name">Pasaporte Culinario</div><div class="side-menu-item-desc">Desbloquea países a medida que aciertas</div></div></button>
     <button class="side-menu-item" id="sm-duel"><div class="side-menu-item-icon">⚔️</div><div><div class="side-menu-item-name">Modo Duelo</div><div class="side-menu-item-desc">Reta a un amigo con un plato sorpresa</div></div></button>
   </div>
@@ -1993,8 +2002,17 @@ const ALL_DISHES=[{name:"Tacos al Pastor",emoji:"🌮",country:"México",flag:"�
 const DEMONYMS={"México":["Mexicano","Mexicana","Mexicanos","Mexicanas"],"España":["Español","Española","Españoles","Españolas"],"Argentina":["Argentino","Argentinas","Argentinos"],"Perú":["Peruano","Peruana","Peruanos","Peruanas"],"Colombia":["Colombiano","Colombiana","Colombianos","Colombianas"],"Venezuela":["Venezolano","Venezolana","Venezolanos","Venezolanas"],"Chile":["Chileno","Chilena","Chilenos","Chilenas"],"Cuba":["Cubano","Cubana","Cubanos","Cubanas"],"El Salvador":["Salvadoreño","Salvadoreña","Salvadoreños","Salvadoreñas"],"Honduras":["Hondureño","Hondureña","Hondureños","Hondureñas"],"Costa Rica":["Costarricense","Tico","Tica"],"Nicaragua":["Nicaragüense","Nicaragüenses"],"Guatemala":["Guatemalteco","Guatemalteca","Guatemaltecos","Guatemaltecas"],"Ecuador":["Ecuatoriano","Ecuatoriana","Ecuatorianos","Ecuatorianas"],"Bolivia":["Boliviano","Boliviana","Bolivianos","Bolivianas"],"Uruguay":["Uruguayo","Uruguaya","Uruguayos","Uruguayas"],"Brasil":["Brasileño","Brasileña","Brasileños","Brasileñas"],"Panamá":["Panameño","Panameña","Panameños","Panameñas"],"Rep. Dominicana":["Dominicano","Dominicana","Dominicanos","Dominicanas"],"Puerto Rico":["Puertorriqueño","Puertorriqueña","Boricua","Boricuas"],"Paraguay":["Paraguayo","Paraguaya","Paraguayos","Paraguayas"],
 "Francia":["Francés","Francesa","Franceses","Francesas"],"Italia":["Italiano","Italiana","Italianos","Italianas"],"Japón":["Japonés","Japonesa","Japoneses","Japonesas"],"India":["Indio","India","Indios","Indias"],"China":["Chino","China","Chinos","Chinas"],"Marruecos":["Marroquí","Marroquíes"],"Grecia":["Griego","Griega","Griegos","Griegas"],"Turquía":["Turco","Turca","Turcos","Turcas"],"Corea del Sur":["Coreano","Coreana","Coreanos","Coreanas"],"Vietnam":["Vietnamita","Vietnamitas"],"Tailandia":["Tailandés","Tailandesa","Tailandeses"],"Alemania":["Alemán","Alemana","Alemanes","Alemanas"],"Portugal":["Portugués","Portuguesa","Portugueses","Portuguesas"],"Reino Unido":["Británico","Británica","Inglés","Inglesa","Ingleses"],"Estados Unidos":["Americano","Americana","Estadounidense","Estadounidenses"],"Líbano":["Libanés","Libanesa","Libaneses","Libanesas"],"Etiopía":["Etíope","Etíopes"],"Nigeria":["Nigeriano","Nigeriana","Nigerianos","Nigerianas"],"Jamaica":["Jamaicano","Jamaicana","Jamaiquino","Jamaiquina"],"Indonesia":["Indonesio","Indonesia","Indonesios","Indonesias"],"Israel":["Israelí","Israelíes"],"Rusia":["Ruso","Rusa","Rusos","Rusas"],"Polonia":["Polaco","Polaca","Polacos","Polacas"],"Sudáfrica":["Sudafricano","Sudafricana","Sudafricanos","Sudafricanas"],"Egipto":["Egipcio","Egipcia","Egipcios","Egipcias"],"Arabia Saudí":["Saudí","Saudita","Saudíes","Sauditas","Árabe"],"Filipinas":["Filipino","Filipina","Filipinos","Filipinas"],"Canadá":["Canadiense","Canadienses"],"Haití":["Haitiano","Haitiana","Haitianos","Haitianas"],"Túnez":["Tunecino","Tunecina","Tunecinos","Tunecinas"],"Senegal":["Senegalés","Senegalesa","Senegaleses"],"Malasia":["Malayo","Malaya","Malayos","Malayas"],"Ucrania":["Ucraniano","Ucraniana","Ucranianos","Ucranianas"],"Países Bajos":["Holandés","Holandesa","Holandeses","Neerlandés"],"Suecia":["Sueco","Sueca","Suecos","Suecas"],"Suiza":["Suizo","Suiza","Suizos","Suizas"],"Austria":["Austriaco","Austriaca","Austriacos","Austriacas"],"Bélgica":["Belga","Belgas"],"Irlanda":["Irlandés","Irlandesa","Irlandeses","Irlandesas"],"Trinidad y Tobago":["Trinitense","Trinitenses"],"Guyana":["Guyanés","Guyanesa","Guyaneses"],"Belice":["Beliceño","Beliceña","Beliceños","Beliceñas"],"Irán":["Iraní","Iraníes","Persa","Persas"],"Pakistán":["Pakistaní","Pakistaníes"],"Singapur":["Singapurense","Singapurenses"],"Kenia":["Keniano","Keniana","Kenianos","Kenianas"],"Ghana":["Ghanés","Ghanesa","Ghaneses"],"Birmania":["Birmano","Birmana","Birmanos","Birmanas","Birmano"],"Bangladesh":["Bangladeshí","Bangladeshíes"],"Argelia":["Argelino","Argelina","Argelinos","Argelinas"],"Jordania":["Jordano","Jordana","Jordanos","Jordanas"],"Siria":["Sirio","Siria","Sirios","Sirias"],"Nepal":["Nepalí","Nepalíes"],"Sri Lanka":["Esrilanqués","Esrilanquesa","Esrilanqueses","Esrilanquesas","Ceilandés","Ceilandesa"],"Camboya":["Camboyano","Camboyana","Camboyanos","Camboyanas"],"Mongolia":["Mongol","Mongola","Mongoles","Mongolas"],"Georgia":["Georgiano","Georgiana","Georgianos","Georgianas"],"Armenia":["Armenio","Armenia","Armenios","Armenias"],"Croacia":["Croata","Croatas"],"Hungría":["Húngaro","Húngara","Húngaros","Húngaras"],"Australia":["Australiano","Australiana","Australianos","Australianas"],"Nueva Zelanda":["Neozelandés","Neozelandesa","Neozelandeses","Neozelandesas"],"Noruega":["Noruego","Noruega","Noruegos","Noruegas"],"Dinamarca":["Danés","Danesa","Daneses","Danesas"],"Rep. Checa":["Checo","Checa","Checos","Checas"],"Rumanía":["Rumano","Rumana","Rumanos","Rumanas"],"Emiratos":["Emiratí","Emiratíes"],"Tanzania":["Tanzano","Tanzana","Tanzanos","Tanzanas"],"Uzbekistán":["Uzbeko","Uzbeka","Uzbekos","Uzbekas"],"Laos":["Laosiano","Laosiana","Laosianos","Laosianas"]};
 // ═══ VERSION ═══
-const VERSION="3.7.0";
+const VERSION="3.8.0";
 const CHANGELOG=[
+  {
+    "v": "3.8.0",
+    "date": "16 dic 2026",
+    "changes": [
+      "⏱️ Nuevo modo Contrarreloj: 60 segundos, +100 por acierto, combo y −3 segundos si fallas.",
+      "🏆 Ranking semanal de Contrarreloj: Mundial y Amigos, los puntos se reinician cada lunes.",
+      "🧠 Modo Infinito ahora explica cómo se juega al entrar, como Modo Memoria."
+    ]
+  },
   {
     "v": "3.7.0",
     "date": "14 dic 2026",
@@ -3621,11 +3639,11 @@ function closeSideMenuForSwitch(){document.getElementById("side-menu")?.classLis
 function closeOtherPanels(nextId){
   closeSideMenuForSwitch();
   const ownerWasOpen=!document.getElementById("owner-modal")?.classList.contains("hidden");
-  document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(panel=>{if(panel.id!==nextId)panel.classList.add("hidden");});
+  document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(panel=>{if(panel.id!==nextId){panel.classList.add("hidden");cleanupModePanel(panel.id);}});
   if(ownerWasOpen&&nextId!=="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display=isOwner?"block":"none";}
 }
 function openModal(id){const el=document.getElementById(id);if(el){const fromExtras=_modalOpenedFromExtras;_modalOpenedFromExtras=false;closeOtherPanels(id);ensureModalTopbar(id,fromExtras);const modal=el.querySelector('.modal');if(modal)modal.scrollTop=0;el.classList.remove("hidden");if(id==="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display="none";}document.body.style.overflow="hidden";}}
-function closeModal(id){const el=document.getElementById(id);if(el){el.classList.add("hidden");if(id==="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display=isOwner?"block":"none";}const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen)setDockSection('home');}}
+function closeModal(id){cleanupModePanel(id);const el=document.getElementById(id);if(el){el.classList.add("hidden");if(id==="owner-modal"){const floater=document.getElementById("owner-float");if(floater)floater.style.display=isOwner?"block":"none";}const anyOpen=[...document.querySelectorAll('.modal-overlay:not(.hidden)')].length>0;const menuOpen=document.getElementById('side-menu')?.classList.contains('open');document.body.style.overflow=anyOpen||menuOpen?'hidden':'';if(!anyOpen&&!menuOpen)setDockSection('home');}}
 function showToast(msg,ms=2400){
   const t=document.createElement("div");
   t.style.cssText="position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border-strong);color:var(--text);border-radius:12px;padding:.65rem 1.1rem;font-size:13px;font-weight:600;z-index:9999;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:'Plus Jakarta Sans',sans-serif;animation:toastSlideUp .25s ease both;text-align:center;max-width:85vw";
@@ -4470,7 +4488,7 @@ function openInfiniteModal(){
   const pool=ALL_DISHES.filter(d=>!d.hidden&&!DAILY.some(x=>x.name===d.name));
   infDish=pool[Math.floor(Math.random()*pool.length)];
   infWins=0;infTotal=0;
-  renderInfiniteGame();
+  showModeIntro(document.getElementById("infinite-modal-content"),t("infinite_intro",{n:String(getMax())}),renderInfiniteGame);
 }
 
 function renderInfiniteGame(){
@@ -4521,19 +4539,7 @@ function openMemoryModal(){
 }
 function showMemoryIntro(){
   const el=document.getElementById("memory-modal-content");if(!el)return;
-  let secs=5;
-  el.innerHTML=`
-    <div style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem;line-height:1.6">Ves el plato unos segundos, luego desaparece. Adivina de memoria, sin pistas y un solo intento. ¡Acierta para ganar +10 XP fijo!</div>
-    <button class="play-btn" id="mem-start-btn" disabled style="margin:0;background:var(--surface2);color:var(--text-muted);cursor:not-allowed">Entendido (${secs})</button>`;
-  const btn=document.getElementById("mem-start-btn");
-  const timer=setInterval(()=>{
-    secs--;
-    if(secs<=0){
-      clearInterval(timer);
-      btn.disabled=false;btn.textContent="Entendido";btn.style.background="";btn.style.color="";btn.style.cursor="pointer";
-    }else btn.textContent="Entendido ("+secs+")";
-  },1000);
-  btn.onclick=()=>{if(!btn.disabled){clearInterval(timer);startMemoryRound();}};
+  showModeIntro(el,"Ves el plato unos segundos, luego desaparece. Adivina de memoria, sin pistas y un solo intento. ¡Acierta para ganar +10 XP fijo!",startMemoryRound,{buttonId:"mem-start-btn"});
 }
 function startMemoryRound(){
   const el=document.getElementById("memory-modal-content");if(!el)return;
@@ -4603,6 +4609,521 @@ function startMemoryRound(){
     };
   }
   renderShow();
+}
+
+
+// ═══ INTRO COMÚN DE MODOS (5 s, como Memoria) ═══
+const _modeIntroTimers={};
+function cancelModeIntro(elId){
+  if(_modeIntroTimers[elId]){clearInterval(_modeIntroTimers[elId]);delete _modeIntroTimers[elId];}
+}
+function showModeIntro(el,text,onDone,opts={}){
+  if(!el)return;
+  cancelModeIntro(el.id);
+  let secs=opts.seconds==null?5:opts.seconds;
+  const okLabel=t("mode_intro_ok");
+  el.innerHTML=`
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem;line-height:1.6">${text}</div>
+    <button class="play-btn" ${opts.buttonId?`id="${opts.buttonId}"`:""} data-mode-intro-btn ${secs>0?"disabled":""} style="margin:0;${secs>0?"background:var(--surface2);color:var(--text-muted);cursor:not-allowed":""}">${secs>0?okLabel+" ("+secs+")":okLabel}</button>
+    ${opts.extraHtml||""}`;
+  const btn=el.querySelector("[data-mode-intro-btn]");
+  if(opts.onExtra)opts.onExtra(el);
+  const enable=()=>{
+    cancelModeIntro(el.id);
+    btn.disabled=false;btn.textContent=okLabel;btn.style.background="";btn.style.color="";btn.style.cursor="pointer";
+    if(opts.onReady)opts.onReady();
+  };
+  if(secs<=0)enable();
+  else{
+    _modeIntroTimers[el.id]=setInterval(()=>{
+      secs--;
+      if(secs<=0)enable();
+      else btn.textContent=okLabel+" ("+secs+")";
+    },1000);
+  }
+  btn.onclick=()=>{if(!btn.disabled){cancelModeIntro(el.id);onDone();}};
+}
+function cleanupModePanel(id){
+  if(id==="infinite-modal")cancelModeIntro("infinite-modal-content");
+  else if(id==="memory-modal")cancelModeIntro("memory-modal-content");
+  else if(id==="contrarreloj-modal"){cancelModeIntro("contrarreloj-modal-content");cancelContrarrelojGame();}
+}
+
+// CR-PURE-START
+function crComboPoints(comboBefore){return 100+Math.min(50,Math.max(0,comboBefore)*10);}
+function crFormatTime(ms){
+  const s=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+function crShuffle(arr,rand){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function crDeck(pool,rand){return crShuffle(pool,rand);}
+function crOptionsFor(dish,allCountries,rand){
+  const seen=new Set([dish.country]);
+  const distractors=[];
+  for(const c of (dish.dist||[])){
+    if(c&&!seen.has(c)){seen.add(c);distractors.push(c);}
+    if(distractors.length>=7)break;
+  }
+  if(distractors.length<7){
+    for(const c of crShuffle(allCountries||[],rand)){
+      if(c&&!seen.has(c)){seen.add(c);distractors.push(c);}
+      if(distractors.length>=7)break;
+    }
+  }
+  return crShuffle([dish.country,...distractors.slice(0,7)],rand);
+}
+function crXpEarned(hits,earnedToday){return Math.max(0,Math.min(hits,20-Math.max(0,earnedToday)));}
+function crLocalDateKey(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+// CR-PURE-END
+
+// ═══ MODO CONTRARRELOJ 60s ═══
+const CR_RECORD_KEY="comidadle_contrarreloj_record";
+const CR_XP_KEY="comidadle_contrarreloj_xp";
+const CR_PENDING_KEY="comidadle_contrarreloj_pending";
+const CR_MAX_POINTS=6000;
+let crState=null,crResult=null,crView="intro",crTab="world",crReturn="intro",crIntroReady=false;
+let crUploadPromise=null,crRankingSeq=0;
+
+function crFmt(n){return Number(n||0).toLocaleString("es-ES");}
+function crRecord(){
+  try{return JSON.parse(localStorage.getItem(CR_RECORD_KEY)||"null");}catch(e){return null;}
+}
+function openContrarrelojModal(){
+  cancelContrarrelojGame();
+  crResult=null;crView="intro";crIntroReady=false;
+  const title=document.getElementById("contrarreloj-title-text");
+  if(title)title.textContent=t("contrarreloj_title");
+  openModal("contrarreloj-modal");
+  showContrarrelojIntro(5);
+  retryContrarrelojPending().catch(()=>{});
+}
+function showContrarrelojIntro(seconds){
+  crView="intro";
+  const el=document.getElementById("contrarreloj-modal-content");if(!el)return;
+  const rec=crRecord();
+  showModeIntro(el,t("contrarreloj_intro"),startContrarreloj,{
+    seconds:seconds,
+    onReady:()=>{crIntroReady=true;},
+    extraHtml:`
+      ${rec?`<div style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:.875rem">🏆 ${t("contrarreloj_record",{n:crFmt(rec.points)})}</div>`:""}
+      <button class="play-btn" id="cr-intro-ranking" style="margin-top:.875rem;background:var(--surface2);color:var(--text)">${t("contrarreloj_ranking")}</button>`,
+    onExtra:(root)=>{
+      const b=root.querySelector("#cr-intro-ranking");
+      if(b)b.onclick=()=>{cancelModeIntro("contrarreloj-modal-content");renderContrarrelojRanking("world","intro");};
+    }
+  });
+}
+function cancelContrarrelojGame(){
+  if(crState){
+    if(crState.timer)clearInterval(crState.timer);
+    if(crState.feedbackTimer)clearTimeout(crState.feedbackTimer);
+    crState=null;
+  }
+}
+function startContrarreloj(){
+  const pool=ALL_DISHES.filter(d=>!d.hidden&&!DAILY.some(x=>x.name===d.name));
+  if(!pool.length)return;
+  crView="game";crResult=null;
+  crState={
+    deck:crDeck(pool,Math.random),idx:0,pool:pool,lastName:"",
+    points:0,hits:0,misses:0,skips:0,combo:0,bestCombo:0,
+    deadline:Date.now()+60000,timer:null,feedbackTimer:null,locked:false,finished:false,
+    gameId:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)
+  };
+  renderContrarrelojDish();
+  crState.timer=setInterval(crTick,100);
+  crTick();
+}
+function crRemaining(){return crState?crState.deadline-Date.now():0;}
+function crTick(){
+  if(!crState||crState.finished)return;
+  const left=crRemaining();
+  const timeEl=document.getElementById("cr-time");
+  const barEl=document.getElementById("cr-bar");
+  if(timeEl){
+    timeEl.textContent="⏱️ "+crFormatTime(left);
+    timeEl.style.color=left<=10000?"var(--red)":"var(--text-muted)";
+  }
+  if(barEl){
+    barEl.style.width=Math.max(0,Math.min(100,left/60000*100))+"%";
+    barEl.style.background=left<=10000?"var(--red)":"var(--accent)";
+  }
+  if(left<=0&&!crState.locked)finishContrarreloj();
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)crTick();});
+function crNextDish(){
+  const st=crState;
+  if(st.idx>=st.deck.length){
+    st.deck=crDeck(st.pool.filter(d=>d.name!==st.lastName),Math.random);
+    st.idx=0;
+  }
+  const d=st.deck[st.idx++];
+  st.lastName=d.name;
+  return d;
+}
+function renderContrarrelojDish(){
+  const el=document.getElementById("contrarreloj-modal-content");
+  if(!el||!crState)return;
+  const st=crState;
+  const d=crNextDish();
+  st.dish=d;st.locked=false;
+  const opts=crOptionsFor(d,ALL_COUNTRIES,Math.random);
+  const masked=d.name.replace(buildBlurRegex(d.country),m=>`<span style="filter:blur(5px);user-select:none">${m}</span>`);
+  const grid=opts.map(c=>`<button class="country-btn" data-c="${c}"><span>${getFlag(c)}</span><span>${c}</span></button>`).join("");
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+      <div id="cr-time" style="font-size:13px;font-weight:700;color:var(--text-muted)">⏱️ ${crFormatTime(crRemaining())}</div>
+      <div id="cr-score" style="font-size:13px;font-weight:700;color:var(--gold)">🔥 x${st.combo} · ${crFmt(st.points)}</div>
+    </div>
+    <div style="background:var(--surface2);border-radius:99px;height:6px;overflow:hidden;margin-bottom:.875rem"><div id="cr-bar" style="width:${Math.max(0,Math.min(100,crRemaining()/60000*100))}%;height:100%;background:var(--accent);border-radius:99px"></div></div>
+    <div class="dish-card" style="margin-bottom:.875rem"><span class="dish-emoji">${d.emoji}</span><div class="dish-name">${masked}</div>${!cfg.noDesc?`<div class="dish-desc">${d.desc}</div>`:""}</div>
+    <div class="country-grid">${grid}</div>
+    <button class="play-btn" id="cr-skip" style="margin-top:.875rem;background:var(--surface2);color:var(--text)">${t("contrarreloj_skip")}</button>`;
+  el.querySelectorAll(".country-btn").forEach(btn=>{
+    btn.onclick=()=>answerContrarreloj(btn);
+  });
+  const skip=document.getElementById("cr-skip");
+  if(skip)skip.onclick=()=>{
+    if(!crState||crState.locked||crState.finished)return;
+    if(crRemaining()<=0){finishContrarreloj();return;}
+    crState.locked=true;crState.skips++;crState.combo=0;
+    renderContrarrelojDish();
+  };
+  crTick();
+}
+function answerContrarreloj(btn){
+  const st=crState;
+  if(!st||st.locked||st.finished)return;
+  if(crRemaining()<=0){finishContrarreloj();return;}
+  st.locked=true;
+  const el=document.getElementById("contrarreloj-modal-content");
+  if(el)el.querySelectorAll(".country-btn,#cr-skip").forEach(b=>b.disabled=true);
+  const c=btn.dataset.c;
+  if(c===st.dish.country){
+    playCorrect();hapticCorrect();
+    st.points+=crComboPoints(st.combo);
+    st.combo++;st.bestCombo=Math.max(st.bestCombo,st.combo);st.hits++;
+    btn.classList.add("correct-answer");
+  }else{
+    playWrong();hapticWrong();
+    st.misses++;st.combo=0;st.deadline-=3000;
+    btn.classList.add("shake");btn.style.borderColor="var(--red)";btn.style.color="var(--red)";
+  }
+  const score=document.getElementById("cr-score");
+  if(score)score.textContent="🔥 x"+st.combo+" · "+crFmt(st.points);
+  crTick();
+  st.feedbackTimer=setTimeout(()=>{
+    if(!crState||crState!==st||st.finished)return;
+    if(crRemaining()<=0)finishContrarreloj();
+    else renderContrarrelojDish();
+  },220);
+}
+function finishContrarreloj(){
+  const st=crState;
+  if(!st||st.finished)return;
+  st.finished=true;
+  if(st.timer)clearInterval(st.timer);
+  if(st.feedbackTimer)clearTimeout(st.feedbackTimer);
+  const prev=crRecord();
+  const isNewRecord=st.points>0&&st.points>((prev&&prev.points)||0);
+  if(!prev||st.points>prev.points){
+    try{localStorage.setItem(CR_RECORD_KEY,JSON.stringify({points:st.points,hits:st.hits,bestCombo:st.bestCombo,date:crLocalDateKey(new Date())}));}catch(e){}
+  }
+  let xpEarned=0,xpCap=false;
+  const hasAccount=!!myUser&&!isGuest&&!isBanned;
+  if(hasAccount){
+    const today=crLocalDateKey(new Date());
+    let xpData={date:today,earned:0};
+    try{const saved=JSON.parse(localStorage.getItem(CR_XP_KEY)||"null");if(saved&&saved.date===today)xpData=saved;}catch(e){}
+    xpEarned=crXpEarned(st.hits,xpData.earned||0);
+    xpCap=st.hits>0&&xpEarned===0;
+    if(xpEarned>0){
+      xpData.earned=(xpData.earned||0)+xpEarned;
+      try{localStorage.setItem(CR_XP_KEY,JSON.stringify(xpData));}catch(e){}
+      grantXP(xpEarned);
+    }
+  }
+  crResult={
+    points:st.points,hits:st.hits,misses:st.misses,skips:st.skips,bestCombo:st.bestCombo,
+    isNewRecord:isNewRecord,record:crRecord(),xpEarned:xpEarned,xpCap:xpCap,
+    uploadState:hasAccount?(st.points>CR_MAX_POINTS?"ceiling":"pending"):(isBanned?"banned":"guest"),
+    weekPoints:null,position:null,gameId:st.gameId
+  };
+  crState=null;
+  bumpMission("play_contrarreloj_1");
+  if(isNewRecord){launchConfetti();playWin();hapticWin();}
+  renderContrarrelojSummary();
+  if(hasAccount&&st.points<=CR_MAX_POINTS){
+    const pending={gameId:st.gameId,username:myUser,week:getWeekKey(),points:st.points};
+    try{localStorage.setItem(CR_PENDING_KEY,JSON.stringify(pending));}catch(e){}
+    uploadContrarrelojPending().then(()=>{
+      if(crView==="summary")renderContrarrelojSummary();
+    }).catch(()=>{});
+  }
+}
+function renderContrarrelojSummary(){
+  crView="summary";
+  const el=document.getElementById("contrarreloj-modal-content");
+  const r=crResult;
+  if(!el||!r)return;
+  let weekLine="";
+  if(r.uploadState==="guest")weekLine=`<div style="font-size:12px;color:var(--text-muted);margin-top:.5rem">${t("contrarreloj_login_ranking")}</div>`;
+  else if(r.uploadState==="pending")weekLine=`<div style="font-size:12px;color:var(--text-muted);margin-top:.5rem">${t("contrarreloj_loading")}</div>`;
+  else if(r.uploadState==="error"||r.uploadState==="ceiling")weekLine=`<div style="font-size:12px;color:var(--red);margin-top:.5rem">${t("contrarreloj_ranking_error")}</div>`;
+  else if(r.uploadState==="done"){
+    weekLine=`<div style="font-size:12px;color:var(--text-muted);margin-top:.5rem">${r.position?t("contrarreloj_week_added",{n:crFmt(r.points),p:String(r.position)}):t("contrarreloj_week_added_hidden",{n:crFmt(r.points)})}</div>`;
+  }
+  el.innerHTML=`
+    <div style="background:var(--green-bg);border:1px solid var(--green);border-radius:var(--r-sm);padding:1rem;text-align:center;margin-bottom:.875rem">
+      <div style="font-family:'Fraunces',serif;font-size:30px;font-weight:900;color:var(--gold)">${crFmt(r.points)}</div>
+      <div style="font-size:12px;color:var(--text-muted)">${t("contrarreloj_points",{n:""})}</div>
+      ${r.isNewRecord?`<div style="font-size:14px;font-weight:700;color:var(--green);margin-top:.35rem">${t("contrarreloj_new_record")}</div>`:""}
+      <div style="display:flex;justify-content:space-around;gap:8px;margin-top:.875rem;font-size:12px;color:var(--text-muted)">
+        <div><div style="font-size:16px;font-weight:700;color:var(--text)">✅ ${r.hits}</div>${t("contrarreloj_hits")}</div>
+        <div><div style="font-size:16px;font-weight:700;color:var(--text)">❌ ${r.misses}</div>${t("contrarreloj_misses")}</div>
+        <div><div style="font-size:16px;font-weight:700;color:var(--text)">➜ ${r.skips}</div>${t("contrarreloj_skips")}</div>
+        <div><div style="font-size:16px;font-weight:700;color:var(--text)">🔥 x${r.bestCombo}</div>${t("contrarreloj_best_combo")}</div>
+      </div>
+      ${r.record?`<div style="font-size:12px;color:var(--text-muted);margin-top:.75rem">🏆 ${t("contrarreloj_record",{n:crFmt(r.record.points)})}</div>`:""}
+      ${r.xpEarned>0?`<div style="font-size:12px;font-weight:700;color:var(--gold);margin-top:.35rem">+${r.xpEarned} XP</div>`:""}
+      ${r.xpCap?`<div style="font-size:12px;color:var(--text-muted);margin-top:.35rem">${t("contrarreloj_xp_cap")}</div>`:""}
+      ${weekLine}
+    </div>
+    <button class="play-btn" id="cr-again" style="margin:0">${t("contrarreloj_again")}</button>
+    <div style="display:flex;gap:8px;margin-top:.625rem">
+      <button class="play-btn" id="cr-summary-ranking" style="flex:1;margin:0;background:var(--surface2);color:var(--text)">${t("contrarreloj_ranking")}</button>
+      <button class="play-btn" id="cr-share" style="flex:1;margin:0;background:var(--surface2);color:var(--text)">${t("share_btn")}</button>
+      <button class="play-btn" id="cr-summary-close" style="flex:1;margin:0;background:var(--surface2);color:var(--text)">${t("contrarreloj_close")}</button>
+    </div>`;
+  document.getElementById("cr-again").onclick=()=>{crIntroReady=false;showContrarrelojIntro(5);};
+  document.getElementById("cr-summary-ranking").onclick=()=>renderContrarrelojRanking("world","summary");
+  document.getElementById("cr-summary-close").onclick=()=>closeModal("contrarreloj-modal");
+  document.getElementById("cr-share").onclick=shareContrarreloj;
+}
+async function shareContrarreloj(){
+  const r=crResult;if(!r)return;
+  const text=t("contrarreloj_share",{n:crFmt(r.points),h:String(r.hits),c:String(r.bestCombo)})+" 👉 comidadle.github.io";
+  if(navigator.share){
+    try{
+      await navigator.share({text:text});
+      bumpMission("share_1");bumpMission("share_2");
+    }catch(e){/* compartir cancelado: no cuenta */}
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(text);
+    bumpMission("share_1");bumpMission("share_2");
+    showToast(t("contrarreloj_copied"));
+  }catch(e){showToast(t("contrarreloj_ranking_error"));}
+}
+async function crFetchBanned(){
+  try{
+    const rows=await sb("/rest/v1/banned_users?select=username");
+    return new Set((rows||[]).map(r=>String(r.username||"").toLowerCase()));
+  }catch(e){return new Set();}
+}
+async function crFetchOwnRow(week){
+  if(!myUser)return null;
+  const rows=await sb("/rest/v1/contrarreloj_weekly?username=eq."+encodeURIComponent(myUser)+"&week=eq."+week+"&select=*");
+  return rows&&rows[0]?rows[0]:null;
+}
+async function crPosition(week,myPoints,banned){
+  const rows=await sb("/rest/v1/contrarreloj_weekly?week=eq."+week+"&points=gt."+myPoints+"&select=username,hidden");
+  const ahead=(rows||[]).filter(r=>!r.hidden&&!banned.has(String(r.username||"").toLowerCase()));
+  return ahead.length+1;
+}
+function uploadContrarrelojPending(){
+  if(crUploadPromise)return crUploadPromise;
+  crUploadPromise=(async()=>{
+    let pending=null;
+    try{pending=JSON.parse(localStorage.getItem(CR_PENDING_KEY)||"null");}catch(e){}
+    if(!pending||!myUser||isGuest||isBanned||pending.username!==myUser)return;
+    if(pending.week!==getWeekKey()||pending.points>CR_MAX_POINTS){
+      try{localStorage.removeItem(CR_PENDING_KEY);}catch(e){}
+      if(crResult&&crResult.gameId===pending.gameId)crResult.uploadState="error";
+      return;
+    }
+    try{
+      const own=await crFetchOwnRow(pending.week);
+      let weekPoints;
+      if(own){
+        weekPoints=(own.points||0)+pending.points;
+        await sb("/rest/v1/contrarreloj_weekly?id=eq."+encodeURIComponent(own.id),{
+          method:"PATCH",
+          body:JSON.stringify({points:weekPoints,games:(own.games||0)+1,best_points:Math.max(own.best_points||0,pending.points),hidden:!!cfg.hideFromRanking,updated_at:new Date().toISOString()})
+        });
+      }else{
+        weekPoints=pending.points;
+        await sb("/rest/v1/contrarreloj_weekly",{
+          method:"POST",headers:{...SH,"Prefer":"return=minimal"},
+          body:JSON.stringify({username:myUser,week:pending.week,points:pending.points,games:1,best_points:pending.points,hidden:!!cfg.hideFromRanking})
+        });
+      }
+      try{localStorage.removeItem(CR_PENDING_KEY);}catch(e){}
+      if(crResult&&crResult.gameId===pending.gameId){
+        crResult.weekPoints=weekPoints;
+        crResult.uploadState="done";
+        if(!cfg.hideFromRanking){
+          try{crResult.position=await crPosition(pending.week,weekPoints,await crFetchBanned());}catch(e){crResult.position=null;}
+        }
+      }
+    }catch(e){
+      // Sin tabla todavía o sin conexión: la partida y el récord quedan intactos
+      // y el pendiente se reintenta al abrir el ranking o en la próxima partida.
+      if(crResult&&crResult.gameId===pending.gameId)crResult.uploadState="error";
+    }
+  })();
+  crUploadPromise.finally(()=>{crUploadPromise=null;});
+  return crUploadPromise;
+}
+async function retryContrarrelojPending(){
+  await uploadContrarrelojPending();
+  if(crView==="summary")renderContrarrelojSummary();
+}
+async function syncContrarrelojHidden(){
+  if(!myUser||isGuest||isBanned)return;
+  const own=await crFetchOwnRow(getWeekKey());
+  if(own){
+    await sb("/rest/v1/contrarreloj_weekly?id=eq."+encodeURIComponent(own.id),{
+      method:"PATCH",
+      body:JSON.stringify({hidden:!!cfg.hideFromRanking,updated_at:new Date().toISOString()})
+    });
+  }
+}
+function crWeekLabel(week,ownPoints){
+  const parts=week.split("-").map(Number);
+  const mon=new Date(parts[0],parts[1]-1,parts[2]);
+  const sun=new Date(mon);sun.setDate(sun.getDate()+6);
+  const fmt=d=>d.getDate()+" "+MONTHS[d.getMonth()];
+  return t("contrarreloj_week_points",{a:fmt(mon),b:fmt(sun),n:crFmt(ownPoints)});
+}
+function crRowHtml(r,pos,equipMap){
+  const isMe=r.username===myUser;
+  const medals=["🥇","🥈","🥉"],pc=["gold","silver","bronze"];
+  const eq=equipMap[r.username]||{};
+  const color=eq.avatar_color||aColor(r.username);
+  const emoji=eq.emoji||String(r.username||"?")[0].toUpperCase();
+  const frameClass=eq.avatar_frame?"avatar-frame-"+eq.avatar_frame:"";
+  const ownerBadge=["anas","anas (👑)"].includes(String(r.username).trim().toLowerCase())?'<span class="owner-badge">👑 Owner de Comidadle</span>':"";
+  return`<div data-cr-user="${escapeHtml(r.username)}" style="display:flex;align-items:center;gap:10px;padding:.65rem .75rem;background:${isMe?"rgba(255,107,53,.08)":"var(--surface2)"};border:1px solid ${isMe?"var(--accent)":"var(--border)"};border-radius:var(--r-sm);margin-bottom:.4rem;cursor:pointer">
+    <span style="font-family:'Fraunces',serif;font-size:16px;font-weight:900;color:${pc[pos-1]==="gold"?"#FFB627":pc[pos-1]==="silver"?"#C0C0C0":pc[pos-1]==="bronze"?"#CD7F32":"var(--text-muted)"};width:22px;flex-shrink:0">${medals[pos-1]||pos}</span>
+    <div class="${frameClass}" style="width:32px;height:32px;border-radius:50%;background:${color};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0">${escapeHtml(emoji)}</div>
+    <div style="flex:1;min-width:0">
+      <div class="ranking-name-line" style="font-size:13px;font-weight:700;color:${isMe?"var(--accent)":"var(--text)"};display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0"><span class="ranking-player-name">${escapeHtml(r.username)}${isMe?" ("+t("contrarreloj_you")+")":""}</span>${ownerBadge}</div>
+      <div style="font-size:10px;color:var(--text-muted)">${t("contrarreloj_games_best",{g:String(r.games||0),b:crFmt(r.best_points||0)})}</div>
+    </div>
+    <div style="font-family:'Fraunces',serif;font-size:15px;font-weight:900;color:var(--gold);flex-shrink:0">⭐${crFmt(r.points)}</div>
+  </div>`;
+}
+async function renderContrarrelojRanking(tab,returnTo){
+  crView="ranking";crTab=tab||"world";crReturn=returnTo||crReturn||"intro";
+  const el=document.getElementById("contrarreloj-modal-content");
+  if(!el)return;
+  const seq=++crRankingSeq;
+  const week=getWeekKey();
+  const shell=(body,ownPoints)=>`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem">
+      <button class="ranking-btn" id="cr-ranking-back">${t("contrarreloj_back")}</button>
+      <div style="flex:1;font-size:11px;color:var(--text-muted)">${crWeekLabel(week,ownPoints)}</div>
+      <button class="ranking-btn" id="cr-ranking-refresh">↻</button>
+    </div>
+    <div style="display:flex;gap:4px;margin-bottom:1rem;background:var(--surface2);border-radius:var(--r-sm);padding:4px">
+      <button id="cr-tab-world" class="shop-tab-btn${crTab==="world"?" active":""}">${t("contrarreloj_ranking_world")}</button>
+      <button id="cr-tab-friends" class="shop-tab-btn${crTab==="friends"?" active":""}">${t("contrarreloj_ranking_friends")}</button>
+    </div>
+    ${body}`;
+  const wire=()=>{
+    const back=document.getElementById("cr-ranking-back");
+    if(back)back.onclick=()=>{
+      if(crReturn==="summary"&&crResult)renderContrarrelojSummary();
+      else showContrarrelojIntro(crIntroReady?0:5);
+    };
+    const refresh=document.getElementById("cr-ranking-refresh");
+    if(refresh)refresh.onclick=()=>renderContrarrelojRanking(crTab,crReturn);
+    const tw=document.getElementById("cr-tab-world");
+    if(tw)tw.onclick=()=>renderContrarrelojRanking("world",crReturn);
+    const tf=document.getElementById("cr-tab-friends");
+    if(tf)tf.onclick=()=>renderContrarrelojRanking("friends",crReturn);
+    const login=document.getElementById("cr-ranking-login");
+    if(login)login.onclick=()=>{closeModal("contrarreloj-modal");showLoginState("home");const ov=document.getElementById("login-overlay");if(ov)ov.style.display="flex";};
+    const openFriends=document.getElementById("cr-open-friends");
+    if(openFriends)openFriends.onclick=()=>{closeModal("contrarreloj-modal");openFriendsModal();};
+    el.querySelectorAll("[data-cr-user]").forEach(row=>{
+      row.onclick=()=>openPlayerProfile(row.dataset.crUser);
+    });
+  };
+  el.innerHTML=shell(`<div class="ranking-empty">${t("contrarreloj_loading")}</div>`,0);
+  wire();
+  const loginNotice=`<div style="text-align:center;padding:.875rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:.75rem"><div style="font-size:12px;color:var(--text-muted);margin-bottom:.5rem">${t("contrarreloj_login_ranking")}</div><button class="ranking-btn primary" id="cr-ranking-login">🔑 ${t("contrarreloj_login_btn")}</button></div>`;
+  try{
+    await retryContrarrelojPending().catch(()=>{});
+    if(seq!==crRankingSeq||crView!=="ranking")return;
+    const banned=await crFetchBanned();
+    let own=null;
+    if(myUser&&!isGuest){
+      try{own=await crFetchOwnRow(week);}catch(e){own=null;throw e;}
+    }
+    const ownPoints=own?own.points||0:0;
+    let rows=[],extra="";
+    if(crTab==="friends"){
+      if(!myUser||isGuest){
+        el.innerHTML=shell(loginNotice,0);wire();return;
+      }
+      const friends=await fetchFriendsList();
+      if(seq!==crRankingSeq||crView!=="ranking")return;
+      if(!friends.length){
+        el.innerHTML=shell(`<div class="ranking-empty">${t("contrarreloj_no_friends")}</div><button class="play-btn" id="cr-open-friends" style="margin-top:.75rem">${t("contrarreloj_open_friends")}</button>`,ownPoints);
+        wire();return;
+      }
+      const names=[myUser,...friends.map(f=>f.username)];
+      const orFilter="or=("+names.map(n=>"username.eq."+encodeURIComponent(n)).join(",")+")";
+      const weekRows=await sb("/rest/v1/contrarreloj_weekly?week=eq."+week+"&"+orFilter+"&select=*");
+      const byName={};
+      (weekRows||[]).forEach(r=>{byName[r.username]=r;});
+      rows=names.map(n=>byName[n]||{username:n,points:0,games:0,best_points:0,hidden:false})
+        .filter(r=>!banned.has(String(r.username).toLowerCase()))
+        .filter(r=>!r.hidden||(r.username===myUser&&cfg.showSelfWhenHidden!==false))
+        .sort((a,b)=>(b.points||0)-(a.points||0));
+    }else{
+      const orFilter=myUser&&!isGuest?"or=(hidden.is.false,hidden.is.null,username.eq."+encodeURIComponent(myUser)+")":"or=(hidden.is.false,hidden.is.null)";
+      const top=await sb("/rest/v1/contrarreloj_weekly?week=eq."+week+"&"+orFilter+"&select=*&order=points.desc&limit=50");
+      rows=(top||[])
+        .filter(r=>!banned.has(String(r.username||"").toLowerCase()))
+        .filter(r=>!r.hidden||(r.username===myUser&&cfg.showSelfWhenHidden!==false));
+      if(own&&!rows.some(r=>r.username===myUser)&&(!own.hidden||cfg.showSelfWhenHidden!==false)){
+        let pos=null;
+        try{pos=await crPosition(week,own.points||0,banned);}catch(e){pos=null;}
+        extra=`<div style="text-align:center;font-size:11px;color:var(--text-muted);margin:.5rem 0">···</div>`
+          +(pos?crRowHtml(own,pos,{}):`<div class="ranking-empty">${t("contrarreloj_outside_top")}</div>`);
+      }
+      if(!myUser||isGuest)extra=loginNotice+extra;
+    }
+    if(seq!==crRankingSeq||crView!=="ranking")return;
+    let equipMap={};
+    try{
+      const names=[...new Set(rows.map(r=>r.username))];
+      if(names.length){
+        const orFilter="or=("+names.map(n=>"username.eq."+encodeURIComponent(n)).join(",")+")";
+        const eqs=await sb("/rest/v1/user_equip?"+orFilter+"&select=username,avatar_color,avatar_frame,badge,title,emoji");
+        (eqs||[]).forEach(e=>{if(e.username)equipMap[e.username]=e;});
+      }
+    }catch(e){}
+    if(seq!==crRankingSeq||crView!=="ranking")return;
+    const list=rows.length?rows.map((r,i)=>crRowHtml(r,i+1,equipMap)).join(""):`<div class="ranking-empty">¡Sé el primero esta semana! 📅</div>`;
+    el.innerHTML=shell(list+extra,ownPoints);
+    wire();
+  }catch(e){
+    if(seq!==crRankingSeq||crView!=="ranking")return;
+    // Tabla aún sin crear o fallo de red: aviso claro, el modo sigue jugable.
+    el.innerHTML=shell(`<div class="ranking-empty">${t("contrarreloj_ranking_error")}</div>`,0);
+    wire();
+  }
 }
 
 // ═══ FRIEND XP GIFTS ═══
@@ -5155,6 +5676,41 @@ const T={
     share_hard:"🔥 Modo difícil x{n}",
     share_where:"¿De dónde es?",
     share_day_title:"Día {n} · {won}/3 platos",
+    sm_contrarreloj:"Contrarreloj 60s",
+    contrarreloj_title:"⏱️ Contrarreloj 60s",
+    mode_intro_ok:"Entendido",
+    infinite_intro:"Juega todos los platos que quieras, sin límite diario y sin reloj. Tienes {n} intentos por plato, con pistas si las tienes activadas. Los puntos no cuentan para el ranking.",
+    contrarreloj_intro:"Tienes 60 segundos. Acierta el país de cada plato: +100 puntos y combo si aciertas, −3 segundos si fallas. Sin pistas. Puedes saltar, pero pierdes el combo. ¿Cuántos aciertas?",
+    contrarreloj_skip:"Saltar ➜",
+    contrarreloj_points:"{n} puntos",
+    contrarreloj_combo:"Combo x{n}",
+    contrarreloj_hits:"Aciertos",
+    contrarreloj_misses:"Fallos",
+    contrarreloj_skips:"Saltados",
+    contrarreloj_best_combo:"Mejor combo",
+    contrarreloj_record:"Récord: {n} puntos",
+    contrarreloj_new_record:"¡Nuevo récord! 🎉",
+    contrarreloj_again:"Otra vez",
+    contrarreloj_xp_cap:"Tope diario de XP alcanzado",
+    contrarreloj_share:"⏱️ He hecho {n} puntos en Contrarreloj de Comidadle ({h} aciertos, combo x{c}). ¿Me ganas?",
+    contrarreloj_ranking:"🏆 Ranking",
+    contrarreloj_ranking_world:"🌍 Mundial",
+    contrarreloj_ranking_friends:"🧑‍🤝‍🧑 Amigos",
+    contrarreloj_week_points:"Semana del {a} al {b} · Tus puntos: {n}",
+    contrarreloj_week_added:"+{n} puntos esta semana · vas #{p} en el Mundial",
+    contrarreloj_week_added_hidden:"+{n} puntos esta semana",
+    contrarreloj_login_ranking:"Inicia sesión para aparecer en el ranking",
+    contrarreloj_no_friends:"Añade amigos para competir aquí",
+    contrarreloj_games_best:"{g} partidas · mejor {b}",
+    contrarreloj_outside_top:"Fuera del top 50",
+    contrarreloj_ranking_error:"No se pudo cargar el ranking. Comprueba tu conexión.",
+    contrarreloj_back:"← Volver",
+    contrarreloj_close:"Cerrar",
+    contrarreloj_loading:"Cargando...",
+    contrarreloj_copied:"¡Copiado! ✓",
+    contrarreloj_login_btn:"Registrarme o iniciar sesión",
+    contrarreloj_open_friends:"🧑‍🤝‍🧑 Ir a Amigos",
+    contrarreloj_you:"tú",
   },
   en:{
     main_title:"Where is this food from?",
@@ -5234,6 +5790,41 @@ const T={
     share_hard:"🔥 Hard mode x{n}",
     share_where:"Where is it from?",
     share_day_title:"Day {n} · {won}/3 dishes",
+    sm_contrarreloj:"60s Time Trial",
+    contrarreloj_title:"⏱️ 60s Time Trial",
+    mode_intro_ok:"Got it",
+    infinite_intro:"Play as many dishes as you want, with no daily limit and no clock. You have {n} guesses per dish, with hints if you have them on. Points don't count for the ranking.",
+    contrarreloj_intro:"You have 60 seconds. Guess each dish's country: +100 points and combo if you're right, −3 seconds if you're wrong. No hints. You can skip, but you lose your combo. How many can you get?",
+    contrarreloj_skip:"Skip ➜",
+    contrarreloj_points:"{n} points",
+    contrarreloj_combo:"Combo x{n}",
+    contrarreloj_hits:"Correct",
+    contrarreloj_misses:"Wrong",
+    contrarreloj_skips:"Skipped",
+    contrarreloj_best_combo:"Best combo",
+    contrarreloj_record:"Record: {n} points",
+    contrarreloj_new_record:"New record! 🎉",
+    contrarreloj_again:"Play again",
+    contrarreloj_xp_cap:"Daily XP cap reached",
+    contrarreloj_share:"⏱️ I scored {n} points in Comidadle Time Trial ({h} correct, combo x{c}). Can you beat me?",
+    contrarreloj_ranking:"🏆 Ranking",
+    contrarreloj_ranking_world:"🌍 World",
+    contrarreloj_ranking_friends:"🧑‍🤝‍🧑 Friends",
+    contrarreloj_week_points:"Week of {a} to {b} · Your points: {n}",
+    contrarreloj_week_added:"+{n} points this week · you're #{p} in the World ranking",
+    contrarreloj_week_added_hidden:"+{n} points this week",
+    contrarreloj_login_ranking:"Log in to appear in the ranking",
+    contrarreloj_no_friends:"Add friends to compete here",
+    contrarreloj_games_best:"{g} games · best {b}",
+    contrarreloj_outside_top:"Outside the top 50",
+    contrarreloj_ranking_error:"Couldn't load the ranking. Check your connection.",
+    contrarreloj_back:"← Back",
+    contrarreloj_close:"Close",
+    contrarreloj_loading:"Loading...",
+    contrarreloj_copied:"Copied! ✓",
+    contrarreloj_login_btn:"Sign up or log in",
+    contrarreloj_open_friends:"🧑‍🤝‍🧑 Go to Friends",
+    contrarreloj_you:"you",
   },
   fr:{
     main_title:"D'où vient ce plat ?",
@@ -5313,6 +5904,41 @@ const T={
     share_hard:"🔥 Mode difficile x{n}",
     share_where:"D'où vient-il ?",
     share_day_title:"Jour {n} · {won}/3 plats",
+    sm_contrarreloj:"Contre-la-montre 60s",
+    contrarreloj_title:"⏱️ Contre-la-montre 60s",
+    mode_intro_ok:"Compris",
+    infinite_intro:"Joue autant de plats que tu veux, sans limite quotidienne et sans chrono. Tu as {n} essais par plat, avec des indices si tu les as activés. Les points ne comptent pas pour le classement.",
+    contrarreloj_intro:"Tu as 60 secondes. Devine le pays de chaque plat : +100 points et combo si tu trouves, −3 secondes si tu te trompes. Sans indices. Tu peux passer, mais tu perds ton combo. Combien en trouveras-tu ?",
+    contrarreloj_skip:"Passer ➜",
+    contrarreloj_points:"{n} points",
+    contrarreloj_combo:"Combo x{n}",
+    contrarreloj_hits:"Réussites",
+    contrarreloj_misses:"Erreurs",
+    contrarreloj_skips:"Passés",
+    contrarreloj_best_combo:"Meilleur combo",
+    contrarreloj_record:"Record : {n} points",
+    contrarreloj_new_record:"Nouveau record ! 🎉",
+    contrarreloj_again:"Rejouer",
+    contrarreloj_xp_cap:"Plafond quotidien d'XP atteint",
+    contrarreloj_share:"⏱️ J'ai fait {n} points au Contre-la-montre de Comidadle ({h} réussites, combo x{c}). Tu peux me battre ?",
+    contrarreloj_ranking:"🏆 Classement",
+    contrarreloj_ranking_world:"🌍 Mondial",
+    contrarreloj_ranking_friends:"🧑‍🤝‍🧑 Amis",
+    contrarreloj_week_points:"Semaine du {a} au {b} · Tes points : {n}",
+    contrarreloj_week_added:"+{n} points cette semaine · tu es #{p} au classement mondial",
+    contrarreloj_week_added_hidden:"+{n} points cette semaine",
+    contrarreloj_login_ranking:"Connecte-toi pour apparaître au classement",
+    contrarreloj_no_friends:"Ajoute des amis pour t'affronter ici",
+    contrarreloj_games_best:"{g} parties · meilleur {b}",
+    contrarreloj_outside_top:"Hors du top 50",
+    contrarreloj_ranking_error:"Impossible de charger le classement. Vérifie ta connexion.",
+    contrarreloj_back:"← Retour",
+    contrarreloj_close:"Fermer",
+    contrarreloj_loading:"Chargement...",
+    contrarreloj_copied:"Copié ! ✓",
+    contrarreloj_login_btn:"S'inscrire ou se connecter",
+    contrarreloj_open_friends:"🧑‍🤝‍🧑 Aller aux Amis",
+    contrarreloj_you:"toi",
   }
 };
 
@@ -5338,7 +5964,7 @@ function applyLang(){
   const menuMap={
     "sm-stats":"sm_stats","sm-ranking":"sm_ranking","sm-weekly":"sm_weekly",
     "sm-reviews":"sm_reviews","sm-suggestions":"sm_suggestions","sm-shop":"sm_shop",
-    "sm-infinite":"sm_infinite","sm-rules":"sm_rules","sm-about":"sm_about"
+    "sm-infinite":"sm_infinite","sm-contrarreloj":"sm_contrarreloj","sm-rules":"sm_rules","sm-about":"sm_about"
   };
   Object.entries(menuMap).forEach(([id,key])=>{
     const el=document.querySelector("#"+id+" .side-menu-item-name");
@@ -5425,7 +6051,7 @@ function importProgress(file){
 const sndEl=document.getElementById("sound-toggle");if(sndEl){sndEl.checked=cfg.soundOn;sndEl.onchange=()=>{cfg.soundOn=sndEl.checked;saveCfg();if(cfg.soundOn)playCorrect();};}
 const hapEl=document.getElementById("haptics-toggle");if(hapEl){hapEl.checked=cfg.hapticsOn;hapEl.onchange=()=>{cfg.hapticsOn=hapEl.checked;saveCfg();if(cfg.hapticsOn)vibrate(30);};}
 const cbEl=document.getElementById("colorblind-toggle");if(cbEl){cbEl.checked=cfg.colorblind;cbEl.onchange=()=>{cfg.colorblind=cbEl.checked;saveCfg();document.body.classList.toggle("colorblind",cfg.colorblind);};}
-const hrEl=document.getElementById("hide-ranking-toggle");if(hrEl){hrEl.checked=cfg.hideFromRanking;hrEl.onchange=()=>{cfg.hideFromRanking=hrEl.checked;saveCfg();syncRanking().catch(()=>{});syncWeekly().catch(()=>{});};}const shsEl=document.getElementById("show-hidden-self-toggle");if(shsEl){shsEl.checked=cfg.showSelfWhenHidden!==false;shsEl.onchange=()=>{cfg.showSelfWhenHidden=shsEl.checked;saveCfg();applyRankingFilters();applyWeeklyFilters();};}
+const hrEl=document.getElementById("hide-ranking-toggle");if(hrEl){hrEl.checked=cfg.hideFromRanking;hrEl.onchange=()=>{cfg.hideFromRanking=hrEl.checked;saveCfg();syncRanking().catch(()=>{});syncWeekly().catch(()=>{});syncContrarrelojHidden().catch(()=>{});};}const shsEl=document.getElementById("show-hidden-self-toggle");if(shsEl){shsEl.checked=cfg.showSelfWhenHidden!==false;shsEl.onchange=()=>{cfg.showSelfWhenHidden=shsEl.checked;saveCfg();applyRankingFilters();applyWeeklyFilters();if(crView==="ranking"&&!document.getElementById("contrarreloj-modal").classList.contains("hidden"))renderContrarrelojRanking(crTab,crReturn);};}
 const expBtn=document.getElementById("export-progress-btn");if(expBtn)expBtn.onclick=exportProgress;
 const impBtn=document.getElementById("import-progress-btn"),impFile=document.getElementById("import-progress-file");
 if(impBtn&&impFile){
@@ -5530,9 +6156,11 @@ onC("sm-shop",()=>{closeSideMenu();openShop();});
 onC("sm-infinite",()=>{closeSideMenu();openInfiniteModal();});
 onC("sm-reload",()=>{location.href=location.pathname+"?_r="+Date.now();});
 onC("sm-memory",()=>{closeSideMenu();openMemoryModal();});
+onC("sm-contrarreloj",()=>{closeSideMenu();openContrarrelojModal();});
 onC("sm-passport",()=>{closeSideMenu();openPassportModal();});
 onC("infinite-close",()=>closeModal("infinite-modal"));
 onC("memory-close",()=>closeModal("memory-modal"));
+onC("contrarreloj-close",()=>closeModal("contrarreloj-modal"));
 onC("passport-close",()=>closeModal("passport-modal"));
 onC("passport-country-close",()=>closeModal("passport-country-modal"));
 document.getElementById("infinite-modal").addEventListener("click",e=>{if(e.target.id==="infinite-modal")closeModal("infinite-modal");});
@@ -5552,7 +6180,7 @@ document.getElementById("player-modal").addEventListener("click",e=>{if(e.target
 function closeDuelModal(){clearDuelPoll();clearGroupPoll();closeModal("duel-modal");}
 onC("duel-close",()=>closeDuelModal());
 onC("sm-duel",()=>{openDuelModal();closeSideMenu();});
-["how-modal","cfg-modal","share-modal","stats-modal","ranking-modal","weekly-modal","profile-modal","owner-modal","reviews-modal","ann-modal","suggestions-modal","about-modal","rules-modal","memory-modal","passport-modal","passport-country-modal"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("click",e=>{if(e.target.id===id)closeModal(id);});});
+["how-modal","cfg-modal","share-modal","stats-modal","ranking-modal","weekly-modal","profile-modal","owner-modal","reviews-modal","ann-modal","suggestions-modal","about-modal","rules-modal","memory-modal","contrarreloj-modal","passport-modal","passport-country-modal"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("click",e=>{if(e.target.id===id)closeModal(id);});});
 document.getElementById("duel-modal").addEventListener("click",e=>{if(e.target.id==="duel-modal")closeDuelModal();});
 document.getElementById('side-menu')?.addEventListener('click',e=>{if(e.target.closest('.side-menu-item')){_modalOpenedFromExtras=true;setTimeout(()=>{_modalOpenedFromExtras=false;},0);}},true);
 onC("menu-open-btn",openSideMenu);onC("side-menu-close",closeSideMenu);onC("side-overlay",closeSideMenu);
@@ -7461,6 +8089,7 @@ const MISSION_POOL=[
   {id:"play_duel",desc:"Juega un duelo hoy (cualquier modo)",target:1,xp:25},
   {id:"win_duel",desc:"Gana un duelo hoy",target:1,xp:30},
   {id:"play_infinite_2",desc:"Juega 2 platos en Modo Infinito",target:2,xp:15},
+  {id:"play_contrarreloj_1",desc:"Termina una partida de Contrarreloj",target:1,xp:15},
   {id:"share_1",desc:"Comparte tu resultado",target:1,xp:10},
   {id:"keep_streak",desc:"Mantén tu racha hoy",target:1,xp:10},
   {id:"win_3",desc:"Acierta los 3 platos de hoy",target:3,xp:35},

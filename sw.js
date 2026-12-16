@@ -1,5 +1,5 @@
 // Comidadle production service worker. Increment on every public release.
-const CACHE_VERSION = "v3.7.0-recetas2";
+const CACHE_VERSION = "v3.8.0-contrarreloj";
 const CACHE_NAME = "comidadle-production-" + CACHE_VERSION;
 const APP_SHELL = ["./", "./index.html", "./manifest.json"];
 const CDN_ASSETS = [

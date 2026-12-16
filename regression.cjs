@@ -133,8 +133,10 @@ test('al abrir un panel se cierran los anteriores y Owner queda por encima de to
   assert.match(html, /function openSideMenu\(\)\{closeOtherPanels\(null\)/);
 });
 
-test('la 3.7.0 suma otros 100 platos internacionales y deja una sola entrada por día', () => {
-  assert.match(html, /const VERSION="3\.7\.0"/);
+test('la 3.8.0 añade Contrarreloj y deja una sola entrada por día', () => {
+  assert.match(html, /const VERSION="3\.8\.0"/);
+  assert.match(html, /"v": "3\.8\.0",\s*"date": "16 dic 2026"/);
+  assert.equal((html.match(/"date": "16 dic 2026"/g) || []).length, 1);
   assert.match(html, /"v": "3\.7\.0",\s*"date": "14 dic 2026"/);
   assert.match(html, /"v": "3\.6\.0",\s*"date": "13 dic 2026"/);
   assert.match(html, /"v": "3\.5\.0",\s*"date": "12 dic 2026"/);
@@ -142,7 +144,7 @@ test('la 3.7.0 suma otros 100 platos internacionales y deja una sola entrada por
   assert.equal((html.match(/"date": "13 dic 2026"/g) || []).length, 1);
   assert.doesNotMatch(html, /"v": "3\.4\.2[456]"/);
   assert.equal((html.match(/"date": "12 dic 2026"/g) || []).length, 1);
-  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.7\.0-recetas2"/);
+  assert.match(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), /CACHE_VERSION = "v3\.8\.0-contrarreloj"/);
   const dock = html.slice(html.indexOf('<nav class="mobile-dock"'), html.indexOf('</nav>', html.indexOf('<nav class="mobile-dock"')));
   assert.ok(dock.indexOf('data-dock-action="extras"') < dock.indexOf('data-dock-action="home"'));
   assert.ok(dock.indexOf('data-dock-action="home"') < dock.indexOf('data-dock-action="profile"'));
